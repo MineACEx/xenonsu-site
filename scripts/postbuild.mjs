@@ -18,12 +18,16 @@ const dist = join(root, 'dist');
 
 await copyFile(join(dist, 'index.html'), join(dist, '404.html'));
 
-// Fail the build rather than silently deploying without a custom domain: a
-// missing CNAME downgrades the site to the github.io project path, which breaks
-// every absolute asset URL.
-const cname = (await readFile(join(dist, 'CNAME'), 'utf8')).trim();
-if (cname !== 'xenonsu.cn') {
-  throw new Error(`dist/CNAME is "${cname}", expected xenonsu.cn`);
+// CNAME is optional.
+//
+// While the custom domain is not yet resolving, shipping a CNAME file is worse
+// than shipping none: GitHub Pages reads it, rebinds the repository to that
+// domain, and github.io/<repo>/ stops answering — so neither address works.
+// Deploy without it, confirm the fallback URL, then add the file back once DNS
+// has propagated.
+try {
+  const cname = (await readFile(join(dist, 'CNAME'), 'utf8')).trim();
+  console.log('postbuild: 404.html copied, CNAME ->', cname);
+} catch {
+  console.log('postbuild: 404.html copied, no CNAME (serving from github.io project path)');
 }
-
-console.log('postbuild: 404.html copied, CNAME verified ->', cname);

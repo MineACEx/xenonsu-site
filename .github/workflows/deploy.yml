@@ -35,12 +35,22 @@ jobs:
       - name: Typecheck
         run: npx tsc -b --noEmit
 
+      - name: Choose base path
+        id: base
+        run: |
+          # With a CNAME present, Pages serves the site from the domain root and a
+          # '/<repo>/' base would send every asset to a path that does not exist
+          # there. Without one the repo is a plain project site and needs the
+          # prefix. Deriving it keeps one workflow correct for both states.
+          if [ -f public/CNAME ]; then
+            echo "value=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=/${{ github.event.repository.name }}/" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build
         env:
-          # Pages serves a project repo from /<repo>/, so every asset and route
-          # needs that prefix. The custom domain serves from '/', where the same
-          # build stays correct because 0 + base is still the site root.
-          VITE_BASE: /xenonsu-site/
+          VITE_BASE: ${{ steps.base.outputs.value }}
         run: npm run build
 
       - uses: actions/configure-pages@v5

@@ -42,7 +42,7 @@ export const zh: Dict = {
 
   features: {
     kicker: '变了什么',
-    title: '内核没动，表面全换了。',
+    title: '内核没动，表面全换了',
     lead:
       'XenonSU 让 KernelSU 的行为保持完全一致，只替换你眼睛看到的一切。root 的工作方式一步都没挪。',
     items: [
@@ -80,7 +80,7 @@ export const zh: Dict = {
 
   invariant: {
     kicker: '没变的部分',
-    title: '能在 KernelSU 上跑的模块，这里也能跑。',
+    title: '能在 KernelSU 上跑的模块，这里也能跑',
     lead: '分歧只在视觉。下面每一条契约都是上游那份，一字未改。',
     rows: [
       { k: '内核接口', v: '上游 KernelSU 的 supercall ABI' },
@@ -96,7 +96,7 @@ export const zh: Dict = {
 
   install: {
     kicker: '安装',
-    title: '四步，一次修补。',
+    title: '四步，一次修补',
     lead: '管理器修补原厂 boot 镜像，你把结果刷回去。先备份——那是整条流程里唯一不可逆的一步。',
     steps: [
       { n: '01', t: '备份', d: '导出当前的 boot 与 init_boot，别留在设备上。' },
@@ -108,7 +108,7 @@ export const zh: Dict = {
 
   requirements: {
     kicker: '环境要求',
-    title: '刷之前先对一遍。',
+    title: '刷之前先对一遍',
     items: [
       { k: 'Android', v: '管理器需 13+，内核侧需 12+' },
       { k: '架构', v: 'arm64-v8a' },
@@ -120,7 +120,7 @@ export const zh: Dict = {
 
   download: {
     kicker: '下载',
-    title: '拿到管理器。',
+    title: '拿到管理器',
     lead: 'APK 由本仓库的 GitHub Actions 构建，每个 release 都附带 SHA-256。',
     latest: '最新版本',
     loading: '正在读取最新 tag…',

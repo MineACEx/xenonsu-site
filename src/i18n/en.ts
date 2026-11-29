@@ -44,7 +44,7 @@ export const en: Dict = {
 
   features: {
     kicker: 'What changed',
-    title: 'The kernel stayed. The surface did not.',
+    title: 'The kernel stayed. The surface did not',
     lead:
       'XenonSU keeps KernelSU behaviour identical and replaces everything you look at. Nothing about how root works moves.',
     items: [
@@ -83,7 +83,7 @@ export const en: Dict = {
 
   invariant: {
     kicker: 'What stays the same',
-    title: 'If a module runs on KernelSU, it runs here.',
+    title: 'If a module runs on KernelSU, it runs here',
     lead: 'The divergence is visual. Every contract below is the upstream one, unchanged.',
     rows: [
       { k: 'Kernel interface', v: 'Upstream KernelSU supercall ABI' },
@@ -99,7 +99,7 @@ export const en: Dict = {
 
   install: {
     kicker: 'Install',
-    title: 'Four steps, one patch.',
+    title: 'Four steps, one patch',
     lead: 'The manager patches a stock boot image and you flash the result. Back up first — that is the only irreversible part.',
     steps: [
       { n: '01', t: 'Back up', d: 'Dump your current boot and init_boot. Keep them off the device.' },
@@ -111,7 +111,7 @@ export const en: Dict = {
 
   requirements: {
     kicker: 'Requirements',
-    title: 'Check before you flash.',
+    title: 'Check before you flash',
     items: [
       { k: 'Android', v: '13+ for the manager, 12+ for the kernel side' },
       { k: 'Architecture', v: 'arm64-v8a' },
@@ -124,7 +124,7 @@ export const en: Dict = {
 
   download: {
     kicker: 'Download',
-    title: 'Get the manager.',
+    title: 'Get the manager',
     lead: 'The APK is built from this repository by GitHub Actions. Every release ships its SHA-256.',
     latest: 'Latest release',
     loading: 'Reading the latest tag…',

@@ -42,7 +42,7 @@ export const ja: Dict = {
 
   features: {
     kicker: '変わったこと',
-    title: 'カーネルはそのまま。表面は総入れ替え。',
+    title: 'カーネルはそのまま。表面は総入れ替え',
     lead:
       'XenonSU は KernelSU の挙動を同一に保ち、目に見える部分だけを置き換えます。root の仕組みは一切動きません。',
     items: [
@@ -81,7 +81,7 @@ export const ja: Dict = {
 
   invariant: {
     kicker: '変わらないもの',
-    title: 'KernelSU で動くモジュールは、ここでも動きます。',
+    title: 'KernelSU で動くモジュールは、ここでも動きます',
     lead: '違いは見た目だけです。以下の契約はすべて上流のままで、一字も変えていません。',
     rows: [
       { k: 'カーネルインターフェース', v: '上流 KernelSU の supercall ABI' },
@@ -97,7 +97,7 @@ export const ja: Dict = {
 
   install: {
     kicker: 'インストール',
-    title: '4 ステップ、1 回のパッチ。',
+    title: '4 ステップ、1 回のパッチ',
     lead:
       'マネージャーが純正の boot イメージをパッチし、その結果を書き戻します。先にバックアップを——そこだけが取り返しのつかない工程です。',
     steps: [
@@ -110,7 +110,7 @@ export const ja: Dict = {
 
   requirements: {
     kicker: '動作環境',
-    title: '書き込む前に確認を。',
+    title: '書き込む前に確認を',
     items: [
       { k: 'Android', v: 'マネージャーは 13+、カーネル側は 12+' },
       { k: 'アーキテクチャ', v: 'arm64-v8a' },
@@ -123,7 +123,7 @@ export const ja: Dict = {
 
   download: {
     kicker: 'ダウンロード',
-    title: 'マネージャーを入手。',
+    title: 'マネージャーを入手',
     lead: 'APK はこのリポジトリの GitHub Actions がビルドします。各リリースに SHA-256 が付きます。',
     latest: '最新リリース',
     loading: '最新タグを取得しています…',

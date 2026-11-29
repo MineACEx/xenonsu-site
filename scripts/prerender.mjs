@@ -20,7 +20,7 @@ const dist = join(root, 'dist');
 const contentRoot = join(root, 'src', 'content', 'docs');
 
 const LANGS = ['en', 'zh', 'ja'];
-const SITE = 'https://xenonsu.cn';
+const SITE = 'https://www.xenonsu.cn';
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 

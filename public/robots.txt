@@ -8,4 +8,4 @@ Allow: /
 User-agent: bingbot
 Allow: /
 
-Sitemap: https://xenonsu.cn/sitemap.xml
+Sitemap: https://www.xenonsu.cn/sitemap.xml

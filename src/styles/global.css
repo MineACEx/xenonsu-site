@@ -247,3 +247,16 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* The crawler snapshot injected into #root before React mounts. It is replaced on
+   hydration; until then it must not look like unstyled text. */
+.seo-snapshot {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + var(--s-7)) var(--gutter);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  opacity: 0;
+}

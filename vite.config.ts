@@ -1,15 +1,18 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Relative base, not '/'.
-  //
-  // On the custom domain the site is served from the root, where '/' works. But
-  // the github.io fallback serves it from /xenonsu-site/, and an absolute base
-  // sends every asset request to the origin root — index.html loads, nothing else
-  // does, and the page is blank. './' resolves against the document URL, so one
-// build works at a project path and at a domain root.
+/**
+ * Base path.
+ *
+ * The site has two homes: '/' once xenonsu.cn resolves, and '/xenonsu-site/' on
+ * the github.io fallback. An absolute base breaks the second — every asset
+ * request goes to the origin root, index.html loads and the page is blank. A
+ * relative './' breaks client routing, because the router cannot tell which
+ * prefix to strip. So the base is supplied per deployment, and the router reads
+ * it back through import.meta.env.BASE_URL.
+ */
 export default defineConfig({
-  base: './',
+  base: process.env.VITE_BASE ?? '/',
   css: {
     // Vite 8 minifies CSS with Lightning CSS, which treats
     // `backdrop-filter` / `-webkit-backdrop-filter` as the same declaration and

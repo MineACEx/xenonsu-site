@@ -36,6 +36,11 @@ jobs:
         run: npx tsc -b --noEmit
 
       - name: Build
+        env:
+          # Pages serves a project repo from /<repo>/, so every asset and route
+          # needs that prefix. The custom domain serves from '/', where the same
+          # build stays correct because 0 + base is still the site root.
+          VITE_BASE: /xenonsu-site/
         run: npm run build
 
       - uses: actions/configure-pages@v5

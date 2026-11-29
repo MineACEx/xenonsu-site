@@ -39,6 +39,8 @@ export function useSwitchLang(): (next: Lang) => void {
       /* storage is optional */
     }
     const tail = splat ? `/${splat}` : '';
+    // Router-relative: BrowserRouter already carries the deployment prefix, so
+    // adding it here would double it.
     navigate(`/${next}${tail}${window.location.search}`, { replace: false });
   };
 }
@@ -53,7 +55,14 @@ export function useSwitchLang(): (next: Lang) => void {
  */
 export function bootstrapLang(): void {
   if (typeof window === 'undefined') return;
-  const path = window.location.pathname;
+
+  // Strip the deployment prefix before looking at the path. On github.io the site
+  // lives under /xenonsu-site/, and treating that as the first path segment made
+  // the bounce build /zh/xenonsu-site/ — a URL that does not exist.
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  let path = window.location.pathname;
+  if (base && path.startsWith(base)) path = path.slice(base.length) || '/';
+
   if (/^\/(en|zh|ja)(\/|$)/.test(path)) return;
 
   let stored: string | null = null;
@@ -67,8 +76,8 @@ export function bootstrapLang(): void {
     ? (stored as Lang)
     : detectLang(navigator.language || navigator.languages?.[0] || null);
 
-  if (target === 'en') return; // English is the unprefixed default.
-  window.location.replace(`/${target}${path === '/' ? '' : path}`);
+  if (target === 'en') return;
+  window.location.replace(`${base}/${target}${path === '/' ? '' : path}`);
 }
 
 export { LANGS };

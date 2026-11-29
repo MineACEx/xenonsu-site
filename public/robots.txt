@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
 
+# Bing
+User-agent: msnbot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
 Sitemap: https://xenonsu.cn/sitemap.xml

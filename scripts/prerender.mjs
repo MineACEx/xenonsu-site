@@ -108,6 +108,19 @@ async function writeRoute(route, payload) {
 let written = 0;
 
 for (const lang of LANGS) {
+  // Language root: https://xenonsu.cn/<lang>/ must answer 200, not 404. The
+  // router treats it as the home page, but without a physical file Pages has
+  // nothing to serve and falls through to 404.html.
+  await writeRoute(lang, {
+    title: 'XenonSU',
+    description: 'XenonSU — a KernelSU manager rebuilt on the ColorOS 17 component library.',
+    text: [
+      'XenonSU',
+      'A KernelSU manager rebuilt on the ColorOS 17 component library.',
+      'Same kernel interface, same module format, same su — only the surface is new.',
+    ],
+  });
+
   const dir = join(contentRoot, lang);
   const entries = await readdir(dir, { withFileTypes: true }).catch(() => []);
   const slugs = [];

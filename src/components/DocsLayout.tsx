@@ -164,8 +164,10 @@ function useDocTitle(title: string | undefined, lang: string) {
   const last = useRef<string>('');
   useEffect(() => {
     if (!title) return;
-    const base = 'XenonSU';
-    document.title = `${title} · ${base}`;
+    // Every page carries the same tab title. The document's own name is the <h1>,
+    // which is where specificity belongs; a per-page title makes bookmark lists
+    // and history entries unreadable.
+    document.title = 'XenonSU';
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja' : 'en';
     last.current = title;
   }, [title, lang]);

@@ -2,7 +2,7 @@ import type { Dict } from './dict';
 
 export const zh: Dict = {
   meta: {
-    title: 'XenonSU —— 用 ColorOS 17 组件库重写的 KernelSU 管理器',
+    title: 'XenonSU',
     description:
       'XenonSU 驱动与 KernelSU 相同的 supercall ABI，内核侧一行未改；所有界面由 COUI 绘制，卡片使用 G2 连续曲率圆角。',
   },

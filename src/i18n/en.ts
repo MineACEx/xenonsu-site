@@ -2,7 +2,7 @@ import type { Dict } from './dict';
 
 export const en: Dict = {
   meta: {
-    title: 'XenonSU — a KernelSU manager rebuilt on the ColorOS 17 component library',
+    title: 'XenonSU',
     description:
       'XenonSU drives the same supercall ABI as KernelSU. The kernel side is untouched; every screen is drawn with COUI, in G2 continuous-curvature corners.',
   },

@@ -2,7 +2,7 @@ import type { Dict } from './dict';
 
 export const ja: Dict = {
   meta: {
-    title: 'XenonSU — ColorOS 17 のコンポーネントライブラリで作り直した KernelSU マネージャー',
+    title: 'XenonSU',
     description:
       'XenonSU は KernelSU と同じ supercall ABI を駆動します。カーネル側はそのまま、すべての画面は COUI で描かれ、カードは G2 連続曲率の角丸です。',
   },

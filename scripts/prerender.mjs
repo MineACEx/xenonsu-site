@@ -125,7 +125,10 @@ for (const lang of LANGS) {
     const heading = /^#\s+(.+)$/m.exec(md)?.[1]?.trim();
     const text = toText(md);
     await writeRoute(lang + '/docs/' + slug, {
-      title: (title ?? heading ?? slug) + ' · XenonSU',
+      // The tab and the SERP entry both read simply "XenonSU". The page heading is
+      // still the document title inside <h1>, which is where the specificity
+      // belongs — a per-page <title> would make every bookmark indistinguishable.
+      title: 'XenonSU',
       description: description ?? text[0] ?? '',
       text,
     });

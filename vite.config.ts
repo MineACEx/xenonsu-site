@@ -1,10 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Relative-free base: the site is served from the domain root, so absolute
-// paths are correct both on xenonsu.cn and on the github.io fallback.
+// Relative base, not '/'.
+  //
+  // On the custom domain the site is served from the root, where '/' works. But
+  // the github.io fallback serves it from /xenonsu-site/, and an absolute base
+  // sends every asset request to the origin root — index.html loads, nothing else
+  // does, and the page is blank. './' resolves against the document URL, so one
+// build works at a project path and at a domain root.
 export default defineConfig({
-  base: '/',
+  base: './',
   css: {
     // Vite 8 minifies CSS with Lightning CSS, which treats
     // `backdrop-filter` / `-webkit-backdrop-filter` as the same declaration and

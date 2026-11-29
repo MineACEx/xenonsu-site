@@ -1,0 +1,275 @@
+/* Two columns from 960 px up: copy on the left, device on the right.
+   A centred stack with a phone underneath reads as an announcement — one
+   statement per screen, waiting to be scrolled past. A landing page carries the
+   headline, the supporting line, the actions and the product in one frame. */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 88px);
+  padding-block: calc(var(--nav-h) + var(--s-7)) var(--s-8);
+  text-align: left;
+}
+
+.hero__inner {
+  /* No `shell` class here any more. `.shell` sets `width: 100%`, which fills the
+     grid column and makes `justify-self` a no-op; the gutter now belongs to
+     `.hero` itself, so this block is a plain grid item that can actually be
+     nudged. */
+  width: 100%;
+  max-width: 38rem;
+  justify-self: end;
+  /* Offsets the copy so it aligns with section headings below rather than
+     starting exactly at the gutter. */
+  padding-left: clamp(0px, 3vw, 52px);
+  will-change: transform;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  margin-bottom: var(--s-5);
+  border-radius: var(--r-pill);
+  corner-shape: var(--corner);
+  border: 1px solid var(--hairline-strong);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.hero__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--x-blue), var(--x-indigo));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--x-indigo) 16%, transparent);
+}
+
+.hero__title {
+  font-size: var(--t-display);
+  font-weight: 600;
+  letter-spacing: var(--track-display);
+  line-height: 0.98;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0 0.24em;
+  margin-bottom: var(--s-5);
+}
+
+.hero__word {
+  display: block;
+  /* The clip box needs descender room. Without it the mask's bottom edge slices
+     through the tail of "y" and "g", and through every CJK glyph with a
+     downward stroke — which is what made the entry look like a hard crop. The
+     negative margin cancels the padding so the visual rhythm is unchanged. */
+  overflow: hidden;
+  padding-block: 0.16em 0.08em;
+  margin-block: -0.16em -0.08em;
+}
+
+.hero__word span {
+  display: block;
+}
+
+.hero__lead {
+  max-width: 34rem;
+  font-size: var(--t-lead);
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+
+.hero__cta {
+  gap: 8px;
+  padding-inline: 26px;
+  height: 46px;
+  font-size: 0.9375rem;
+}
+
+.hero__actions .pill--ghost {
+  height: 46px;
+  padding-inline: 24px;
+  font-size: 0.9375rem;
+}
+
+.hero__meta {
+  margin-top: var(--s-5);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+
+.hero__device {
+  justify-self: center;
+  align-self: center;
+  width: min(300px, 34vw);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero__cue {
+  position: absolute;
+  bottom: var(--s-5);
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.hero__cue i {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(to bottom, var(--ink-3), transparent);
+  animation: cue 2.4s var(--ease-inout) infinite;
+  transform-origin: top;
+}
+
+@keyframes cue {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+    opacity: 0.2;
+  }
+  45% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--s-6);
+    padding-block: calc(var(--nav-h) + var(--s-7)) var(--s-8);
+    min-height: auto;
+  }
+
+  .hero__inner {
+    justify-self: center;
+    max-width: 34rem;
+    /* The desktop rule offsets the copy to line up with the right-hand column's
+       headings. There is no second column here, so the offset has to go or the
+       whole block sits a dozen pixels right of centre. */
+    padding-left: 0;
+  }
+
+  .hero__title {
+    justify-content: center;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__lead {
+    margin-inline: auto;
+  }
+
+  .hero__eyebrow {
+    align-self: center;
+  }
+
+  /* The container has to be exactly as wide as the phone inside it. `.phone`
+     sizes itself to min(310px, 60vw) — 234 px on a 390 viewport — while this
+     wrapper was 250 px, so `justify-self: center` centred the wrapper and the
+     phone sat 8 px right of true centre. Matching the two removes the offset
+     without touching the phone's own scale rules. */
+  .hero__device {
+    width: min(310px, 60vw);
+  }
+}
+
+@media (max-width: 760px) {
+
+  .hero__cue {
+    display: none;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-2);
+  }
+
+  .hero__actions > * {
+    justify-content: center;
+  }
+}
+
+
+/* Three quiet figures under the actions. They fill the left column's lower
+   third without competing with the headline, which is what a landing page needs
+   in a single frame. */
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+  margin: var(--s-7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__facts li {
+  display: grid;
+  gap: 2px;
+}
+
+.hero__facts b {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__facts span {
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+@media (max-width: 960px) {
+  .hero__facts {
+    justify-content: center;
+    gap: var(--s-5);
+  }
+
+  .hero__facts li {
+    justify-items: center;
+  }
+}
+
+
+/* Quiet by design: a link for readers on old hardware, not a third call to
+   action. */
+.hero__legacy {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.hero__legacy:hover {
+  color: var(--ink-1);
+}

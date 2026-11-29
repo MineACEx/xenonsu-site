@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ channel: 'chrome' });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await ctx.newPage();
+await page.goto('http://localhost:4330/zh', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1400);
+await page.mouse.move(2, 2);
+await page.waitForTimeout(700);
+await page.screenshot({ path: '.shots-v4/fix-light.png', clip: { x: 500, y: 120, width: 520, height: 420 } });
+await page.screenshot({ path: '.shots-v4/fix-full-light.png' });
+await page.locator('.nav__icon').click();
+await page.waitForTimeout(1000);
+await page.screenshot({ path: '.shots-v4/fix-full-dark.png' });
+await browser.close();
+console.log('ok');

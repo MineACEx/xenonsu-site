@@ -1,0 +1,295 @@
+/*
+ * Device frame.
+ *
+ * The radius is computed from the frame's own width in pixels, never as a
+ * percentage. A percentage border-radius resolves against width AND height
+ * separately, so on a 9:19.5 element 15% becomes an ellipse — that is exactly
+ * the "broken corners" artefact. `calc(var(--w) * 0.145)` gives a circular
+ * corner whose size tracks the frame, which is what the iPhone's ratio looks
+ * like at any scale.
+ */
+.phone {
+  --w: min(310px, 60vw);
+  --frame-r: calc(var(--w) * 0.205);
+  --bezel: calc(var(--w) * 0.021);
+
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 9 / 19.2;
+  /* Hero centres its children; the mock must not inherit that into its rows. */
+  text-align: left;
+  filter: drop-shadow(0 34px 64px rgba(16, 22, 43, 0.22));
+}
+
+.phone__glow {
+  position: absolute;
+  inset: 10% -24% 0;
+  background: radial-gradient(ellipse at 50% 36%, var(--glow-b), transparent 62%);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+.phone__frame {
+  position: absolute;
+  inset: 0;
+  padding: var(--bezel);
+  border-radius: var(--frame-r);
+  corner-shape: squircle;
+  background: linear-gradient(158deg, #4b5165 0%, #191c26 36%, #2c3141 70%, #14161f 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
+
+.phone__screen {
+  position: relative;
+  height: 100%;
+  /* Inner radius = outer minus the bezel, so the two curves stay concentric. */
+  border-radius: calc(var(--frame-r) - var(--bezel));
+  corner-shape: squircle;
+  overflow: hidden;
+  background: var(--surface-sunken);
+  color: var(--ink-1);
+  text-align: left;
+  padding: calc(var(--w) * 0.075) calc(var(--w) * 0.05) 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--w) * 0.026);
+}
+
+/* Simple status row. Three hairline marks are enough to read as a phone; the
+   detail of a real status bar is invisible at this size and only adds noise. */
+.phone__status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2%;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.phone__sys {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.phone__sys i {
+  display: block;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--ink-3);
+  opacity: 0.55;
+}
+
+.phone__sys i:nth-child(1) {
+  width: 10px;
+}
+
+.phone__sys i:nth-child(2) {
+  width: 8px;
+}
+
+.phone__sys i:nth-child(3) {
+  width: 14px;
+}
+
+.phone__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2% 1% 0;
+}
+
+.phone__top h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.phone__power {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-1);
+  box-shadow: var(--shadow-sm);
+}
+
+.phone__power svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---- cards: one radius, one padding, everywhere ---- */
+
+.phone__hero,
+.phone__stat,
+.phone__info {
+  border-radius: calc(var(--w) * 0.062);
+  corner-shape: squircle;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.phone__hero {
+  display: grid;
+  gap: 4px;
+  padding: calc(var(--w) * 0.043);
+  background: linear-gradient(108deg, #cfe4fa 0%, #ddebfd 42%, var(--surface) 100%);
+}
+
+.phone__hero b {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #0b1220;
+  line-height: 1.2;
+}
+
+.phone__hero span {
+  font-size: 0.7rem;
+  color: rgba(11, 18, 32, 0.6);
+}
+
+.phone__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--w) * 0.026);
+}
+
+.phone__stat {
+  padding: calc(var(--w) * 0.04);
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+}
+
+.phone__stat b {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.phone__stat span {
+  font-size: 0.7rem;
+  color: var(--ink-2);
+}
+
+.phone__info {
+  padding: calc(var(--w) * 0.045);
+  display: grid;
+  gap: calc(var(--w) * 0.033);
+}
+
+.phone__row {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  text-align: left;
+}
+
+.phone__row span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.phone__row b {
+  font-size: 0.66rem;
+  font-weight: 400;
+  color: var(--ink-3);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- floating tab pill ---- */
+
+.phone__tabs {
+  margin-top: auto;
+  margin-bottom: calc(var(--w) * 0.038);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  /* Equal 9 px padding on every side and equal gaps between items — the same
+     rule the real tab bar follows. */
+  padding: 9px;
+  /* A pill is a capsule, not a rounded rectangle: G2 only applies to shapes
+     with four independent corners. Applying squircle here flattens the end caps
+     and it stops reading as a pill. */
+  border-radius: 999px;
+  corner-shape: round;
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+}
+
+.phone__tab {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: var(--ink-3);
+}
+
+.phone__tab svg {
+  width: 16px;
+  height: 16px;
+}
+
+.phone__tab em {
+  font-size: 0.54rem;
+  font-style: normal;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.phone__tab.is-on {
+  color: #0a84ff;
+}
+
+.phone__tab.is-on em {
+  font-weight: 600;
+}
+
+
+:root[data-theme='dark'] .phone__hero {
+  background: linear-gradient(108deg, #1b2a42 0%, #223049 42%, var(--surface) 100%);
+}
+
+:root[data-theme='dark'] .phone__hero b {
+  color: #eaf2ff;
+}
+
+:root[data-theme='dark'] .phone__hero span {
+  color: rgba(234, 242, 255, 0.62);
+}
+
+/* Placeholder value bars. They read as "there is a value here" without claiming
+   a specific kernel build or device, which would be wrong for most readers. */
+.phone__ph {
+  display: block;
+  height: 7px;
+  width: 58%;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink-1) 11%, transparent);
+}
+
+.phone__ph--wide {
+  width: 82%;
+}
+
+.phone__ph--mid {
+  width: 48%;
+}
+
+.phone__ph--narrow {
+  width: 38%;
+}

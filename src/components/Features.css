@@ -1,0 +1,122 @@
+.section {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--s-10);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-4);
+}
+
+.bento__cell--wide {
+  grid-column: span 2;
+}
+
+.fcard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  border-radius: var(--r-lg);
+  corner-shape: var(--corner);
+  /* Much more transparent than the first pass: the card should read as a pane
+     of glass over the ramp, not as an opaque tile sitting on top of it. */
+  background: var(--card-fill);
+  border: 1px solid var(--hairline);
+  backdrop-filter: var(--card-blur);
+  -webkit-backdrop-filter: blur(6px);
+  transition: border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out),
+    background-image var(--dur) var(--ease-out);
+}
+
+.fcard {
+  /* A light that follows the pointer across the card. Two custom properties are
+     written on pointermove and read by the gradient, so the effect costs one
+     paint on one element instead of a React render per frame. */
+  /* The pointer position is written to --mx/--my on every move, but the glow's
+     strength is a separate variable. Without that split there is nothing to turn
+     off when the pointer leaves: the last position stays painted, so every card
+     the cursor has ever crossed keeps its highlight for the rest of the visit. */
+  background-image: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent) calc(var(--glow, 0) * 16%), transparent),
+    transparent 62%
+  );
+  background-repeat: no-repeat;
+}
+
+/* No lift on hover. With a pointer glow already tracking the cursor inside the
+   card, moving the card as well makes the highlight slide around under the
+   cursor — the glow is the response, so the card stays put. */
+.fcard:hover {
+  border-color: var(--hairline-strong);
+  background-color: color-mix(in srgb, var(--surface) 62%, transparent);
+  --glow: 1;
+}
+
+/* Press answers with a slight squash before the spring returns it, which is the
+   feedback the app's own controls give. */
+.fcard:active {
+  background-color: color-mix(in srgb, var(--surface) 54%, transparent);
+}
+
+.fcard__glyph {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  corner-shape: var(--corner);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.fcard__glyph svg {
+  width: 21px;
+  height: 21px;
+}
+
+.fcard__title {
+  font-size: var(--t-h3);
+  letter-spacing: var(--track-h3);
+  line-height: 1.24;
+}
+
+.fcard__body {
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1024px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento__cell--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .section {
+    padding-block: var(--s-9);
+  }
+
+  .bento {
+    grid-template-columns: 1fr;
+    gap: var(--s-3);
+  }
+
+  .bento__cell--wide {
+    grid-column: span 1;
+  }
+
+  .fcard {
+    padding: var(--s-5);
+  }
+}

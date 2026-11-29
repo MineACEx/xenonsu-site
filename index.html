@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1017" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <title>XenonSU — 用 ColorOS 17 的组件库重写的 KernelSU 管理器</title>
+    <meta
+      name="description"
+      content="XenonSU 驱动与 KernelSU 相同的 supercall ABI，内核侧一行未改；所有界面由 COUI 绘制，卡片使用 G2 连续曲率圆角。"
+    />
+    <meta property="og:title" content="XenonSU" />
+    <meta property="og:description" content="A KernelSU manager rebuilt on the ColorOS 17 component library." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://xenonsu.cn/" />
+  </head>
+  <body>
+    <!-- Painted before any script or stylesheet resolves, so the first frame is
+         the page's own sky rather than a white rectangle. #root mounts over it and
+         main.tsx sets data-done. -->
+    <div id="boot">
+      <div class="boot__inner">
+        <div class="boot__copy">
+          <div class="boot__line" style="width: 42%"></div>
+          <div class="boot__line boot__line--xl"></div>
+          <div class="boot__line boot__line--xl" style="width: 68%"></div>
+          <div class="boot__line boot__line--md"></div>
+          <div class="boot__line boot__line--sm"></div>
+          <div class="boot__pill"></div>
+        </div>
+        <div class="boot__device"></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

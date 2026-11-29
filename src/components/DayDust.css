@@ -1,0 +1,19 @@
+.daydust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  /* Only the top two thirds: dust near the fold would sit on top of the cards. */
+  height: 100svh;
+  overflow: hidden;
+}
+
+.daydust__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Light theme only. On the near-black field the same dust reads as sensor noise. */
+:root[data-theme='dark'] .daydust {
+  display: none;
+}

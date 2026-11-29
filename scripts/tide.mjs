@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ channel: 'chrome' });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await ctx.newPage();
+await page.addInitScript(() => localStorage.setItem('xenonsu.theme', 'dark'));
+await page.goto('http://localhost:4400/zh', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1600);
+await page.mouse.move(2, 2);
+await page.waitForTimeout(500);
+await page.screenshot({ path: '.shots-v4/tide-0.png' });
+await page.evaluate(() => window.scrollTo(0, 1400));
+await page.waitForTimeout(1200);
+await page.screenshot({ path: '.shots-v4/tide-1400.png' });
+await browser.close();
+console.log('ok');

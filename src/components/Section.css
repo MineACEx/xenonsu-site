@@ -1,0 +1,31 @@
+.sechead {
+  max-width: 46rem;
+  margin-bottom: var(--s-8);
+}
+
+.sechead--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sechead__kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--s-3);
+}
+
+.sechead__title {
+  font-size: var(--t-h2);
+  letter-spacing: var(--track-h2);
+  line-height: 1.06;
+}
+
+.sechead__lead {
+  margin-top: var(--s-4);
+  font-size: var(--t-lead);
+  line-height: 1.6;
+  color: var(--ink-2);
+}

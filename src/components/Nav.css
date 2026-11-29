@@ -1,0 +1,264 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  /* Transparent at rest. The bar materialises only once content actually passes
+     under it — a permanently frosted strip reads as a dead band across the top
+     of the page.
+     No `transform`, `isolation` or `contain: paint` here: each creates a backing
+     store that cuts backdrop-filter off from the pixels it must sample.
+     Write the standard property only. Lightning CSS treats
+     `-webkit-backdrop-filter` and `backdrop-filter` as one declaration and keeps
+     whichever comes first, so a hand-written prefix silently deleted the
+     standard rule from the output — that is why the blur never rendered. */
+  /* At rest: no material and no rule. The bar only becomes an object once
+     content is passing beneath it. */
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  /* Only the tint and the hairline transition. `backdrop-filter: none` cannot
+     interpolate to a blur, so listing it here parks the bar at a fractional
+     blur radius for the duration of the transition and it reads as "no blur". */
+  transition: background-color 300ms var(--ease-inout),
+    border-color 300ms var(--ease-inout);
+}
+
+/* Scrolled: the tint, the frost and the hairline all arrive together. Toggling
+   `backdrop-filter: none -> blur()` rather than relying on a background change
+   means the two states are visually distinct instead of differing by one alpha
+   step, which is what made the吸附 look broken. */
+/* 38% tint, not 76%: the bar should be glass you see the page through, not a
+   panel laid over it. The blur carries readability; the tint only has to stop
+   text from colliding with text. */
+.nav--scrolled {
+  background: color-mix(in srgb, var(--bg) 38%, transparent);
+  backdrop-filter: saturate(160%) blur(20px);
+  /* The rule has to read against a frosted bar, so it is one step stronger than
+     the plain hairline used between sections. */
+  border-bottom-color: var(--hairline-strong);
+}
+
+/* Browsers without backdrop-filter would show a 62% transparent bar with
+   unscrolled text bleeding through, so the fallback is nearly opaque. */
+@supports not (backdrop-filter: blur(1px)) {
+  .nav {
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+  }
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  /* Even 24 px gaps so the tools cluster does not drift off the right edge while
+     the centred links shift with locale length. */
+  gap: var(--s-5);
+  height: var(--nav-h);
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline: auto;
+}
+
+.nav__links a {
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.nav__links a:hover {
+  color: var(--ink-1);
+}
+
+/* Active page: weight and colour only — no pill, no track, no background. */
+.nav__links a.is-on {
+  color: var(--ink-1);
+  font-weight: 600;
+}
+
+.nav__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  flex: 0 0 auto;
+}
+
+/* The segmented control and the icon buttons are both 34 px tall and share the
+   same baseline, so the row reads as one strip instead of three floating bits. */
+/* No track and no pill. The three codes are plain text sitting next to each
+   other; the active one is simply heavier and darker. A filled segmented control
+   competed with the frost of the bar it lives in. */
+.nav__lang {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+}
+
+.nav__langbtn {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: var(--r-sm);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink-3);
+  transition: color var(--dur-fast) var(--ease-out), font-weight var(--dur-fast) var(--ease-out);
+}
+
+/* Weight and colour only. No background, no shadow, no ring. */
+.nav__langbtn.is-on {
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.nav__langbtn:hover {
+  color: var(--ink-1);
+}
+
+.nav__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  corner-shape: var(--corner);
+  color: var(--ink-2);
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.nav__icon:hover {
+  color: var(--ink-1);
+  background: color-mix(in srgb, var(--ink-1) 6%, transparent);
+}
+
+.nav__icon svg {
+  display: block;
+}
+
+.nav__burger {
+  display: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+}
+
+.nav__burgerbox {
+  position: relative;
+  display: block;
+  width: 17px;
+  height: 11px;
+}
+
+.nav__burgerbox i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.6px;
+  border-radius: 2px;
+  background: var(--ink-1);
+  transition: transform var(--dur) var(--spring), top var(--dur) var(--spring);
+}
+
+.nav__burgerbox i:first-child {
+  top: 0;
+}
+
+.nav__burgerbox i:last-child {
+  top: 9.4px;
+}
+
+.nav__burgerbox.is-open i:first-child {
+  top: 4.7px;
+  transform: rotate(45deg);
+}
+
+.nav__burgerbox.is-open i:last-child {
+  top: 4.7px;
+  transform: rotate(-45deg);
+}
+
+/* ---- mobile sheet ---- */
+
+.sheet {
+  position: fixed;
+  inset: var(--nav-h) 0 auto 0;
+  z-index: 49;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(28px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sheet__inner {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--s-4) var(--s-6);
+}
+
+.sheet__inner > a {
+  padding: 14px 4px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sheet__langs {
+  display: flex;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.sheet__lang {
+  flex: 1;
+  padding: 11px 8px;
+  border-radius: var(--r-md);
+  corner-shape: var(--corner);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  border: 1px solid var(--hairline);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.sheet__lang.is-on {
+  border-color: var(--accent);
+  color: var(--ink-1);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 860px) {
+  .nav__links {
+    display: none;
+  }
+
+  .nav__burger {
+    display: grid;
+  }
+
+  .nav__inner {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav__lang {
+    display: none;
+  }
+}

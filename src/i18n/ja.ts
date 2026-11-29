@@ -1,0 +1,197 @@
+import type { Dict } from './dict';
+
+export const ja: Dict = {
+  meta: {
+    title: 'XenonSU — ColorOS 17 のコンポーネントライブラリで作り直した KernelSU マネージャー',
+    description:
+      'XenonSU は KernelSU と同じ supercall ABI を駆動します。カーネル側はそのまま、すべての画面は COUI で描かれ、カードは G2 連続曲率の角丸です。',
+  },
+
+  nav: {
+    product: 'プロダクト',
+    docs: 'ドキュメント',
+    download: 'ダウンロード',
+    github: 'GitHub',
+    language: '言語',
+    theme: '外観',
+    themeLight: 'ライト',
+    themeDark: 'ダーク',
+    themeAuto: 'システム',
+    menu: 'メニュー',
+    close: '閉じる',
+  },
+
+  hero: {
+    eyebrow: 'KernelSU · ColorOS 17',
+    title: 'root を ColorOS の色で',
+    lead:
+      'ColorOS の端末に似合うマネージャー。カーネルインターフェースも、モジュール形式も、su も同じまま——変わったのは見える表面だけで、そこは ColorOS 自身が使っているコンポーネントライブラリで描かれています。',
+    primary: 'XenonSU を入手',
+    secondary: 'ドキュメントを読む',
+    legacy: '旧サイト',
+    legacyHref: 'https://mineacex.github.io/XenonSU/ja/',
+    facts: [
+      { k: '8', v: '内蔵カーネルモジュール' },
+      { k: '5', v: '言語' },
+      { k: 'GPL-3.0', v: '上流と同じ' },
+    ],
+    meta: 'GPL-3.0 · arm64-v8a · Android 13+',
+  },
+
+  stage: { scroll: 'スクロール' },
+
+  features: {
+    kicker: '変わったこと',
+    title: 'カーネルはそのまま。表面は総入れ替え。',
+    lead:
+      'XenonSU は KernelSU の挙動を同一に保ち、目に見える部分だけを置き換えます。root の仕組みは一切動きません。',
+    items: [
+      {
+        title: 'カーネルレベルであって、外殻ではない',
+        body:
+          'root はカーネルモジュールが与えるもので、システムパーティションの書き換えではありません。ディスクに痕跡を残さず、/system は出荷時のままです。',
+      },
+      {
+        title: 'G2 を、あらゆる場所に',
+        body:
+          'カードは連続曲率の角丸です。超楕円は直線と角が接する点で曲率がゼロになるため、目に見える折れが生じません。ピル形状もサンプリングしたクリップパスで同じ処理をします。',
+      },
+      {
+        title: '凝光、平板ではなく',
+        body:
+          'バーは固定された半透明の板の上にあるのではなく、ハイライトがスクロールに追従します。表面は、下で光が動くガラスとして読めます。',
+      },
+      {
+        title: 'ライト・ダーク・AMOLED・Monet',
+        body:
+          '4 つのスキームに、壁紙から色を取る Monet ダイナミックカラー、任意のキーカラー、アクセントをランチャーアイコンに追従させる設定。',
+      },
+      {
+        title: 'Android 12〜17 を LKM で',
+        body:
+          '同梱の ksud は 8 つの KMI 向けビルド済みモジュールを内蔵しています（android12-5.10 から android17-6.18 まで）。システムパーティションには触れません。',
+      },
+      {
+        title: '5 つの言語',
+        body:
+          '英語、簡体中国語、繁体中国語、日本語、ロシア語を完全収録。どのページにも切り替えがあります。',
+      },
+    ],
+  },
+
+  invariant: {
+    kicker: '変わらないもの',
+    title: 'KernelSU で動くモジュールは、ここでも動きます。',
+    lead: '違いは見た目だけです。以下の契約はすべて上流のままで、一字も変えていません。',
+    rows: [
+      { k: 'カーネルインターフェース', v: '上流 KernelSU の supercall ABI' },
+      { k: 'デーモン', v: 'ksud、同じ契約' },
+      { k: 'モジュール', v: '/data/adb/modules、同じ形式' },
+      { k: 'アプリプロファイル', v: '未変更' },
+      { k: '許可リスト', v: '未変更' },
+      { k: 'su 互換', v: '未変更' },
+      { k: 'SELinux', v: '未変更' },
+      { k: 'ライセンス', v: 'GPL-3.0、上流と同じ' },
+    ],
+  },
+
+  install: {
+    kicker: 'インストール',
+    title: '4 ステップ、1 回のパッチ。',
+    lead:
+      'マネージャーが純正の boot イメージをパッチし、その結果を書き戻します。先にバックアップを——そこだけが取り返しのつかない工程です。',
+    steps: [
+      { n: '01', t: 'バックアップ', d: '現在の boot と init_boot を吸い出し、端末の外に保管します。' },
+      { n: '02', t: 'パッチ', d: 'アプリ → インストール → ファイルを選択してパッチ、で純正イメージを選びます。' },
+      { n: '03', t: '書き込み', d: 'パッチ済みイメージを fastboot で書き戻し、再起動します。' },
+      { n: '04', t: '確認', d: 'ホームのカードがインストール済みになり、ksud kernel supported-kmi が 8 つの KMI を返すはずです。' },
+    ],
+  },
+
+  requirements: {
+    kicker: '動作環境',
+    title: '書き込む前に確認を。',
+    items: [
+      { k: 'Android', v: 'マネージャーは 13+、カーネル側は 12+' },
+      { k: 'アーキテクチャ', v: 'arm64-v8a' },
+      { k: 'カーネル', v: 'GKI android12-5.10 → android17-6.18' },
+      { k: 'Bootloader', v: 'アンロック必須' },
+    ],
+    note:
+      'ロックされた bootloader にはパッチ済みイメージを書き込めません。アンロックは端末を初期化するので、先にアンロックしてからインストールしてください。',
+  },
+
+  download: {
+    kicker: 'ダウンロード',
+    title: 'マネージャーを入手。',
+    lead: 'APK はこのリポジトリの GitHub Actions がビルドします。各リリースに SHA-256 が付きます。',
+    latest: '最新リリース',
+    loading: '最新タグを取得しています…',
+    unavailable: 'GitHub に到達できませんでした。リリースページを直接開いてください。',
+    version: 'バージョン',
+    size: 'サイズ',
+    published: '公開日',
+    source: '取得元',
+    mirror: 'ミラー',
+    noMirror: 'ミラーを使わない',
+    mirrorNote: 'お使いの回線で github.com が遅い場合はミラーを使ってください。',
+    direct: 'GitHub Releases',
+    sha: 'SHA-256',
+    checksum: 'ダウンロードの検証',
+    checksumBody:
+      'ダウンロードしたファイルのダイジェストを下の値と比較してください。Windows では certutil -hashfile <ファイル> SHA256。',
+  },
+
+  mock: {
+    time: '21:36',
+    title: 'XenonSU',
+    working: '稼働中',
+    version: 'バージョン 10000-6',
+    lkm: 'LKM',
+    superuser: 'スーパーユーザー',
+    modules: 'モジュール',
+    managerVersion: 'マネージャー',
+    managerValue: 'v1.0.0 (10000-6)',
+    kernelVersion: 'カーネル',
+    kernelValue: '6.6.118-android15-8-lunarkernel',
+    device: 'デバイス',
+    deviceValue: 'REDMI K90',
+    selinux: 'SELinux',
+    selinuxValue: '強制 · Strict',
+    tabHome: 'ホーム',
+    tabSuperuser: 'スーパーユーザー',
+    tabModules: 'モジュール',
+    tabSettings: '設定',
+  },
+
+  footer: {
+    tagline: 'ColorOS 17 のコンポーネントライブラリで作り直した KernelSU マネージャー。',
+    product: 'プロダクト',
+    resources: 'リソース',
+    project: 'プロジェクト',
+    docs: 'ドキュメント',
+    download: 'ダウンロード',
+    releases: 'リリース',
+    source: 'ソースコード',
+    issues: 'Issues',
+    community: 'コミュニティ',
+    licence: 'ライセンス',
+    built: 'GPL-3.0。このサイトが説明しているリポジトリからビルドされています。',
+    credits: 'KernelSU と COUI の上に構築。',
+  },
+
+  docs: {
+    title: 'ドキュメント',
+    onThisPage: 'このページ',
+    prev: '前へ',
+    next: '次へ',
+    backHome: 'xenonsu.cn に戻る',
+    edit: 'ソース',
+    notFound: 'そのページは存在しません。',
+    notFoundBody: 'アドレスが変わった可能性があります。索引からどうぞ。',
+    sectionGuide: 'ガイド',
+    sectionProject: 'プロジェクト',
+    legacy: '旧サイト',
+    search: 'ドキュメントを検索',
+  },
+};

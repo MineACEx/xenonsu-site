@@ -1,0 +1,506 @@
+.doc {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr) 200px;
+  gap: var(--s-7);
+  align-items: start;
+  padding-block: calc(var(--nav-h) + var(--s-6)) var(--s-9);
+}
+
+/* ---- sidebar ---- */
+
+.doc__side {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--s-5));
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+  max-height: calc(100dvh - var(--nav-h) - var(--s-8));
+  overflow-y: auto;
+  /* Horizontal overflow must stay visible: the selected pill is drawn to the
+     left of the text, and `overflow-y: auto` also clips the x axis, which is
+     what sliced the highlight off at the sidebar edge. */
+  overflow-x: visible;
+  padding: 2px var(--s-2) 2px 10px;
+  margin-left: -10px;
+  scrollbar-width: thin;
+}
+
+.doc__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.doc__back:hover {
+  color: var(--ink-1);
+}
+
+.doc__group {
+  display: grid;
+  gap: 1px;
+}
+
+.doc__group h4,
+.doc__toc h4 {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: var(--s-2);
+}
+
+.doc__link {
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  corner-shape: var(--corner);
+  background: transparent;
+  font-size: 0.8438rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.doc__link:hover {
+  color: var(--ink-1);
+  background: color-mix(in srgb, var(--ink-1) 5%, transparent);
+}
+
+.doc__link.is-on {
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--accent-soft);
+}
+
+/* ---- main ---- */
+
+.doc__main {
+  min-width: 0;
+}
+
+.doc__crumb {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--s-3);
+}
+
+.doc__title {
+  font-size: var(--t-h1);
+  letter-spacing: var(--track-h1);
+  line-height: 1.04;
+}
+
+.doc__desc {
+  margin-top: var(--s-3);
+  font-size: var(--t-lead);
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: var(--measure);
+}
+
+/* ---- prose ---- */
+
+.prose {
+  margin-top: var(--s-7);
+  max-width: var(--measure);
+  font-size: 1rem;
+  line-height: 1.78;
+  color: var(--ink-1);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h2 {
+  margin: var(--s-8) 0 var(--s-3);
+  font-size: 1.625rem;
+  letter-spacing: -0.022em;
+  line-height: 1.24;
+  scroll-margin-top: calc(var(--nav-h) + var(--s-5));
+  position: relative;
+}
+
+.prose h3 {
+  margin: var(--s-6) 0 var(--s-2);
+  font-size: 1.1875rem;
+  letter-spacing: -0.016em;
+  line-height: 1.3;
+  scroll-margin-top: calc(var(--nav-h) + var(--s-5));
+  position: relative;
+}
+
+.doc-anchor {
+  position: absolute;
+  left: -0.85em;
+  color: var(--ink-3);
+  opacity: 0;
+  font-weight: 400;
+  text-decoration: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.prose h2:hover .doc-anchor,
+.prose h3:hover .doc-anchor,
+.doc-anchor:focus-visible {
+  opacity: 1;
+}
+
+.prose p {
+  margin: var(--s-3) 0;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.prose ul,
+.prose ol {
+  margin: var(--s-3) 0;
+  padding-left: 1.35em;
+}
+
+.prose li {
+  margin: 6px 0;
+}
+
+.prose li::marker {
+  color: var(--ink-3);
+}
+
+.prose code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink-1) 7%, transparent);
+  font-size: 0.86em;
+  letter-spacing: -0.01em;
+}
+
+.prose pre {
+  margin: var(--s-4) 0;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  corner-shape: var(--corner);
+  background: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: 1em;
+}
+
+.prose blockquote {
+  margin: var(--s-4) 0;
+  padding: 2px 0 2px var(--s-4);
+  border-left: 2px solid var(--accent);
+  color: var(--ink-2);
+}
+
+.prose table {
+  width: 100%;
+  margin: var(--s-4) 0;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  corner-shape: var(--corner);
+  overflow: hidden;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.prose th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: color-mix(in srgb, var(--ink-1) 4%, transparent);
+}
+
+.prose tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose hr {
+  margin: var(--s-7) 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose img {
+  border-radius: var(--r-md);
+  corner-shape: var(--corner);
+}
+
+/* VitePress containers survive as plain blockquotes with a tinted surface. */
+.prose .custom-block {
+  margin: var(--s-4) 0;
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-md);
+  corner-shape: var(--corner);
+  border: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.prose .custom-block-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* ---- table of contents ---- */
+
+.doc__toc {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--s-5));
+  max-height: calc(100dvh - var(--nav-h) - var(--s-8));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.doc__toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--hairline);
+}
+
+.doc__toc li a {
+  display: block;
+  padding: 5px 0 5px 12px;
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.doc__toc li a:hover {
+  color: var(--ink-1);
+}
+
+.doc__toc li a.is-on {
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+/* ---- pager ---- */
+
+.doc__pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+  margin-top: var(--s-8);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--hairline);
+}
+
+.doc__pagerlink {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  corner-shape: var(--corner);
+  /* Deliberately quiet. At full card scale these out-shouted the article they
+     belong to — they are navigation, not content. */
+  background: color-mix(in srgb, var(--surface) 34%, transparent);
+  border: 1px solid var(--hairline);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.doc__pagerlink:hover {
+  border-color: var(--hairline-strong);
+  background: color-mix(in srgb, var(--surface) 46%, transparent);
+}
+
+.doc__pagerlink span {
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.doc__pagerlink b {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+
+.doc__pagerlink--next {
+  text-align: right;
+}
+
+.doc--missing {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  padding-block: calc(var(--nav-h) + var(--s-9)) var(--s-9);
+}
+
+@media (max-width: 1080px) {
+  .doc {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .doc__toc {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .doc {
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+    padding-block: calc(var(--nav-h) + var(--s-4)) var(--s-8);
+  }
+
+  .doc__side {
+    position: static;
+    display: flex;
+    gap: var(--s-2);
+    overflow-x: auto;
+    max-height: none;
+    padding-bottom: var(--s-2);
+    scrollbar-width: none;
+  }
+
+  .doc__side::-webkit-scrollbar {
+    display: none;
+  }
+
+  .doc__back,
+  .doc__group h4 {
+    display: none;
+  }
+
+  .doc__group {
+    display: flex;
+    gap: var(--s-2);
+  }
+
+  .doc__link {
+    margin: 0;
+    white-space: nowrap;
+    padding: 7px 13px;
+    border: 1px solid var(--hairline);
+    font-size: 0.8125rem;
+  }
+
+  .doc__link.is-on {
+    border-color: var(--accent);
+  }
+
+  .prose h2 {
+    margin-top: var(--s-7);
+    font-size: 1.375rem;
+  }
+
+  .prose pre {
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+    border-inline: 0;
+    padding-inline: var(--gutter);
+  }
+
+  .doc__pager {
+    grid-template-columns: 1fr;
+  }
+
+  .doc__pagerlink--next {
+    text-align: left;
+  }
+}
+
+
+/* The source documents mark up in-card links as `<a class="pill VPButton brand">`.
+   Those classes come from VitePress and mean nothing here, so an un-styled anchor
+   would render as a bare underlined link inside a card. Give them button shape. */
+.prose a.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--s-3);
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  /* `.prose a` colours links with the accent and `.pill--solid` flips the label to
+     white; without this the two cancelled out and the button rendered as an empty
+     coloured slab with no text. */
+  color: var(--ink-1) !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none !important;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.prose a.pill:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+
+.prose a.pill.brand {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.prose a.pill.brand:hover {
+  background: color-mix(in oklab, var(--accent) 90%, white);
+}
+
+/* The cards the source wraps these in. */
+.prose .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--s-4);
+  margin: var(--s-5) 0;
+}
+
+.prose .step-card {
+  padding: var(--s-5);
+  border-radius: var(--r-md);
+  corner-shape: var(--corner);
+  background: var(--card-fill);
+  backdrop-filter: var(--card-blur);
+  border: 1px solid var(--hairline);
+}
+
+.prose .step-card h3 {
+  margin-top: 0;
+}

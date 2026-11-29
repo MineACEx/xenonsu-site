@@ -1,0 +1,193 @@
+import type { Dict } from './dict';
+
+export const zh: Dict = {
+  meta: {
+    title: 'XenonSU —— 用 ColorOS 17 组件库重写的 KernelSU 管理器',
+    description:
+      'XenonSU 驱动与 KernelSU 相同的 supercall ABI，内核侧一行未改；所有界面由 COUI 绘制，卡片使用 G2 连续曲率圆角。',
+  },
+
+  nav: {
+    product: '产品',
+    docs: '文档',
+    download: '下载',
+    github: 'GitHub',
+    language: '语言',
+    theme: '外观',
+    themeLight: '浅色',
+    themeDark: '深色',
+    themeAuto: '跟随系统',
+    menu: '菜单',
+    close: '关闭',
+  },
+
+  hero: {
+    eyebrow: 'KernelSU · ColorOS 17',
+    title: 'Root|也是彩色的',
+    lead:
+      '一个该长在 ColorOS 手机上的管理器。同一套内核接口、同一种模块格式、同一个 su——变的只是你看到的表面，而它现在由 ColorOS 自己那套组件库绘制。',
+    primary: '获取 XenonSU',
+    secondary: '读文档',
+    legacy: '旧官网',
+    legacyHref: 'https://mineacex.github.io/XenonSU/zh/',
+    facts: [
+      { k: '8', v: '个内置内核模块' },
+      { k: '5', v: '种语言' },
+      { k: 'GPL-3.0', v: '与上游一致' },
+    ],
+    meta: 'GPL-3.0 · arm64-v8a · Android 13+',
+  },
+
+  stage: { scroll: '滚动' },
+
+  features: {
+    kicker: '变了什么',
+    title: '内核没动，表面全换了。',
+    lead:
+      'XenonSU 让 KernelSU 的行为保持完全一致，只替换你眼睛看到的一切。root 的工作方式一步都没挪。',
+    items: [
+      {
+        title: '内核级，不是外壳',
+        body:
+          'root 由内核模块授予，不靠改系统分区。磁盘上不留修改痕迹，/system 保持出厂原样。',
+      },
+      {
+        title: 'G2，无处不在',
+        body:
+          '卡片使用连续曲率圆角：超椭圆在直边与角相接处的曲率归零，所以没有可见的折痕。胶囊用采样出的裁剪路径做同样处理。',
+      },
+      {
+        title: '凝光，不是色块',
+        body:
+          '栏体不是一块固定透明的底板。高光跟着滚动走，表面因此读起来像玻璃底下有光在移动。',
+      },
+      {
+        title: '浅色、深色、AMOLED、莫奈',
+        body:
+          '四种模式，加上从壁纸取色的莫奈动态取色、可自定的主题色，以及让强调色跟随桌面图标。',
+      },
+      {
+        title: 'LKM 覆盖 Android 12–17',
+        body:
+          '内置的 ksud 携带八个 KMI 的预编译内核模块，从 android12-5.10 到 android17-6.18，不必改动系统分区。',
+      },
+      {
+        title: '五种语言',
+        body: '英文、简体中文、繁体中文、日文、俄文完整发布，每页都有语言切换。',
+      },
+    ],
+  },
+
+  invariant: {
+    kicker: '没变的部分',
+    title: '能在 KernelSU 上跑的模块，这里也能跑。',
+    lead: '分歧只在视觉。下面每一条契约都是上游那份，一字未改。',
+    rows: [
+      { k: '内核接口', v: '上游 KernelSU 的 supercall ABI' },
+      { k: '守护进程', v: 'ksud，同一份契约' },
+      { k: '模块', v: '/data/adb/modules，同一种格式' },
+      { k: '应用配置', v: '未改动' },
+      { k: '授权列表', v: '未改动' },
+      { k: 'su 兼容', v: '未改动' },
+      { k: 'SELinux', v: '未改动' },
+      { k: '协议', v: 'GPL-3.0，与上游一致' },
+    ],
+  },
+
+  install: {
+    kicker: '安装',
+    title: '四步，一次修补。',
+    lead: '管理器修补原厂 boot 镜像，你把结果刷回去。先备份——那是整条流程里唯一不可逆的一步。',
+    steps: [
+      { n: '01', t: '备份', d: '导出当前的 boot 与 init_boot，别留在设备上。' },
+      { n: '02', t: '修补', d: '打开应用 → 安装 → 选择文件并修补，选中你的原厂镜像。' },
+      { n: '03', t: '刷入', d: '用 fastboot 把修补后的镜像写回去，重启。' },
+      { n: '04', t: '验证', d: '主页卡片应显示已安装，ksud kernel supported-kmi 应列出八个 KMI。' },
+    ],
+  },
+
+  requirements: {
+    kicker: '环境要求',
+    title: '刷之前先对一遍。',
+    items: [
+      { k: 'Android', v: '管理器需 13+，内核侧需 12+' },
+      { k: '架构', v: 'arm64-v8a' },
+      { k: '内核', v: 'GKI android12-5.10 → android17-6.18' },
+      { k: 'Bootloader', v: '必须解锁' },
+    ],
+    note: '未解锁的 bootloader 刷不进修补镜像。解锁会清空设备——先解锁，再安装。',
+  },
+
+  download: {
+    kicker: '下载',
+    title: '拿到管理器。',
+    lead: 'APK 由本仓库的 GitHub Actions 构建，每个 release 都附带 SHA-256。',
+    latest: '最新版本',
+    loading: '正在读取最新 tag…',
+    unavailable: '连不上 GitHub，请直接打开 releases 页面。',
+    version: '版本',
+    size: '大小',
+    published: '发布于',
+    source: '来源',
+    mirror: '镜像',
+    noMirror: '不使用镜像',
+    mirrorNote: '如果 github.com 在你的网络下很慢，走镜像。',
+    direct: 'GitHub Releases',
+    sha: 'SHA-256',
+    checksum: '校验下载',
+    checksumBody: '把你下载到文件的摘要与下面的值对比。Windows 下：certutil -hashfile <文件> SHA256。',
+  },
+
+  mock: {
+    time: '21:36',
+    title: 'XenonSU',
+    working: '工作中',
+    version: '版本：10000-6',
+    lkm: 'LKM',
+    superuser: '超级用户',
+    modules: '模块',
+    managerVersion: '管理器版本',
+    managerValue: 'v1.0.0 (10000-6)',
+    kernelVersion: '内核版本',
+    kernelValue: '6.6.118-android15-8-lunarkernel',
+    device: '设备型号',
+    deviceValue: 'REDMI K90',
+    selinux: 'SELinux 状态',
+    selinuxValue: '强制 · 严格',
+    tabHome: '主页',
+    tabSuperuser: '超级用户',
+    tabModules: '模块',
+    tabSettings: '设置',
+  },
+
+  footer: {
+    tagline: '一个用 ColorOS 17 组件库重写的 KernelSU 管理器。',
+    product: '产品',
+    resources: '资源',
+    project: '项目',
+    docs: '文档',
+    download: '下载',
+    releases: '发行版',
+    source: '源码',
+    issues: '问题反馈',
+    community: '社区',
+    licence: '协议',
+    built: 'GPL-3.0。由它所记录的那个仓库构建。',
+    credits: '构建于 KernelSU 与 COUI 之上。',
+  },
+
+  docs: {
+    title: '文档',
+    onThisPage: '本页内容',
+    prev: '上一篇',
+    next: '下一篇',
+    backHome: '返回 xenonsu.cn',
+    edit: '源文件',
+    notFound: '这一页不存在。',
+    notFoundBody: '地址可能已经变了。从索引开始吧。',
+    sectionGuide: '指南',
+    sectionProject: '项目',
+    legacy: '旧官网',
+    search: '搜索文档',
+  },
+};

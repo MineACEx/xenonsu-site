@@ -1,0 +1,126 @@
+import {
+  useScroll,
+  useSpring,
+  useTransform,
+  motion,
+  useReducedMotion,
+  useMotionValueEvent,
+} from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import Lightning, { type LightningHandle } from 'lightning-overlay';
+import { CursorGlow } from './CursorGlow';
+import './ScrollStage.css';
+import './PointerFocus.css';
+
+/**
+ * One bolt per descent.
+ *
+ * The storm is a punctuation mark, not a light show: a single strike fires once
+ * you have committed to scrolling down, and then nothing until you return to the
+ * top. Returning to the top re-arms it, so a second full descent produces a
+ * second strike — and only one.
+ */
+const STRIKE_AT = 0.18;
+
+export function ScrollStage() {
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+
+  const [isDark, setIsDark] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark',
+  );
+
+  // The theme lives on <html>, not in React state, so the stage observes it.
+  // The observer is on the document rather than on scroll: scroll events stop
+  // once the reader reaches the bottom, and a toggle after that would never be
+  // noticed.
+  useEffect(() => {
+    const read = () => setIsDark(document.documentElement.dataset.theme === 'dark');
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => mo.disconnect();
+  }, []);
+
+  const p = useSpring(scrollYProgress, {
+    stiffness: reduced ? 1000 : 260,
+    damping: 40,
+    mass: 0.6,
+    restDelta: 0.001,
+  });
+
+  const rise = useTransform(p, [0, 1], ['26%', '96%']);
+  const washAY = useTransform(p, [0, 1], [0, -180]);
+  const washAO = useTransform(p, [0, 0.5, 1], [0.55, 0.38, 0.22]);
+  const washBY = useTransform(p, [0, 1], [0, 220]);
+  const washBO = useTransform(p, [0, 0.5, 1], [0.4, 0.26, 0.14]);
+
+  const bolt = useRef<LightningHandle>(null);
+
+  // Triggered, not scheduled. An earlier version handed the engine a
+  // scroll-derived visibility and let it run its own timer, which fires once on
+  // mount and then never again — the bolt count became a function of how long the
+  // page had been open instead of how far you had gone.
+  // One-shot latch.
+  //
+  // `fired` stays true for the rest of the descent, so no amount of back-and-forth
+  // in the middle of the page produces a second bolt. It clears only when progress
+  // returns to the top, which is the shape of "a new descent" rather than "a new
+  // scroll event".
+  const fired = useRef(false);
+  const prev = useRef(0);
+
+  useMotionValueEvent(p, 'change', v => {
+    const down = v > prev.current;
+    prev.current = v;
+
+    if (v < 0.04) {
+      fired.current = false;
+      return;
+    }
+
+    if (!fired.current && down && v >= STRIKE_AT) {
+      fired.current = true;
+      bolt.current?.strike();
+    }
+  });
+
+  return (
+    <div className="stage" aria-hidden="true">
+      <div className="stage__base" />
+      <motion.div className="stage__rise" style={{ height: rise }} />
+
+      {/* The drifting washes are light-on-dark by construction, so they are
+          light-theme only: on the almost-black field they read as a grey bloom
+          sitting behind the headline. */}
+      {!isDark && (
+        <>
+          <motion.div className="stage__wash stage__wash--top" style={{ y: washAY, opacity: washAO }} />
+          <motion.div className="stage__wash stage__wash--bottom" style={{ y: washBY, opacity: washBO }} />
+        </>
+      )}
+
+      {isDark && !reduced && (
+        <Lightning
+          ref={bolt}
+          visibility={1}
+          palette="ember"
+          intensity={0.9}
+          glow={0.75}
+          flash={0.55}
+          thickness={1}
+          branching={0.75}
+          interval={[3400, 8000]}
+          paused
+          muted
+          boltZIndex={2}
+          glowZIndex={1}
+          style={{ position: 'absolute', inset: 0 }}
+        />
+      )}
+
+      <CursorGlow />
+      <div className="stage__grain" />
+    </div>
+  );
+}

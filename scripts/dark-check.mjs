@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ channel: 'chrome' });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await ctx.newPage();
+await page.addInitScript(() => localStorage.setItem('xenonsu.theme', 'dark'));
+await page.goto('http://localhost:4330/zh', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1500);
+await page.mouse.move(2, 2);
+await page.waitForTimeout(600);
+await page.screenshot({ path: '.shots-v4/dark-now.png' });
+await browser.close();
+console.log('ok');

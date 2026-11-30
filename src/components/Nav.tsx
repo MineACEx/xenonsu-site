@@ -5,6 +5,7 @@ import { Logo } from './Marks';
 import { useLang, useSwitchLang } from '../lib/useLang';
 import { useTheme, type ThemeMode } from '../lib/theme';
 import { LANGS, LANG_LABEL, type Lang } from '../i18n/types';
+import { docNav } from '../lib/docs';
 import './Nav.css';
 
 // Three-state cycling looks right and is not: when the OS preference is light,
@@ -19,6 +20,7 @@ export function Nav() {
   const { mode, resolved, setMode } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [sheet, setSheet] = useState(false);
+  const [docsOpen, setDocsOpen] = useState(false);
   const loc = useLocation();
 
   useEffect(() => {
@@ -119,10 +121,50 @@ export function Nav() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="sheet__inner shell">
-              <Link to={to('/')}>{dict.nav.product}</Link>
-              <Link to={to('/docs')}>{dict.nav.docs}</Link>
-              <Link to={to('/download')}>{dict.nav.download}</Link>
+            <div className="sheet__inner">
+              <Link to={to('/')} onClick={() => setSheet(false)}>{dict.nav.product}</Link>
+
+              {/*
+                * Docs expands in place instead of navigating.
+                *
+                * The menu used to send the reader to /docs and then the sidebar had to
+                * be found again. Opening the sections here means one tap from the menu
+                * to any page, and it keeps the menu as the single place navigation
+                * lives on a phone.
+                */}
+              <div className={`sheet__group${docsOpen ? ' is-open' : ''}`}>
+                <button
+                  type="button"
+                  className="sheet__toggle"
+                  aria-expanded={docsOpen}
+                  onClick={() => setDocsOpen(o => !o)}
+                >
+                  <span>{dict.nav.docs}</span>
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6.2 8 10.2l4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+                <div className="sheet__sub">
+                  <div>
+                    {docNav(lang).map(g => (
+                      <div key={g.key} className="sheet__subgroup">
+                        <p>{g.key === 'guide' ? dict.docs.sectionGuide : dict.docs.sectionProject}</p>
+                        {g.entries.map(e => (
+                          <Link
+                            key={e.slug}
+                            to={`/${lang}/docs/${e.slug}`}
+                            onClick={() => setSheet(false)}
+                          >
+                            {e.title}
+                          </Link>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <Link to={to('/download')} onClick={() => setSheet(false)}>{dict.nav.download}</Link>
               <a href="https://github.com/MineACEx/XenonSU" target="_blank" rel="noreferrer noopener">
                 {dict.nav.github}
               </a>

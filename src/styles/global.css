@@ -59,19 +59,28 @@ a {
   text-decoration: none;
 }
 
+/*
+ * No blue tap flash, anywhere.
+ *
+ * Chrome's default highlight is a saturated blue rectangle that ignores the
+ * element's own shape, so on a link with a squircle corner it paints a hard box
+ * over the rounded edge. The press feedback this site uses is the lift on
+ * buttons; the flash adds nothing and contradicts it.
+ *
+ * This has to be on `*`, not on `button`: the flash also appears on anchors, and
+ * the mobile menu's entries are anchors. Setting it on one element type is what
+ * left the menu still flashing.
+ */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
 button {
   font: inherit;
   color: inherit;
   background: none;
   border: 0;
   cursor: pointer;
-  /*
-   * No blue tap flash. Chrome's default highlight is a saturated blue rectangle that
-   * ignores the element's own shape, so on a card with a squircle corner it paints a
-   * hard box over the rounded edge. The press feedback this site uses is the lift on
-   * buttons; the flash adds nothing and contradicts it.
-   */
-  -webkit-tap-highlight-color: transparent;
 }
 
 code,

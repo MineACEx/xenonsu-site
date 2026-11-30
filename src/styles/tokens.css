@@ -136,6 +136,8 @@
      Two different radii made the materials look unrelated when they overlapped. */
   --card-blur: blur(14px) saturate(145%);
   --bar-blur: saturate(160%) blur(20px);
+  /* How far the sticky bar's controls stay from the glass edge. */
+  --nav-edge: clamp(14px, 2.4vw, 34px);
 
   --nav-h: 56px;
 }

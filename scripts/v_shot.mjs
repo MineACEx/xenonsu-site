@@ -1,0 +1,11 @@
+import { chromium, devices } from 'playwright';
+const B = 'http://127.0.0.1:4400';
+const browser = await chromium.launch({ channel: 'chrome' });
+const m = await browser.newContext({ ...devices['iPhone 13'] });
+const mp = await m.newPage();
+await mp.goto(B + '/zh/docs/guide/installation', { waitUntil: 'networkidle' });
+await mp.evaluate(() => localStorage.setItem('xenonsu.announcement.v1-0-0','1'));
+await mp.reload({ waitUntil: 'networkidle' });
+await mp.waitForTimeout(2200);
+await mp.screenshot({ path: '.shots-v4/pre-fixed.png' });
+await browser.close();

@@ -36,8 +36,7 @@ export function DocPage() {
     <div className="doc shell">
       <DocSidebar nav={nav} lang={lang} dict={dict} active={slug} />
 
-      {/* Narrow viewports get the accordion instead; the rail is display:none there. */}
-      <DocsAccordion nav={nav} lang={lang} dict={dict} active={slug} />
+
 
       <main className="doc__main">
         <Reveal>
@@ -178,64 +177,6 @@ function DocSidebar({
  * cannot interpolate to an intrinsic height. The content is measured once per
  * open/close; a ResizeObserver keeps it honest if a locale changes the wrapping.
  */
-function DocsAccordion({
-  nav,
-  lang,
-  dict,
-  active,
-}: {
-  nav: ReturnType<typeof docNav>;
-  lang: string;
-  dict: ReturnType<typeof useLang>['dict'];
-  active: string;
-}) {
-  const activeGroup = nav.find(g => g.entries.some(e => e.slug === active))?.key ?? nav[0]?.key;
-  const [open, setOpen] = useState<string | null>(activeGroup ?? null);
-
-  // Following a link inside a collapsed group should not leave the reader looking
-  // at a shut panel.
-  useEffect(() => {
-    const g = nav.find(x => x.entries.some(e => e.slug === active));
-    if (g) setOpen(g.key);
-  }, [active, nav]);
-
-  return (
-    <div className="acc">
-      {nav.map(group => {
-        const isOpen = open === group.key;
-        return (
-          <div className={`acc__group${isOpen ? ' is-open' : ''}`} key={group.key}>
-            <button
-              type="button"
-              className="acc__head"
-              aria-expanded={isOpen}
-              onClick={() => setOpen(isOpen ? null : group.key)}
-            >
-              <span>{group.key === 'guide' ? dict.docs.sectionGuide : dict.docs.sectionProject}</span>
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4 6.2 8 10.2l4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            <div className="acc__body">
-              <div className="acc__inner">
-                {group.entries.map(e => (
-                  <NavLink
-                    key={e.slug}
-                    to={`/${lang}/docs/${e.slug}`}
-                    className={() => `acc__link${e.slug === active ? ' is-on' : ''}`}
-                  >
-                    {e.title}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
 function DocToc({ headings, label }: { headings: Heading[]; label: string }) {
   const [activeId, setActiveId] = useState<string>('');
 

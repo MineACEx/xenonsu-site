@@ -399,15 +399,24 @@
  * condition the reader actually perceives.
  */
 .nav .nav__inner {
-  /* Inset from the viewport on both sides, but never wider than the content column. */
-  max-width: min(var(--shell) - 2 * var(--gutter), 100% - 2 * var(--nav-edge));
+  /*
+   * Wide by default, narrow once the bar sticks.
+   *
+   * The mark and the controls live at the screen sides from the first paint — that
+   * is the resting state of a site masthead. Scrolling pulls them inward to the
+   * content column so the wider page behind them is unobstructed, which is the
+   * behaviour the reader notices: the bar tightens as it goes.
+   *
+   * An earlier version had this inverted (narrow at rest, wide once stuck), which
+   * meant the controls only reached the sides after the frosted material appeared —
+   * the two changes landed at once and neither read as its own motion.
+   */
+  max-width: calc(100% - 2 * var(--nav-edge));
   transition: max-width 420ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .nav--scrolled .nav__inner {
-  /* Full width minus the edge inset: the controls reach the screen sides without
-     touching them. */
-  max-width: calc(100% - 2 * var(--nav-edge));
+  max-width: min(var(--shell) - 2 * var(--gutter), 100% - 2 * var(--nav-edge));
 }
 
 @media (max-width: 960px) {

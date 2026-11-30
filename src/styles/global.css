@@ -86,10 +86,17 @@ svg {
   color: var(--ink-1);
 }
 
+/*
+ * Focus ring for keyboard users.
+ *
+ * This rule used to set `border-radius: 4px` as well, which silently rounded any
+ * focused element to 4 px — a modal panel inheriting it looked like it had lost its
+ * corner geometry entirely. A focus ring must not change the shape of the thing
+ * it is outlining.
+ */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 /* ---- layout primitives ---- */

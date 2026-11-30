@@ -106,7 +106,7 @@ export function Announcement() {
         />
 
         <footer className="ann__foot">
-          <button className="pill pill--solid ann__ok" type="button" onClick={close}>
+          <button className="pill pill--solid pill--lift ann__ok" type="button" onClick={close}>
             {dict.announcement.confirm}
           </button>
         </footer>

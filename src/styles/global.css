@@ -215,12 +215,72 @@ svg {
 }
 
 .pill--solid {
-  /* The primary action keeps the light theme's indigo in BOTH themes, with white
-     label on top. `--accent` is a light periwinkle under [data-theme='dark'] for
-     text and borders; using it as a filled button surface gave a pale button with
-     a washed-out label, so the button looked different in the two themes. */
+  /* The primary action keeps a solid fill in both themes with a white label:
+     `--accent` changes per theme and using it as a button surface made the button
+     a different object in each one. */
   background: var(--x-indigo);
   color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+:root[data-theme='dark'] .pill--solid {
+  /* Warm sun, matching the accent the rest of the dark theme uses. */
+  background: linear-gradient(135deg, #ff9d5c 0%, #ff7a9c 100%);
+  color: #1a0f06;
+}
+
+/*
+ * Shimmer.
+ *
+ * A narrow, skewed highlight that crosses the button on a long interval. It has
+ * to pass *through* the pill, so it is clipped by the button's own box and drawn
+ * beneath the label — a sweep over the text would smear it.
+ *
+ * 6 s apart rather than continuous: this is the page's primary action, and a
+ * surface that is always glinting stops reading as a highlight and starts reading
+ * as a loading state.
+ */
+.pill--solid::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: -40%;
+  width: 42%;
+  z-index: -1;
+  pointer-events: none;
+  transform: skewX(-18deg) translateX(-120%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, #ffffff 26%, transparent) 46%,
+    color-mix(in srgb, #ffffff 40%, transparent) 52%,
+    transparent 100%
+  );
+  animation: pillShimmer 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pillShimmer {
+  /* The movement occupies roughly the first fifth of the cycle; the rest is the
+     pause that makes the next pass feel like an event rather than a loop. */
+  0% {
+    transform: skewX(-18deg) translateX(-120%);
+  }
+  22% {
+    transform: skewX(-18deg) translateX(320%);
+  }
+  100% {
+    transform: skewX(-18deg) translateX(320%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill--solid::after {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 .pill--solid:hover {

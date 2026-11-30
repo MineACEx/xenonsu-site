@@ -151,9 +151,17 @@
   --hairline: rgba(255, 255, 255, 0.08);
   --hairline-strong: rgba(255, 255, 255, 0.14);
 
-  --accent: #8fa0ff;
-  --accent-soft: rgba(143, 160, 255, 0.16);
-  --accent-ink: #0e1017;
+  /*
+   * Warm sun in the dark theme.
+   *
+   * This was the light theme's periwinkle lifted for contrast, which meant the
+   * manager mock and every accent surface on the page were still blue at night —
+   * the same blue the light theme uses. The accent now follows the same warm plate
+   * the app icon switches to, so the whole surface reads as one theme.
+   */
+  --accent: #ff9d5c;
+  --accent-soft: rgba(255, 157, 92, 0.16);
+  --accent-ink: #1a0f06;
   --glow-a: rgba(0, 122, 255, 0.55);
   --glow-b: rgba(255, 152, 61, 0.5);
   --cursor-tint: rgba(255, 255, 255, 0.34);

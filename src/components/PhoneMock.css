@@ -252,7 +252,9 @@
 }
 
 .phone__tab.is-on {
-  color: #0a84ff;
+  /* Was a fixed iOS blue. The active tab is the mock's primary signal, so it takes
+     the theme accent — which is warm in the dark theme. */
+  color: var(--accent);
 }
 
 .phone__tab.is-on em {
@@ -261,7 +263,19 @@
 
 
 :root[data-theme='dark'] .phone__hero {
-  background: linear-gradient(108deg, #1b2a42 0%, #223049 42%, var(--surface) 100%);
+  /*
+   * The hero card is the first thing on the mock, so it carries the theme colour
+   * most visibly. It was a hard-coded navy that matched the old periwinkle accent;
+   * with the accent now warm, the card follows it — mixed well down toward the
+   * surface, because the card is a background and the title above it is the
+   * element that should carry full-strength accent.
+   */
+  background: linear-gradient(
+    108deg,
+    color-mix(in srgb, var(--accent) 16%, var(--surface)) 0%,
+    color-mix(in srgb, var(--accent) 10%, var(--surface)) 42%,
+    var(--surface) 100%
+  );
 }
 
 :root[data-theme='dark'] .phone__hero b {

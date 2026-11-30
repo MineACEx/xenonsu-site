@@ -77,8 +77,10 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: linear-gradient(140deg, var(--x-blue), var(--x-indigo));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--x-indigo) 16%, transparent);
+  /* Follows the accent, so it is warm in the dark theme rather than a blue spark
+     inside an otherwise warm chip. */
+  background: linear-gradient(140deg, var(--accent), color-mix(in srgb, var(--accent) 62%, #ffffff));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
   /*
    * A slow breath, not a blink.
    *

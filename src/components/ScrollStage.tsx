@@ -7,8 +7,10 @@ import {
   useMotionValueEvent,
 } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import Lightning, { type LightningHandle } from 'lightning-overlay';
 import { CursorGlow } from './CursorGlow';
+import { Starfield } from './Starfield';
 import './ScrollStage.css';
 import './PointerFocus.css';
 
@@ -24,6 +26,17 @@ const STRIKE_AT = 0.18;
 
 export function ScrollStage() {
   const reduced = useReducedMotion();
+  const { pathname } = useLocation();
+
+  /**
+   * Is this the home page?
+   *
+   * /zh, /zh/ and / are home; /zh/docs/... and /zh/download are not. The path is
+   * split rather than pattern-matched so the check cannot be fooled by a language
+   * code that happens to look like a route.
+   */
+  const segments = pathname.split('/').filter(Boolean);
+  const isHome = segments.length <= 1;
   const { scrollYProgress } = useScroll();
 
   const [isDark, setIsDark] = useState(
@@ -50,6 +63,16 @@ export function ScrollStage() {
   });
 
   const rise = useTransform(p, [0, 1], ['26%', '96%']);
+
+  /**
+   * The sky is the complement of the tide.
+   *
+   * Both are driven from the same progress value, so they can never disagree: at
+   * any scroll position the stars stop exactly where the colour starts. Computing
+   * one from the other (rather than two independent transforms) is what guarantees
+   * that instead of leaving a band of sky showing above the water at some positions.
+   */
+  const skyHeight = useTransform(p, [0, 1], ['74%', '4%']);
   const washAY = useTransform(p, [0, 1], [0, -180]);
   const washAO = useTransform(p, [0, 0.5, 1], [0.55, 0.38, 0.22]);
   const washBY = useTransform(p, [0, 1], [0, 220]);
@@ -90,6 +113,13 @@ export function ScrollStage() {
       <div className="stage__base" />
       <motion.div className="stage__rise" style={{ height: rise }} />
 
+      {/* Stars live in the space above the tide. The wrapper's height is the exact
+          complement of the tide's, so a star is clipped the instant the colour
+          reaches it, and the whole field travels up with the page as you scroll. */}
+      <motion.div className="stage__sky" style={{ height: skyHeight }}>
+        <Starfield visible={isDark} />
+      </motion.div>
+
       {/* The drifting washes are light-on-dark by construction, so they are
           light-theme only: on the almost-black field they read as a grey bloom
           sitting behind the headline. */}
@@ -100,7 +130,7 @@ export function ScrollStage() {
         </>
       )}
 
-      {isDark && !reduced && (
+      {isDark && !reduced && isHome && (
         <Lightning
           ref={bolt}
           visibility={1}

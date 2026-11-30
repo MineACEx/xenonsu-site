@@ -21,6 +21,17 @@ export function Hero() {
   // A literal | in the dictionary is an explicit line break, because CJK has no
   // spaces to split on and the two halves read as separate statements.
   const isCjk = /[\u3040-\u30ff\u4e00-\u9fff]/.test(dict.hero.title);
+  /**
+   * Which word carries the gradient.
+   *
+   * CJK dictionaries have no spaces, so the whole title is a single "word" and an
+   * index check would colour the entire line. This instead looks for the brand
+   * token itself — "Root" or "root" — and falls back to the first word only when
+   * the title does not contain it.
+   */
+  const isAccentWord = (w: string, i: number) =>
+    /\broot\b/i.test(dict.hero.title) ? /^root\b/i.test(w.trim()) : i === 0;
+
   const words = dict.hero.title.split('|').flatMap(part =>
     /[\u3040-\u30ff\u4e00-\u9fff]/.test(part) ? [part] : part.split(' ').filter(Boolean),
   );
@@ -43,6 +54,15 @@ export function Hero() {
           {words.map((w, i) => (
             <span className="hero__word" key={i}>
               <motion.span
+                /**
+                 * Only the first word carries the gradient.
+                 *
+                 * The headline is "Root" plus a statement about it; colouring the
+                 * whole line would make the accent decorative rather than a
+                 * pointer at the subject. Every locale has "Root" first, so the
+                 * index is a safe key across all three dictionaries.
+                 */
+                data-grad={isAccentWord(w, i) ? 'true' : undefined}
                 initial={{ y: isCjk ? '0.42em' : '108%', opacity: isCjk ? 0 : 1 }}
                 animate={{ y: '0%', opacity: 1 }}
                 transition={{

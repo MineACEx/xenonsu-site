@@ -23,7 +23,7 @@ export const ja: Dict = {
 
   hero: {
     eyebrow: 'KernelSU · ColorOS 17',
-    title: 'root を ColorOS の色で',
+    title: 'root|を ColorOS の色で',
     lead:
       'ColorOS の端末に似合うマネージャー。カーネルインターフェースも、モジュール形式も、su も同じまま——変わったのは見える表面だけで、そこは ColorOS 自身が使っているコンポーネントライブラリで描かれています。',
     primary: 'XenonSU を入手',

@@ -1,7 +1,7 @@
 ---
-id: v1-beta
+id: v1-0-0
 date: 2026-11-30
-title: v1.0.0-beta is out
+title: v1.0.0 is out
 ---
 
 ## What this release is

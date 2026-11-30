@@ -92,11 +92,6 @@ export function Announcement() {
             <h2 id="ann-title" className="ann__title">{data.title}</h2>
             {data.date && <time className="ann__date" dateTime={data.date}>{data.date}</time>}
           </div>
-          <button className="ann__close" type="button" onClick={close} aria-label={dict.announcement.close}>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-            </svg>
-          </button>
         </header>
 
         <div

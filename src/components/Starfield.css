@@ -1,0 +1,37 @@
+/*
+ * The sky is whatever the tide has not reached yet.
+ *
+ * Anchored to the top and sized from the tide's own height, so the boundary
+ * between stars and water is the water's top edge — not a guess. `overflow:
+ * hidden` does the occlusion: a star below the line is simply outside the box.
+ */
+.starfield {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.starfield[data-on='true'] {
+  opacity: 1;
+}
+
+.starfield__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Light theme has no sky to put them in. */
+:root[data-theme='light'] .starfield {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield__canvas {
+    opacity: 0.6;
+  }
+}

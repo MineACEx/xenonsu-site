@@ -162,3 +162,20 @@
 :root[data-theme='dark'] .stage__wash {
   display: none;
 }
+
+
+/*
+ * The sky sits above the tide in the stacking order so stars are not tinted by
+ * the rising colour, and its height is the tide's complement — the boundary
+ * between them is the water's own edge.
+ */
+.stage__sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+  will-change: height;
+}

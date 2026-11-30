@@ -127,10 +127,8 @@
 }
 
 .ann__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--s-4);
+  /* No close button: the footer's confirm action is the single exit, and Escape
+     still works. A small × in the corner competed with it for the same job. */
   padding: var(--s-6) var(--s-6) var(--s-4);
   border-bottom: 1px solid var(--hairline);
 }
@@ -158,28 +156,6 @@
   font-size: 0.75rem;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
-}
-
-.ann__close {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid var(--hairline);
-  background: transparent;
-  color: var(--ink-3);
-  transition:
-    color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out);
-}
-
-.ann__close:hover {
-  color: var(--ink-1);
-  background: color-mix(in srgb, var(--ink-1) 6%, transparent);
-  border-color: var(--hairline-strong);
 }
 
 .ann__body {

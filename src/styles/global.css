@@ -65,6 +65,12 @@ button {
   background: none;
   border: 0;
   cursor: pointer;
+  /*
+   * No blue tap flash. Chrome's default highlight is a saturated blue rectangle that
+   * ignores the element's own shape, so on a card with a squircle corner it paints a
+   * hard box over the rounded edge. The press feedback this site uses is the lift on
+   * buttons; the flash adds nothing and contradicts it.
+   */
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -238,7 +244,7 @@ svg {
  * to pass *through* the pill, so it is clipped by the button's own box and drawn
  * beneath the label — a sweep over the text would smear it.
  *
- * 6 s apart rather than continuous: this is the page's primary action, and a
+ * 4.2 s apart rather than continuous: this is the page's primary action, and a
  * surface that is always glinting stops reading as a highlight and starts reading
  * as a loading state.
  */
@@ -259,7 +265,7 @@ svg {
     color-mix(in srgb, #ffffff 40%, transparent) 52%,
     transparent 100%
   );
-  animation: pillShimmer 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: pillShimmer 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes pillShimmer {
@@ -326,4 +332,39 @@ svg {
   font-size: 0.9375rem;
   line-height: 1.7;
   opacity: 0;
+}
+
+/*
+ * Theme-change veil.
+ *
+ * Sits above everything, is never interactive, and only exists for the duration of
+ * one crossfade. `backdrop-filter` is animated from a literal blur(0px) because
+ * `none` cannot be interpolated — the same constraint the dialog scrim has.
+ */
+#theme-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  backdrop-filter: blur(0px);
+}
+
+#theme-veil.is-on {
+  animation: themeVeil 420ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes themeVeil {
+  0% {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  22% {
+    opacity: 1;
+    backdrop-filter: blur(18px) saturate(120%);
+  }
+  100% {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
 }

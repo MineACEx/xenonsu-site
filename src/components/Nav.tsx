@@ -44,7 +44,10 @@ export function Nav() {
 
   return (
     <>
-      <header className={`nav${scrolled ? ' nav--scrolled' : ''}`}>
+            {/* `nav--sheet` gives the bar the same material as `nav--scrolled`, so the
+          header is frosted while the menu is open even at the very top of the page,
+          where there is nothing scrolling under it yet. */}
+      <header className={`nav${scrolled ? ' nav--scrolled' : ''}${sheet ? ' nav--sheet' : ''}`}>
         <div className="nav__inner shell">
           <Link to={to('/')} className="nav__brand" aria-label="XenonSU">
             <Logo size={26} />

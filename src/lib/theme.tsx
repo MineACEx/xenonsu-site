@@ -28,6 +28,41 @@ function readStored(): ThemeMode {
   return 'auto';
 }
 
+/**
+ * A momentary full-screen blur that covers the instant the palette swaps.
+ *
+ * Every surface on the page — the stage gradient, the cards' backdrop-filter, the
+ * star field — repaints in the same frame when `data-theme` flips, and the change
+ * reads as a hard cut. A brief frosted veil over the whole viewport hides that one
+ * frame and turns the cut into a transition.
+ *
+ * It is deliberately short: long enough to cover the repaint, short enough that a
+ * reader pressing the button twice does not wait on it. The veil is inserted once
+ * and reused, so the cost is one element, not one per toggle.
+ */
+const VEIL_MS = 420;
+
+function flashThemeVeil() {
+  if (typeof document === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let veil = document.getElementById('theme-veil');
+  if (!veil) {
+    veil = document.createElement('div');
+    veil.id = 'theme-veil';
+    veil.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(veil);
+  }
+
+  // Restart the animation even if a previous one is still running: without the
+  // reflow the class change is coalesced and a rapid second toggle shows nothing.
+  veil.classList.remove('is-on');
+  void veil.offsetWidth;
+  veil.classList.add('is-on');
+
+  window.setTimeout(() => veil?.classList.remove('is-on'), VEIL_MS);
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<ThemeMode>(readStored);
   const [sys, setSys] = useState<Resolved>(systemPref);
@@ -41,15 +76,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const resolved: Resolved = mode === 'auto' ? sys : mode;
 
-  // The attribute is written on <html> before paint in main.tsx, so this only
-  // handles subsequent changes. Painting an unstyled flash on first load is the
-  // single most visible failure mode of a dark-mode site.
   useEffect(() => {
     document.documentElement.dataset.theme = resolved;
     document.documentElement.style.colorScheme = resolved;
   }, [resolved]);
 
   const setMode = (m: ThemeMode) => {
+    const next: Resolved = m === 'auto' ? systemPref() : m;
+    // Only veil an actual palette change; auto -> auto with the same resolved
+    // value would flash the screen for nothing.
+    if (next !== resolved) flashThemeVeil();
     setModeState(m);
     try {
       localStorage.setItem(KEY, m);

@@ -499,7 +499,9 @@
   border-radius: var(--r-md);
   corner-shape: var(--corner);
   background: var(--card-fill);
-  backdrop-filter: var(--card-blur);
+  /* The same blur and saturation the sticky bar uses: when the bar is over a card
+     the two materials should not disagree. */
+  backdrop-filter: var(--bar-blur);
   border: 1px solid var(--hairline);
 }
 
@@ -572,5 +574,152 @@
 @media (prefers-reduced-motion: reduce) {
   .doc__pill {
     transition: none;
+  }
+}
+
+/* ── Accordion (narrow viewports only) ─────────────────────────────────── */
+
+.acc {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  /*
+   * One column. The three-column grid on a phone pushed the article into a narrow
+   * middle track with the TOC still reserving 200 px, so the text ended up flush
+   * against the right edge of the cards it sat in.
+   */
+  .doc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+
+  /* The rail and the accordion are alternatives, never both. */
+  .doc__side {
+    display: none;
+  }
+
+  .doc__toc {
+    display: none;
+  }
+
+  .acc {
+    display: block;
+    margin-bottom: var(--s-5);
+    border-radius: var(--r-md);
+    corner-shape: var(--corner);
+    /* Slightly denser than the content cards: the accordion is a control panel,
+       and at the cards' 36% it dissolved into the ramp behind it. */
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+    backdrop-filter: var(--card-blur);
+    overflow: hidden;
+    /* The card and the bar use one blur so the panel reads as the same material. */
+  }
+
+  .acc__group + .acc__group {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .acc__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    width: 100%;
+    padding: var(--s-4) var(--s-4);
+    background: none;
+    border: 0;
+    color: var(--ink-1);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    /*
+     * The header takes the same material as the panel when it opens.
+     *
+     * Once expanded, the header sits directly on top of the panel's own frosted
+     * background; leaving it transparent made the label look like it was floating
+     * on the page behind rather than belonging to the open group. Repeating the
+     * blur on the header gives it its own copy of the same material, so the two
+     * read as one surface.
+     */
+    transition: background-color 260ms var(--ease-out), backdrop-filter 260ms var(--ease-out);
+  }
+
+  .acc__group.is-open .acc__head {
+    background: var(--card-fill);
+    backdrop-filter: var(--bar-blur);
+  }
+
+  .acc__head svg {
+    flex: none;
+    color: var(--ink-3);
+    transition: transform 260ms cubic-bezier(0.32, 0.72, 0, 1), color 160ms var(--ease-out);
+  }
+
+  .acc__group.is-open .acc__head svg {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  /*
+   * grid-template-rows goes 0fr -> 1fr rather than height 0 -> auto: the latter
+   * cannot be interpolated, and the former animates without measuring anything.
+   * The inner wrapper needs overflow:hidden or the rows still contribute height.
+   */
+  .acc__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .acc__group.is-open .acc__body {
+    grid-template-rows: 1fr;
+  }
+
+  .acc__inner {
+    overflow: hidden;
+    display: grid;
+    gap: 2px;
+    padding: 0 var(--s-3) 0;
+  }
+
+  .acc__group.is-open .acc__inner {
+    padding-bottom: var(--s-3);
+  }
+
+  .acc__link {
+    padding: 9px var(--s-3);
+    border-radius: var(--r-sm);
+    corner-shape: var(--corner);
+    font-size: 0.8438rem;
+    color: var(--ink-2);
+    transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  }
+
+  .acc__link.is-on {
+    color: var(--accent);
+    font-weight: 600;
+    background: var(--accent-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc__body,
+  .acc__head svg {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Cards keep the same inset the article body uses, so their edges line up rather
+     than one being flush and the other padded. */
+  .step-card,
+  .req {
+    padding: var(--s-4);
+  }
+
+  .prose .card-grid {
+    gap: var(--s-3);
   }
 }

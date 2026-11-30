@@ -26,8 +26,9 @@
      of glass over the ramp, not as an opaque tile sitting on top of it. */
   background: var(--card-fill);
   border: 1px solid var(--hairline);
-  backdrop-filter: var(--card-blur);
-  -webkit-backdrop-filter: blur(6px);
+  /* One blur for every frosted surface on the page — the sticky bar, the cards,
+     and the accordion. Two radii made overlapping materials look unrelated. */
+  backdrop-filter: var(--bar-blur);
   transition: border-color var(--dur) var(--ease-out),
     background-color var(--dur) var(--ease-out),
     background-image var(--dur) var(--ease-out);

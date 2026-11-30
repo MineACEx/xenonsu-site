@@ -129,8 +129,13 @@
      themes without turning them opaque. */
   /* 55% surface: the background shows through clearly while the card still reads
      as a pane. Higher values made it a solid tile; lower made it disappear. */
-  --card-fill: color-mix(in srgb, var(--surface) 55%, transparent);
+  /* 36% surface: the card is a pane over the ramp, not a tile on it. Higher values
+     made the gradient disappear behind the card, which defeats the whole stage. */
+  --card-fill: color-mix(in srgb, var(--surface) 36%, transparent);
+  /* One blur for every frosted surface: the sticky bar, the cards and the accordion.
+     Two different radii made the materials look unrelated when they overlapped. */
   --card-blur: blur(14px) saturate(145%);
+  --bar-blur: saturate(160%) blur(20px);
 
   --nav-h: 56px;
 }
@@ -184,7 +189,9 @@
 
   /* The surface token is already near-black in this theme, so the same formula
      yields a dark pane; it needs a touch less fill to read as glass. */
-  --card-fill: color-mix(in srgb, var(--surface) 72%, transparent);
+  /* Dark surfaces are already near-black, so the same 36% would read as nothing.
+     42% keeps the card visible against the sky without turning it opaque. */
+  --card-fill: color-mix(in srgb, var(--surface) 42%, transparent);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.24);
   --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.34), 0 12px 32px rgba(0, 0, 0, 0.34);

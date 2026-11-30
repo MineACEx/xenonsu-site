@@ -73,7 +73,7 @@
    * brand's logo does. Anchoring both ends to the same inset and letting the box
    * overflow symmetrically is what makes the two read as equidistant.
    */
-  padding-inline: calc(var(--gutter) + var(--s-3));
+
 }
 
 .nav__brand {
@@ -291,4 +291,45 @@
   .nav__lang {
     display: none;
   }
+}
+
+/*
+ * The bar widens as it materialises.
+ *
+ * At rest the brand and tools sit inside the page's own column, so they line up
+ * with the content below. Once the bar becomes an object it should occupy the
+ * full toolbar width instead of hugging the content column — the brands ends up
+ * further left and the tools further right, which is what a toolbar looks like.
+ *
+ * The shift is on the inner row, not the header, so the frosted backdrop still
+ * samples the page beneath the full width.
+ */
+.nav .nav__inner {
+  max-width: calc(var(--shell) - 2 * var(--gutter) + 128px);
+  transition: max-width 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.nav--scrolled .nav__inner {
+  max-width: calc(var(--shell) - 2 * var(--gutter) + 200px);
+}
+
+@media (max-width: 960px) {
+  .nav .nav__inner,
+  .nav--scrolled .nav__inner {
+    max-width: 100%;
+  }
+}
+
+/*
+ * The bar is frosted while the menu is open, even at scroll position zero.
+ *
+ * At rest the bar is deliberately transparent so it does not cut a dead band
+ * across the top of the page. That reasoning stops applying the moment a menu is
+ * expanded beneath it: the header is then overlapping content, and it needs the
+ * same separation as it has while scrolling.
+ */
+.nav--sheet {
+  background: color-mix(in srgb, var(--bg) 38%, transparent);
+  backdrop-filter: var(--bar-blur);
+  border-bottom-color: var(--hairline-strong);
 }

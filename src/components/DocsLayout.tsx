@@ -116,7 +116,21 @@ function DocSidebar({
         setPill(null);
         return;
       }
-      setPill({ top: el.offsetTop, height: el.offsetHeight });
+      /*
+       * Measured from bounding boxes, not offsetTop.
+       *
+       * offsetTop is relative to the nearest positioned ancestor, and the entries
+       * sit inside .doc__group, which is positioned. The pill, however, is a child
+       * of .doc__nav. For an entry in the first group the two origins happen to
+       * coincide, so it looked correct; for an entry in the second group the pill
+       * landed 299 px too high — the height of the first group.
+       *
+       * Subtracting the two client rects gives the offset in one coordinate
+       * system regardless of which group the active entry belongs to.
+       */
+      const lr = list.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      setPill({ top: er.top - lr.top + list.scrollTop, height: er.height });
     };
 
     measure();

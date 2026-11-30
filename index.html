@@ -16,6 +16,37 @@
     <meta property="og:description" content="A KernelSU manager rebuilt on the ColorOS 17 component library." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://xenonsu.cn/" />
+    <!--
+      Theme, resolved before the first paint.
+
+      A first-time visitor gets whatever their system says, not a fixed default —
+      and this has to run here, inline, rather than in React: the app mounts a frame
+      or two after the HTML is parsed, so a visitor on a dark system would see a
+      white page flash before the theme was applied. Setting the attribute in the
+      head means the very first painted frame is already correct.
+
+      It is deliberately tiny and has no dependencies; it must never be deferred.
+    -->
+    <script>
+      (function () {
+        var KEY = 'xenonsu.theme';
+        var mode = 'auto';
+        try {
+          var stored = localStorage.getItem(KEY);
+          if (stored === 'light' || stored === 'dark' || stored === 'auto') mode = stored;
+        } catch (e) {
+          /* storage blocked: auto is still the right answer */
+        }
+        var resolved =
+          mode === 'auto'
+            ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : mode;
+        document.documentElement.dataset.theme = resolved;
+        document.documentElement.style.colorScheme = resolved;
+      })();
+    </script>
   </head>
   <body>
     <!-- Painted before any script or stylesheet resolves, so the first frame is

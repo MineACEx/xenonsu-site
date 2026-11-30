@@ -6,14 +6,28 @@
  * hidden` does the occlusion: a star below the line is simply outside the box.
  */
 .starfield {
+  /*
+   * Full viewport height and never resized.
+   *
+   * An earlier version set this to the tide's complement, which shrank the box on
+   * every scroll frame. The particles inside are positioned in pixel space, so a
+   * resizing container makes tsparticles re-lay the field out each frame — that is
+   * the "squashed" look, and it also restarted the twinkle phase, which is why
+   * whole clusters of stars blinked out and reappeared wholesale.
+   *
+   * Instead the field keeps a constant size and is translated bodily upward. The
+   * visible boundary comes from the clipping wrapper in ScrollStage.css, so stars
+   * are carried out of the sky by the tide rather than being squeezed by it.
+   */
   position: absolute;
   inset: 0 0 auto 0;
-  height: 100%;
-  overflow: hidden;
+  height: 100vh;
+  width: 100%;
   z-index: 2;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 900ms var(--ease-out);
+  transition: opacity 900ms var(--ease-out), transform 120ms linear;
+  will-change: transform, opacity;
 }
 
 .starfield[data-on='true'] {

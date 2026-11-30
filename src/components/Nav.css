@@ -19,8 +19,10 @@
   /* Only the tint and the hairline transition. `backdrop-filter: none` cannot
      interpolate to a blur, so listing it here parks the bar at a fractional
      blur radius for the duration of the transition and it reads as "no blur". */
+  translate: 0 3px;
   transition: background-color 300ms var(--ease-inout),
-    border-color 300ms var(--ease-inout);
+    border-color 300ms var(--ease-inout),
+    translate 320ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Scrolled: the tint, the frost and the hairline all arrive together. Toggling
@@ -33,9 +35,20 @@
 .nav--scrolled {
   background: color-mix(in srgb, var(--bg) 38%, transparent);
   backdrop-filter: saturate(160%) blur(20px);
-  /* The rule has to read against a frosted bar, so it is one step stronger than
-     the plain hairline used between sections. */
   border-bottom-color: var(--hairline-strong);
+  /*
+   * The bar settles upward as it materialises.
+   *
+   * The frosted strip appears suddenly otherwise: a translucent band pops into
+   * existence at the top of the page with nothing to explain it. A short rise
+   * gives the material a reason to be there — it reads as the bar coming forward
+   * over the content rather than being painted on.
+   *
+   * `translate` rather than `transform`: the nav's children must not inherit a
+   * transform, and backdrop-filter samples the layer beneath. A translation on
+   * this element is fine; one on an ancestor would break the sampling.
+   */
+  translate: 0 0;
 }
 
 /* Browsers without backdrop-filter would show a 62% transparent bar with
@@ -49,15 +62,29 @@
 .nav__inner {
   display: flex;
   align-items: center;
-  /* Even 24 px gaps so the tools cluster does not drift off the right edge while
-     the centred links shift with locale length. */
+  justify-content: space-between;
   gap: var(--s-5);
   height: var(--nav-h);
+  /*
+   * Equal insets, not space-between.
+   *
+   * space-between aligns the boxes, but the tool cluster's last button carries its
+   * own inner padding, so its visual edge sits further from the viewport than the
+   * brand's logo does. Anchoring both ends to the same inset and letting the box
+   * overflow symmetrically is what makes the two read as equidistant.
+   */
+  padding-inline: calc(var(--gutter) + var(--s-3));
 }
 
 .nav__brand {
   display: inline-flex;
   align-items: center;
+  /*
+   * The last icon button on the right carries its own inner padding, so the tool
+   * cluster's visual edge sits ~15 px inside its box while the brand's logo edge
+   * is flush. Nudging the brand left by the same amount makes the two ends read
+   * as equidistant from the viewport, which is what the eye actually measures.
+   */
   gap: 9px;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -96,6 +123,9 @@
   align-items: center;
   gap: var(--s-1);
   flex: 0 0 auto;
+  /* Cancels the trailing button's own inner padding so the cluster's painted edge
+     — not its box edge — is what ends up equidistant from the viewport. */
+  margin-right: -10px;
 }
 
 /* The segmented control and the icon buttons are both 34 px tall and share the

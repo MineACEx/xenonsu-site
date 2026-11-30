@@ -293,3 +293,38 @@
 .phone__ph--narrow {
   width: 38%;
 }
+
+/*
+ * Pointer highlight on the device.
+ *
+ * The mock is an opaque surface above the stage, so the stage's light cannot
+ * reach it. This re-emits the same gradient in the device's own coordinates
+ * (written by CursorGlow) and sits on top of the frame, masked to the rounded
+ * silhouette so the light does not spill past the phone's edge.
+ */
+.phone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: var(--frame-r);
+  corner-shape: var(--corner);
+  opacity: var(--cursor-on, 0);
+  transition: opacity 260ms var(--ease-out);
+  background: radial-gradient(
+    220px 220px at var(--lit-x, -999px) var(--lit-y, -999px),
+    color-mix(in srgb, #ffffff 16%, transparent) 0%,
+    color-mix(in srgb, var(--x-blue) 9%, transparent) 38%,
+    transparent 68%
+  );
+}
+
+:root[data-theme='dark'] .phone::after {
+  background: radial-gradient(
+    220px 220px at var(--lit-x, -999px) var(--lit-y, -999px),
+    color-mix(in srgb, #ffffff 12%, transparent) 0%,
+    color-mix(in srgb, var(--x-ember, #ffb067) 8%, transparent) 40%,
+    transparent 68%
+  );
+}

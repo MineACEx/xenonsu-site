@@ -73,6 +73,16 @@ export function ScrollStage() {
    * that instead of leaving a band of sky showing above the water at some positions.
    */
   const skyHeight = useTransform(p, [0, 1], ['74%', '4%']);
+
+  /**
+   * The star field drifts up more slowly than the sky clips.
+   *
+   * Without this the field would sit still while its window shrank, and every star
+   * would vanish at its own position as the boundary passed — a wipe, not a push.
+   * Moving the whole field up means the stars at the bottom leave first, and the
+   * ones near the top are still in view when the sky has almost closed.
+   */
+  const starShift = useTransform(p, [0, 1], ['0px', '-42vh']);
   const washAY = useTransform(p, [0, 1], [0, -180]);
   const washAO = useTransform(p, [0, 0.5, 1], [0.55, 0.38, 0.22]);
   const washBY = useTransform(p, [0, 1], [0, 220]);
@@ -116,8 +126,12 @@ export function ScrollStage() {
       {/* Stars live in the space above the tide. The wrapper's height is the exact
           complement of the tide's, so a star is clipped the instant the colour
           reaches it, and the whole field travels up with the page as you scroll. */}
+      {/* The clip is the tide's complement; the field inside keeps its size and
+          slides up, so stars leave the sky by being carried out of it. */}
       <motion.div className="stage__sky" style={{ height: skyHeight }}>
-        <Starfield visible={isDark} />
+        <motion.div style={{ y: starShift }}>
+          <Starfield visible={isDark} />
+        </motion.div>
       </motion.div>
 
       {/* The drifting washes are light-on-dark by construction, so they are

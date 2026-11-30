@@ -12,6 +12,11 @@
   --x-blue: #4fc3f7;
   --x-indigo: #5b6ef5;
 
+  /* The mark's gradient, lifted from the app icons so the site and the manager
+     share one brand transition: spectrum (#4FC3F7 -> #5B6EF5) on light. */
+  --logo-a: #4fc3f7;
+  --logo-b: #5b6ef5;
+
   --bg: #f7f8fc;
   --bg-deep: #eef0f8;
   --surface: #ffffff;
@@ -131,6 +136,9 @@
 }
 
 :root[data-theme='dark'] {
+  /* Warm sun, the icon plate the manager itself shows in this theme. */
+  --logo-a: #ffb067;
+  --logo-b: #b45cff;
   --bg: #0e1017;
   --bg-deep: #0a0c12;
   --surface: #171b27;

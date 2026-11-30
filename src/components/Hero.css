@@ -44,6 +44,33 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--ink-2);
+  /*
+   * The pointer's glow is drawn on the stage *behind* this pill, so a filled
+   * chip hides it. Re-emitting the same light on the chip itself is the only way
+   * it can be lit: the highlight has to belong to the surface being lit.
+   *
+   * position: relative + a pseudo-element keeps the text above the light; painting
+   * a background-image directly on the pill would tint the label too.
+   */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero__eyebrow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--cursor-on, 0);
+  transition: opacity 260ms var(--ease-out);
+  background: radial-gradient(
+    160px 160px at var(--lit-x, -999px) var(--lit-y, -999px),
+    color-mix(in srgb, var(--x-blue) 34%, transparent) 0%,
+    color-mix(in srgb, var(--x-indigo) 16%, transparent) 40%,
+    transparent 70%
+  );
 }
 
 .hero__dot {
@@ -52,6 +79,35 @@
   border-radius: 50%;
   background: linear-gradient(140deg, var(--x-blue), var(--x-indigo));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--x-indigo) 16%, transparent);
+  /*
+   * A slow breath, not a blink.
+   *
+   * The dot marks "this is live", so it has to move without ever competing with
+   * the headline beside it. 3.2 s is a resting respiratory rate; anything faster
+   * reads as an alert. The halo expands while the core stays put — a dot that
+   * grows as well turns into a pulsing badge.
+   */
+  animation: dotBreath 3.2s ease-in-out infinite;
+}
+
+@keyframes dotBreath {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--x-indigo) 14%, transparent);
+    opacity: 0.82;
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--x-indigo) 22%, transparent),
+      0 0 10px 2px color-mix(in srgb, var(--x-blue) 26%, transparent);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__dot {
+    animation: none;
+  }
 }
 
 .hero__title {

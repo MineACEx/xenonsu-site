@@ -194,4 +194,10 @@ export const en: Dict = {
     legacy: 'Legacy site',
     search: 'Search the docs',
   },
+
+  announcement: {
+    kicker: 'Announcement',
+    close: 'Close',
+    confirm: 'Got it',
+  },
 };

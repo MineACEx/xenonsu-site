@@ -115,6 +115,11 @@ export interface Dict {
     legacy: string;
     search: string;
   };
+  announcement: {
+    kicker: string;
+    close: string;
+    confirm: string;
+  };
 }
 
 export type DictFor = Record<Lang, Dict>;

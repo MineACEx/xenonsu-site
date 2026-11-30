@@ -89,6 +89,45 @@ function DocSidebar({
   dict: ReturnType<typeof useLang>['dict'];
   active: string;
 }) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<{ top: number; height: number } | null>(null);
+
+  /**
+   * The indicator tracks the selected entry's box, not a class on the link.
+   *
+   * A background colour on `.is-on` can only ever appear and disappear; it cannot
+   * travel. Measuring the active element and moving one shared pill is what makes
+   * the selection slide between entries, and it also means exactly one element
+   * owns the highlight, so two entries can never both look selected mid-transition.
+   *
+   * Measured after layout and re-measured on resize, because the vertical offsets
+   * depend on wrapping: a title that takes two lines pushes everything below it
+   * down, and a stale pill would sit between two entries.
+   */
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+
+    const measure = () => {
+      const el = list.querySelector<HTMLElement>('.doc__link.is-on');
+      if (!el) {
+        setPill(null);
+        return;
+      }
+      setPill({ top: el.offsetTop, height: el.offsetHeight });
+    };
+
+    measure();
+
+    const ro = new ResizeObserver(measure);
+    ro.observe(list);
+    window.addEventListener('resize', measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [active, lang, nav]);
+
   return (
     <aside className="doc__side">
       <Link className="doc__back" to={`/${lang}`}>
@@ -98,20 +137,28 @@ function DocSidebar({
         {dict.docs.backHome}
       </Link>
 
-      {nav.map(group => (
-        <div className="doc__group" key={group.key}>
-          <h4>{group.key === 'guide' ? dict.docs.sectionGuide : dict.docs.sectionProject}</h4>
-          {group.entries.map(e => (
-            <NavLink
-              key={e.slug}
-              to={`/${lang}/docs/${e.slug}`}
-              className={({ isActive }) => `doc__link${isActive || e.slug === active ? ' is-on' : ''}`}
-            >
-              {e.title}
-            </NavLink>
-          ))}
-        </div>
-      ))}
+      <div className="doc__nav" ref={listRef}>
+        <span
+          className={`doc__pill${pill ? ' is-ready' : ''}`}
+          style={pill ? { height: pill.height, transform: `translateY(${pill.top}px)` } : undefined}
+          aria-hidden="true"
+        />
+
+        {nav.map(group => (
+          <div className="doc__group" key={group.key}>
+            <h4>{group.key === 'guide' ? dict.docs.sectionGuide : dict.docs.sectionProject}</h4>
+            {group.entries.map(e => (
+              <NavLink
+                key={e.slug}
+                to={`/${lang}/docs/${e.slug}`}
+                className={({ isActive }) => `doc__link${isActive || e.slug === active ? ' is-on' : ''}`}
+              >
+                {e.title}
+              </NavLink>
+            ))}
+          </div>
+        ))}
+      </div>
     </aside>
   );
 }

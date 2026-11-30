@@ -72,9 +72,11 @@
 }
 
 .doc__link.is-on {
+  /* The fill now belongs to .doc__pill, which travels between entries. Leaving a
+     background here as well would show two highlights during the transition. */
   color: var(--accent);
   font-weight: 600;
-  background: var(--accent-soft);
+  background: transparent;
 }
 
 /* ---- main ---- */
@@ -503,4 +505,72 @@
 
 .prose .step-card h3 {
   margin-top: 0;
+}
+
+
+/* ── Sliding selection indicator ──────────────────────────────────────────── */
+
+.doc__nav {
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+}
+
+/*
+ * One shared pill for the whole list. Its height and Y are written by the
+ * component from the measured box of the active link, so it lands exactly on an
+ * entry regardless of how many lines that entry's title wraps to.
+ *
+ * Opacity starts at zero and is raised by .is-ready once a measurement exists:
+ * without that the pill would flash at the top-left corner for one frame on
+ * first paint.
+ */
+.doc__pill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-radius: var(--r-sm);
+  corner-shape: var(--corner);
+  background: var(--accent-soft);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  /* A slightly longer curve than the colour transitions: the pill is travelling
+     a real distance, and at 120 ms it looks like it teleports. The overshoot-free
+     cubic lands without a bounce. */
+  transition:
+    transform 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    height 220ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 160ms var(--ease-out);
+}
+
+.doc__pill.is-ready {
+  opacity: 1;
+}
+
+/* Links sit above the pill so their text is never tinted by the fill. */
+.doc__group {
+  position: relative;
+  z-index: 1;
+}
+
+/* On the horizontal rail the pill is meaningless: entries scroll sideways and
+   the measured offsets are vertical. The outline rule below already marks the
+   current entry there. */
+@media (max-width: 960px) {
+  .doc__pill {
+    display: none;
+  }
+
+  .doc__nav {
+    display: flex;
+    gap: var(--s-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc__pill {
+    transition: none;
+  }
 }

@@ -1,0 +1,237 @@
+/*
+ * Announcement dialog.
+ *
+ * Three layers, each with its own job:
+ *   .ann__scrim  dim + blur the page, animated in and out
+ *   .ann__card   the panel, entering with a small rise and scale
+ *   .ann__body   markdown, styled by the shared .prose rules
+ *
+ * The scrim's blur is the part worth being careful about. `backdrop-filter: none`
+ * cannot be interpolated, so the closed state writes `blur(0px)` explicitly;
+ * transitioning to `none` would snap the blur on at full width in one frame.
+ */
+
+.ann {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: var(--s-5);
+  /* The wrapper itself must not paint a fill: the scrim below it does, and two
+     overlapping fills would double the dimming at the edges. */
+  background: none;
+}
+
+.ann__scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, #0b1020 34%, transparent);
+  -webkit-backdrop-filter: blur(0px) saturate(100%);
+  backdrop-filter: blur(0px) saturate(100%);
+  opacity: 0;
+  animation: annScrimIn 260ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+:root[data-theme='dark'] .ann__scrim {
+  /* On a near-black page a translucent black scrim reads as nothing; the dimming
+     has to come from a slightly lighter, cooler wash. */
+  background: color-mix(in srgb, #05070d 52%, transparent);
+}
+
+@keyframes annScrimIn {
+  from {
+    opacity: 0;
+    -webkit-backdrop-filter: blur(0px) saturate(100%);
+    backdrop-filter: blur(0px) saturate(100%);
+  }
+  to {
+    opacity: 1;
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+  }
+}
+
+/* Closing runs the same curve backwards, but shorter: waiting out a slow exit is
+   worse than missing part of it. */
+.ann.is-leaving .ann__scrim {
+  animation: annScrimOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes annScrimOut {
+  from {
+    opacity: 1;
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+  }
+  to {
+    opacity: 0;
+    -webkit-backdrop-filter: blur(0px) saturate(100%);
+    backdrop-filter: blur(0px) saturate(100%);
+  }
+}
+
+.ann__card {
+  position: relative;
+  z-index: 1;
+  width: min(640px, 100%);
+  max-height: min(78dvh, 760px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-xl);
+  corner-shape: var(--corner);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  box-shadow:
+    0 1px 2px rgba(9, 16, 36, 0.1),
+    0 14px 44px rgba(9, 16, 36, 0.22),
+    0 44px 90px rgba(9, 16, 36, 0.18);
+  outline: none;
+  overflow: hidden;
+  animation: annCardIn 320ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+:root[data-theme='dark'] .ann__card {
+  /* `--hairline-strong` resolves to a fairly bright blue in this theme, and at a
+     card's edge it read as a glowing outline rather than a border. A neutral white
+     at 8% is the same weight the light theme gets from its hairline. */
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 16px 48px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes annCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ann.is-leaving .ann__card {
+  animation: annCardOut 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes annCardOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+.ann__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--s-6) var(--s-4);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ann__kicker {
+  margin: 0 0 6px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ann__title {
+  margin: 0;
+  font-size: clamp(1.0625rem, 2.4vw, 1.25rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--ink-1);
+}
+
+.ann__date {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.ann__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-3);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.ann__close:hover {
+  color: var(--ink-1);
+  background: color-mix(in srgb, var(--ink-1) 6%, transparent);
+  border-color: var(--hairline-strong);
+}
+
+.ann__body {
+  /* The only scrolling region: the header and the footer stay put while a long
+     announcement moves under them. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s-5) var(--s-6);
+  scrollbar-width: thin;
+}
+
+.ann__body > :first-child {
+  margin-top: 0;
+}
+
+.ann__body > :last-child {
+  margin-bottom: 0;
+}
+
+.ann__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--s-4) var(--s-6) var(--s-6);
+  border-top: 1px solid var(--hairline);
+}
+
+.ann__ok {
+  padding-inline: 24px;
+}
+
+@media (max-width: 640px) {
+  .ann {
+    padding: var(--s-3);
+  }
+
+  .ann__card {
+    max-height: 86dvh;
+  }
+
+  .ann__head,
+  .ann__body,
+  .ann__foot {
+    padding-inline: var(--s-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ann__scrim,
+  .ann.is-leaving .ann__scrim,
+  .ann__card,
+  .ann.is-leaving .ann__card {
+    animation-duration: 1ms;
+  }
+}

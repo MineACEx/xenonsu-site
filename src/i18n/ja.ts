@@ -194,4 +194,10 @@ export const ja: Dict = {
     legacy: '旧サイト',
     search: 'ドキュメントを検索',
   },
+
+  announcement: {
+    kicker: 'お知らせ',
+    close: '閉じる',
+    confirm: '了解',
+  },
 };

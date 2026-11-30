@@ -190,4 +190,10 @@ export const zh: Dict = {
     legacy: '旧官网',
     search: '搜索文档',
   },
+
+  announcement: {
+    kicker: '公告',
+    close: '关闭',
+    confirm: '知道了',
+  },
 };

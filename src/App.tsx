@@ -3,6 +3,7 @@ import { Home } from './pages/Home';
 import { DownloadPage } from './pages/Download';
 import { DocsRoute } from './pages/Docs';
 import { ScrollStage } from './components/ScrollStage';
+import { Announcement } from './components/Announcement';
 import { useScrollRestore } from './lib/useScrollRestore';
 import { isLang } from './i18n/types';
 import { useEffect } from 'react';
@@ -54,7 +55,15 @@ function LangGate() {
     const rest = pathname.split('/').slice(2).join('/');
     return <Navigate to={`/en${rest ? `/${rest}` : ''}`} replace />;
   }
-  return <Outlet />;
+  return (
+    <>
+      {/* Inside the gate: useLang() reads useParams(), which is only populated
+          below a matched route. Mounted outside, the dialog would always render
+          the English announcement regardless of the page language. */}
+      <Announcement />
+      <Outlet />
+    </>
+  );
 }
 
 function Fallback() {

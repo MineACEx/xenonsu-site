@@ -25,18 +25,18 @@ const REPO = 'MineACEx/XenonSU';
  * some networks. The live fetch only ever improves on this.
  */
 const FALLBACK: ReleaseInfo = {
-  tag: 'v1.0.0',
-  name: 'XenonSU v1.0.0',
-  publishedAt: '2026-11-29T09:54:40Z',
+  tag: 'v1.1.0',
+  name: 'XenonSU v1.1.0',
+  publishedAt: '2026-12-02T16:21:18Z',
   apk: {
     name: 'XenonSU-release.apk',
-    size: 8503408,
-    url: `https://github.com/${REPO}/releases/download/v1.0.0/XenonSU-release.apk`,
+    size: 14898839,
+    url: `https://github.com/${REPO}/releases/download/v1.1.0/XenonSU-release.apk`,
   },
   sums: {
     name: 'SHA256SUMS',
-    size: 944,
-    url: `https://github.com/${REPO}/releases/download/v1.0.0/SHA256SUMS`,
+    size: 1020,
+    url: `https://github.com/${REPO}/releases/download/v1.1.0/SHA256SUMS`,
   },
   kmi: [],
   source: 'fallback',

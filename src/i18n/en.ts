@@ -151,7 +151,7 @@ export const en: Dict = {
     superuser: 'Superuser',
     modules: 'Modules',
     managerVersion: 'Manager',
-    managerValue: 'v1.0.0 (10000-6)',
+    managerValue: 'v1.1.0 (10100-6)',
     kernelVersion: 'Kernel',
     kernelValue: '6.6.118-android15-8-lunarkernel',
     device: 'Device',

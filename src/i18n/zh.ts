@@ -147,7 +147,7 @@ export const zh: Dict = {
     superuser: '超级用户',
     modules: '模块',
     managerVersion: '管理器版本',
-    managerValue: 'v1.0.0 (10000-6)',
+    managerValue: 'v1.1.0 (10100-6)',
     kernelVersion: '内核版本',
     kernelValue: '6.6.118-android15-8-lunarkernel',
     device: '设备型号',

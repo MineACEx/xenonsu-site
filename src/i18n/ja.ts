@@ -151,7 +151,7 @@ export const ja: Dict = {
     superuser: 'スーパーユーザー',
     modules: 'モジュール',
     managerVersion: 'マネージャー',
-    managerValue: 'v1.0.0 (10000-6)',
+    managerValue: 'v1.1.0 (10100-6)',
     kernelVersion: 'カーネル',
     kernelValue: '6.6.118-android15-8-lunarkernel',
     device: 'デバイス',

@@ -6,7 +6,7 @@
 
 ## 最新版本
 
-管理器 APK。版本号规则为 `v主.次.修`，版本代码是 `主 * 10000 + 次 * 100 + 修`，所以 `v1.0.0` 对应 `10000`。
+管理器 APK。版本号规则为 `v主.次.修`，版本代码是 `主 * 10000 + 次 * 100 + 修`，所以 `v1.1.0` 对应 `10000`。
 
 <div class="pill-row">
 <a class="pill VPButton brand" href="https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">下载 APK</a>

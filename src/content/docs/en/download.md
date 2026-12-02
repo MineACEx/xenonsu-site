@@ -7,7 +7,7 @@
 ## Latest release
 
 The manager APK. Version scheme is `vMAJOR.MINOR.PATCH`; the version code is
-`major * 10000 + minor * 100 + patch`, so `v1.0.0` is `10000`.
+`major * 10000 + minor * 100 + patch`, so `v1.1.0` is `10100`.
 
 The download link below is stable: it always resolves to the newest release, so it never has to
 change between versions.

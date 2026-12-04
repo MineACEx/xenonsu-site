@@ -9,6 +9,7 @@
 }
 
 .dl__main {
+  min-width: 0;
   padding: var(--s-7);
   border-radius: var(--r-xl);
   corner-shape: var(--corner);
@@ -17,6 +18,7 @@
   backdrop-filter: var(--card-blur);
   box-shadow: var(--card-specular), var(--shadow-md);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--s-5);
 }
@@ -134,10 +136,12 @@
 /* ---- Interactive Verify Command Box ---- */
 
 .dl__verify {
+  min-width: 0;
   margin-top: var(--s-1);
   padding-top: var(--s-4);
   border-top: 1px solid var(--hairline);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-3);
 }
 
@@ -193,6 +197,8 @@
 }
 
 .dl__cmdbox {
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -205,6 +211,8 @@
 }
 
 .dl__cmdbox code {
+  min-width: 0;
+  flex: 1 1 auto;
   font-size: 0.78rem;
   color: var(--ink-1);
   overflow-x: auto;
@@ -214,10 +222,13 @@
 /* ---- Mirror Sidebar ---- */
 
 .dl__side {
+  min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .dl__mirror {
+  min-width: 0;
   padding: var(--s-6);
   border-radius: var(--r-xl);
   corner-shape: var(--corner);
@@ -226,6 +237,7 @@
   backdrop-filter: var(--card-blur);
   box-shadow: var(--card-specular), var(--shadow-md);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-2);
   align-content: start;
 }
@@ -311,11 +323,12 @@
 .dl__security {
   margin-top: var(--s-4);
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-4);
 }
 
 .dl__sec-card {
+  min-width: 0;
   padding: var(--s-6);
   border-radius: var(--r-xl);
   corner-shape: var(--corner);
@@ -324,6 +337,7 @@
   backdrop-filter: var(--card-blur);
   box-shadow: var(--card-specular), var(--shadow-sm);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-3);
   align-content: start;
 }
@@ -410,7 +424,7 @@
 @media (max-width: 920px) {
   .dl,
   .dl__security {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -430,17 +444,23 @@
   }
 
   .dl__kmi-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .dl__verify-tabs {
     flex-wrap: wrap;
+    max-width: 100%;
   }
 
   .dl__cmdbox {
     flex-direction: column;
     align-items: stretch;
     gap: var(--s-2);
+  }
+
+  .dl__cmdbox code {
+    white-space: pre-wrap;
+    word-break: break-all;
   }
 
   .dl__cmdbox .dl__copy {

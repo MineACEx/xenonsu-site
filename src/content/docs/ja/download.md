@@ -7,7 +7,7 @@
 ## 最新リリース
 
 マネージャーの APK です。バージョンは `vMAJOR.MINOR.PATCH`、バージョンコードは
-`major * 10000 + minor * 100 + patch` なので、`v1.1.0` は `10100` になります。
+`major * 10000 + minor * 100 + patch` なので、`v1.2.0` は `10200` になります。
 
 <div class="pill-row">
 <a class="pill VPButton brand" href="https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">APK をダウンロード</a>

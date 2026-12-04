@@ -41,6 +41,7 @@ const ORDER: Record<string, number> = {
   'guide/what-is-xenonsu': 10,
   'guide/installation': 20,
   'guide/lkm': 30,
+  'guide/stealth': 35,
   'guide/modules': 40,
   'guide/superuser': 50,
   'guide/appearance': 60,

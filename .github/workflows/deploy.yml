@@ -32,6 +32,14 @@ jobs:
       - name: Install
         run: npm ci
 
+      # Refreshes src/lib/release.gen.json from the latest GitHub release, so the
+      # offline fallback carries the shipped tag, size and date without anyone
+      # editing it. A failed call leaves the committed copy untouched.
+      - name: Refresh release fallback
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/release-fallback.mjs
+
       - name: Typecheck
         run: npx tsc -b --noEmit
 

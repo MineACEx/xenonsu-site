@@ -40,9 +40,12 @@ export function Features() {
 }
 
 /**
- * Six glyphs, drawn on a 24-unit grid with a 1.6 stroke. Icon sets are the
+ * Eight glyphs, drawn on a 24-unit grid with a 1.6 stroke. Icon sets are the
  * fastest way to make a site look bought-in, so these are drawn here: each one
  * states the mechanism of its card rather than illustrating a generic concept.
+ *
+ * The order matches the dictionary, so a card and its glyph move together when the
+ * copy is rewritten.
  */
 function Glyph({ index }: { index: number }) {
   const common = {
@@ -61,7 +64,15 @@ function Glyph({ index }: { index: number }) {
           <path d="M3.4 16.4 12 21l8.6-4.6" {...common} opacity={0.45} />
         </svg>
       );
-    case 1: // G2: an arc and a straight edge meeting without a kink
+    case 1: // stealth: an eye with the pupil struck through
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.6 12s3.6-6.2 9.4-6.2S21.4 12 21.4 12s-3.6 6.2-9.4 6.2S2.6 12 2.6 12Z" {...common} />
+          <circle cx="12" cy="12" r="2.6" {...common} />
+          <path d="M4.4 19.6 19.6 4.4" {...common} />
+        </svg>
+      );
+    case 2: // G2: an arc and a straight edge meeting without a kink
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 20V10a6 6 0 0 1 6-6h10" {...common} />
@@ -69,7 +80,16 @@ function Glyph({ index }: { index: number }) {
           <circle cx="4" cy="20" r="1.5" fill="currentColor" stroke="none" />
         </svg>
       );
-    case 2: // radiance: light travelling under a surface
+    case 3: // workshop: four tiles, one displaced from the grid
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.4" y="3.4" width="7" height="7" rx="2" {...common} opacity={0.45} />
+          <rect x="13.6" y="3.4" width="7" height="7" rx="2" {...common} opacity={0.45} />
+          <rect x="3.4" y="13.6" width="7" height="7" rx="2" {...common} opacity={0.45} />
+          <rect x="13" y="13" width="8" height="8" rx="2.4" {...common} />
+        </svg>
+      );
+    case 4: // radiance: light travelling under a surface
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3.2" y="5" width="17.6" height="14" rx="4" {...common} opacity={0.4} />
@@ -77,14 +97,14 @@ function Glyph({ index }: { index: number }) {
           <path d="M6 18.4c3-3 6.6-4 12-4" {...common} opacity={0.5} />
         </svg>
       );
-    case 3: // schemes: a disc half filled
+    case 5: // schemes: a disc half filled
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="8.4" {...common} />
           <path d="M12 3.6a8.4 8.4 0 0 0 0 16.8V3.6Z" fill="currentColor" stroke="none" />
         </svg>
       );
-    case 4: // LKM: modules plugged into a rail
+    case 6: // LKM: modules plugged into a rail
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3.4 12h17.2" {...common} opacity={0.4} />
@@ -92,11 +112,11 @@ function Glyph({ index }: { index: number }) {
           <rect x="13.6" y="8.4" width="4.4" height="7.2" rx="1.6" {...common} />
         </svg>
       );
-    default: // languages: a speech mark with two weights
+    default: // AI lab: a spark with an orbit
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4.4 6.6h15.2v8.4H10l-4 3.4v-3.4H4.4z" {...common} />
-          <path d="M8.4 10.4h7.2" {...common} opacity={0.5} />
+          <path d="M12 3.4 13.7 9l5.6 1.7-5.6 1.7L12 18l-1.7-5.6L4.7 10.7 10.3 9 12 3.4Z" {...common} />
+          <circle cx="18.6" cy="18.4" r="1.6" fill="currentColor" stroke="none" opacity={0.55} />
         </svg>
       );
   }

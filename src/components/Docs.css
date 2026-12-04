@@ -239,6 +239,16 @@
   border-bottom: 1px solid var(--hairline);
 }
 
+/* A label column that auto-sizes to its longest word breaks two-character
+   labels across lines ("生效对" over "象"). The first column of every table
+   in these docs is a short key, so it may claim its natural width. On a phone
+   there is no width to spare and the wrap is the lesser evil. */
+@media (min-width: 781px) {
+  .prose tr > :first-child {
+    white-space: nowrap;
+  }
+}
+
 .prose th {
   font-size: 0.8125rem;
   font-weight: 600;

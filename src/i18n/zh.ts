@@ -52,9 +52,19 @@ export const zh: Dict = {
           'root 由内核模块授予，不靠改系统分区。磁盘上不留修改痕迹，/system 保持出厂原样。',
       },
       {
+        title: 'Stealth v2 · 隐身引擎',
+        body:
+          '内核层拦下指定 App 的探测：路径与 root 痕迹返回 -ENOENT，属性区换成洗白副本，分区材质报成原厂只读，@magisk / @ksu 这类 socket 直接拒连。只对勾选的 UID 生效，init 与已授权应用全程旁路。',
+      },
+      {
         title: 'G2，无处不在',
         body:
           '卡片使用连续曲率圆角：超椭圆在直边与角相接处的曲率归零，所以没有可见的折痕。胶囊用采样出的裁剪路径做同样处理。',
+      },
+      {
+        title: '卡片工坊',
+        body:
+          '主页 Bento 可拖拽排序、四档尺寸互换。另有四个自定义卡片槽位：标题、四套样式、四种布局、十二个图标，点击可以跑一段 Root Shell 并回显输出。',
       },
       {
         title: '凝光，不是色块',
@@ -64,16 +74,17 @@ export const zh: Dict = {
       {
         title: '浅色、深色、AMOLED、莫奈',
         body:
-          '四种模式，加上从壁纸取色的莫奈动态取色、可自定的主题色，以及让强调色跟随桌面图标。',
+          '四种模式，加上从壁纸取色的莫奈动态取色、可自定的主题色、跟随桌面图标的强调色，以及可以换成自己图片的英雄卡背景。',
       },
       {
         title: 'LKM 覆盖 Android 12–17',
         body:
-          '内置的 ksud 携带八个 KMI 的预编译内核模块，从 android12-5.10 到 android17-6.18，不必改动系统分区。',
+          '八个 KMI 的预编译内核模块全部内置在 APK 里，从 android12-5.10 到 android17-6.18。装一个包就能直接修补，不必改动系统分区。',
       },
       {
-        title: '五种语言',
-        body: '英文、简体中文、繁体中文、日文、俄文完整发布，每页都有语言切换。',
+        title: 'AI 实验室',
+        body:
+          '自带免费模型通道，不填 key 就能用。读你装的模块指出谁和谁抢同一个属性，或者把模块脚本讲成人话。供应商可换，工具调用按白名单只读。',
       },
     ],
   },
@@ -142,12 +153,12 @@ export const zh: Dict = {
     time: '21:36',
     title: 'XenonSU',
     working: '工作中',
-    version: '版本：10000-6',
+    version: '版本：10200-1',
     lkm: 'LKM',
     superuser: '超级用户',
     modules: '模块',
     managerVersion: '管理器版本',
-    managerValue: 'v1.1.0 (10100-6)',
+    managerValue: 'v1.2.0 (10200-1)',
     kernelVersion: '内核版本',
     kernelValue: '6.6.118-android15-8-lunarkernel',
     device: '设备型号',

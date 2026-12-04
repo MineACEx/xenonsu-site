@@ -54,9 +54,19 @@ export const en: Dict = {
           'Root is granted by the kernel module, not by editing a system partition. Nothing is written to disk, and /system stays as the vendor shipped it.',
       },
       {
+        title: 'Stealth v2',
+        body:
+          'The kernel answers a chosen app\'s probes itself: paths and root traces return -ENOENT, the property area is served a sanitised copy, partitions report as stock read-only, and @magisk / @ksu sockets refuse the connection. Only the UIDs you tick are affected — init and already-authorised apps bypass the whole path.',
+      },
+      {
         title: 'G2, everywhere',
         body:
           'Cards use continuous-curvature corners: the superellipse curvature falls to zero where the edge meets the corner, so there is no visible kink. Pills get the same treatment through a sampled clip path.',
+      },
+      {
+        title: 'Card workshop',
+        body:
+          'The home Bento grid reorders by drag and swaps between four sizes. Four custom slots go further: a title, four visual styles, four internal layouts, twelve icons, and a tap that can run a root shell and echo the output back.',
       },
       {
         title: 'Radiance, not a slab',
@@ -66,17 +76,17 @@ export const en: Dict = {
       {
         title: 'Light, dark, AMOLED, Monet',
         body:
-          'Four schemes, a wallpaper-seeded Monet palette, a custom key colour, and an option to let the accent follow your launcher icon.',
+          'Four schemes, a wallpaper-seeded Monet palette, a custom key colour, an accent that can follow your launcher icon, and a hero card you can replace with your own photo.',
       },
       {
         title: 'LKM across Android 12–17',
         body:
-          'The bundled ksud carries prebuilt kernel modules for eight KMIs, from android12-5.10 through android17-6.18 — no system partition is touched.',
+          'Every prebuilt module for eight KMIs ships inside the APK, from android12-5.10 through android17-6.18. One package patches directly; no system partition is touched.',
       },
       {
-        title: 'Five languages',
+        title: 'AI lab',
         body:
-          'English, Simplified and Traditional Chinese, Japanese and Russian, complete, with a switcher on every page.',
+          'A free model channel is built in, so it works with no key. Point it at your modules and it names the two that fight over the same property, or explains what a script actually does. Providers are swappable and tool calls stay read-only behind an allowlist.',
       },
     ],
   },
@@ -146,12 +156,12 @@ export const en: Dict = {
     time: '21:36',
     title: 'XenonSU',
     working: 'Working',
-    version: 'Version 10000-6',
+    version: 'Version 10200-1',
     lkm: 'LKM',
     superuser: 'Superuser',
     modules: 'Modules',
     managerVersion: 'Manager',
-    managerValue: 'v1.1.0 (10100-6)',
+    managerValue: 'v1.2.0 (10200-1)',
     kernelVersion: 'Kernel',
     kernelValue: '6.6.118-android15-8-lunarkernel',
     device: 'Device',

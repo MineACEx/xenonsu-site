@@ -1,3 +1,5 @@
+import generated from './release.gen.json';
+
 export interface ReleaseAsset {
   name: string;
   size: number;
@@ -17,28 +19,39 @@ export interface ReleaseInfo {
 const REPO = 'MineACEx/XenonSU';
 
 /**
- * Hard-coded last known release.
+ * Last known release, regenerated on every build.
  *
  * The site must render a working download on a cold cache, offline, and when the
  * anonymous GitHub API rate limit (60 requests/hour per IP) is exhausted — which
  * it will be, because every visitor to a popular page shares the same exit IP in
  * some networks. The live fetch only ever improves on this.
+ *
+ * Hard-coding those numbers meant the fallback showed last release's size and date
+ * until someone remembered to edit it. `scripts/release-fallback.mjs` now asks
+ * GitHub for the latest release before each build and rewrites the JSON below, and
+ * leaves the committed copy alone when the request fails — so shipping a release
+ * is the only step needed for this file to catch up.
  */
+const GEN = generated as {
+  tag: string;
+  name: string;
+  publishedAt: string;
+  apk: ReleaseAsset | null;
+  sums: ReleaseAsset | null;
+  kmi: string[];
+};
+
 const FALLBACK: ReleaseInfo = {
-  tag: 'v1.1.0',
-  name: 'XenonSU v1.1.0',
-  publishedAt: '2026-12-02T16:21:18Z',
-  apk: {
-    name: 'XenonSU-release.apk',
-    size: 14898839,
-    url: `https://github.com/${REPO}/releases/download/v1.1.0/XenonSU-release.apk`,
-  },
-  sums: {
-    name: 'SHA256SUMS',
-    size: 1020,
-    url: `https://github.com/${REPO}/releases/download/v1.1.0/SHA256SUMS`,
-  },
-  kmi: [],
+  tag: GEN.tag,
+  name: GEN.name,
+  publishedAt: GEN.publishedAt,
+  apk: GEN.apk,
+  sums: GEN.sums,
+  kmi: GEN.kmi.map(name => ({
+    name,
+    size: 0,
+    url: `https://github.com/${REPO}/releases/latest/download/${name}`,
+  })),
   source: 'fallback',
 };
 

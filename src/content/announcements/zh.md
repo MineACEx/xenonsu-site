@@ -1,33 +1,38 @@
 ---
-id: v1-1-0
-date: 2026-12-03
-title: v1.1.0 已发布
+id: v1-2-0
+date: 2026-12-05
+title: v1.2.0 已发布
 ---
 
 ## 这一版加了什么
 
-四块新东西：**AI 实验室**、**翻译**、**配置备份**、**分区备份**。内核与用户态仍是 KernelSU 那一套，已装模块无需改动。
+**Stealth v2** 是主角：内核现在会替选定的 App 直接回答它的探测，而不只是把文件藏起来。另外还收了一批细节——主页卡片工坊、英雄卡自定义背景、AI 思考动画。
 
-## AI 实验室
+## Stealth v2
 
-设置页新增入口，自带免费模型通道，不填 key 就能用。
+设置里的「内核隐身」页。全部能力都只对勾选的 UID 生效，`init`、`root`、`system_server`、`zygote` 和已授权应用一律旁路，开机默认关闭。
 
-- **模块冲突判断** —— 读你装的模块，指出哪两个在同一个属性上打架，给出评分与建议
-- **模块作用解释** —— 让模型读模块的脚本和文件，用人话讲清它做了什么
-- 供应商可换：支持自定义 base URL、key 与模型，兼容 OpenAI Chat / Responses 与 Anthropic Messages
-- 工具调用按白名单只读，`-i` / `--in-place` 一律拒绝
+- **隐藏管理器自身** —— 目标 App 探测路径时，凡是包含 `com.spectrum.xenon` 的 native 路径都返回 `-ENOENT`
+- **属性分身** —— 把 `/dev/__properties__` 克隆到 `/data/adb/ksu/stealth_props/` 并洗白 13 项敏感属性，内核在 `openat` 层只对目标 App 只读重定向到副本。**不影响你自己的 USB 调试**
+- **分区材质伪装** —— 目标 App 看 `/system`、`/vendor`、`/product` 时，`OVERLAYFS` / `TMPFS` 被报成原厂只读
+- **抽象 socket 拦截** —— 对 `@magisk`、`@ksu`、`@zygisk`、`@lsposed`、`@frida` 之类的 `AF_UNIX` 探测返回 `-ECONNREFUSED`
 
-## 翻译
+内核侧只复用上游的 supercall 分发与稳定 ABI，没有私有结构体偏移，5.10 到 6.18 全兼容。
 
-模块页、模块仓库、App Profile 模板页三处翻译按钮。只翻描述，专有名词保留原文——`Open` 译成「打开」，`OpenAI` 保持 `OpenAI`。
+## 主页
 
-## 备份
+- **Bento 网格** —— 卡片可拖拽排序，1×1 / 2×1 / 1×2 / 2×2 四档尺寸随时互换
+- **卡片工坊** —— 四个自定义槽位，可写标题副标题、选四套样式与四种布局、挑十二个图标，点击动作可以是执行一段 Root Shell 并回显输出
+- **英雄卡背景** —— 可以换成自己的图片，带方向校正、遮罩暗度滑块与一键清除
 
-- **配置备份**：导入导出整份配置
-- **分区备份**：boot / init_boot / vendor_boot / dtbo / vbmeta / persist 可勾选，A/B 槽位可选，写后校验字节数防截断
+## 其它
 
-> LKM 刷入 `init_boot` 后必须重启才生效。刷之前请备份 `boot` 与 `init_boot`。
+- AI 实验室三个页面（模块冲突 / 模块解读 / 刷机包审计）换成盲文点阵思考动画
+- 底部 TAB 栏的透明度与模糊度联动整个应用的弹出菜单
+- 三端版本号与 UAPI 对齐到 `v1.2.0` / `10200` / `UAPI-1`
 
 ## 版本号
 
-`versionCode = major * 10000 + minor * 100 + patch`，所以 v1.1.0 是 **10100**。主页显示 `10100-6`（UAPI 6）。
+`versionCode = major * 10000 + minor * 100 + patch`，所以 v1.2.0 是 **10200**。主页显示 `10200-1`（UAPI 1）。
+
+> LKM 刷入 `init_boot` 后必须重启才生效。刷之前请备份 `boot` 与 `init_boot`。

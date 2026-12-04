@@ -47,10 +47,8 @@ fastboot flash init_boot init_boot.img
 fastboot reboot
 ```
 
-这就是为什么 [安装](/zh/guide/installation) 第一步是备份。救砖细节见
-[救砖](/zh/guide/faq)。
+这就是为什么 [安装](/zh/guide/installation) 第一步是备份。如果手头没有原厂镜像，可以从官方完整刷机包中解包提取对应槽位的 `init_boot.img` / `boot.img`。
 
 ## 有遥测吗？
 
-没有。唯一的网络请求是更新检查（打到本项目的 GitHub Releases），以及模块自己发起的东西。
-管理器不上报任何使用数据。
+没有。管理器不会在后台上报任何使用数据；除更新检查（请求本项目的 GitHub Releases）和模块自身行为外，仅在你**主动使用 AI 实验室**时才会向所选模型通道发起请求。

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { Logo } from './Marks';
 import { useLang, useSwitchLang } from '../lib/useLang';
 import { useTheme, type ThemeMode } from '../lib/theme';
@@ -22,6 +22,8 @@ export function Nav() {
   const [sheet, setSheet] = useState(false);
   const [docsOpen, setDocsOpen] = useState(false);
   const loc = useLocation();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
@@ -110,6 +112,7 @@ export function Nav() {
             </button>
           </div>
         </div>
+        <motion.span className="nav__progress" style={{ scaleX: progress }} aria-hidden="true" />
       </header>
 
       <AnimatePresence>

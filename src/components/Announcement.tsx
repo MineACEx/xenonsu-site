@@ -17,6 +17,12 @@ import './Announcement.css';
  * explicit `blur(0px)` rather than `none` — without that the blur would pop in at
  * full strength on the first frame of the open.
  */
+export const OPEN_ANNOUNCEMENT_EVENT = 'xenonsu:open-announcement';
+
+export function openAnnouncementDialog() {
+  window.dispatchEvent(new CustomEvent(OPEN_ANNOUNCEMENT_EVENT));
+}
+
 export function Announcement() {
   const { lang, dict } = useLang();
   const data = loadAnnouncement(lang);
@@ -33,6 +39,13 @@ export function Announcement() {
     setMounted(true);
     if (!data) return;
     if (!wasDismissed(data.id)) setOpen(true);
+
+    const onReopen = () => {
+      setLeaving(false);
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_ANNOUNCEMENT_EVENT, onReopen);
+    return () => window.removeEventListener(OPEN_ANNOUNCEMENT_EVENT, onReopen);
   }, [data]);
 
   const close = useCallback(() => {

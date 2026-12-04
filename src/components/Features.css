@@ -22,16 +22,42 @@
   padding: var(--s-6);
   border-radius: var(--r-lg);
   corner-shape: var(--corner);
-  /* Much more transparent than the first pass: the card should read as a pane
-     of glass over the ramp, not as an opaque tile sitting on top of it. */
   background: var(--card-fill);
   border: 1px solid var(--hairline);
-  /* One blur for every frosted surface on the page — the sticky bar, the cards,
-     and the accordion. Two radii made overlapping materials look unrelated. */
-  backdrop-filter: var(--bar-blur);
-  transition: border-color var(--dur) var(--ease-out),
-    background-color var(--dur) var(--ease-out),
-    background-image var(--dur) var(--ease-out);
+  box-shadow: var(--card-specular), var(--shadow-sm);
+  transition: transform 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    background-color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+  will-change: transform;
+}
+
+.fcard--featured {
+  background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 8%, transparent) 0%,
+      transparent 55%
+    ),
+    var(--card-fill);
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--hairline));
+}
+
+.fcard__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--s-2);
+}
+
+.fcard__tags span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-sunken));
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--hairline));
+  color: var(--ink-2);
 }
 
 .fcard {
@@ -50,19 +76,16 @@
   background-repeat: no-repeat;
 }
 
-/* No lift on hover. With a pointer glow already tracking the cursor inside the
-   card, moving the card as well makes the highlight slide around under the
-   cursor — the glow is the response, so the card stays put. */
 .fcard:hover {
-  border-color: var(--hairline-strong);
-  background-color: color-mix(in srgb, var(--surface) 62%, transparent);
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--hairline-strong));
+  background-color: var(--card-hover);
+  box-shadow: var(--card-specular), var(--shadow-md);
   --glow: 1;
 }
 
-/* Press answers with a slight squash before the spring returns it, which is the
-   feedback the app's own controls give. */
 .fcard:active {
-  background-color: color-mix(in srgb, var(--surface) 54%, transparent);
+  transform: translateY(-1px);
 }
 
 .fcard__glyph {

@@ -1,12 +1,8 @@
+import { motion } from 'motion/react';
 import { useLang } from '../lib/useLang';
-import { SectionHead, Reveal } from './Section';
+import { SectionHead } from './Section';
 import './Invariants.css';
 
-/**
- * The "nothing changed" section is deliberately the quietest block on the page:
- * a definition list, no cards, no icons. The argument is carried by density and
- * by the equal column widths, not by decoration.
- */
 export function Invariants() {
   const { dict } = useLang();
   const inv = dict.invariant;
@@ -15,16 +11,21 @@ export function Invariants() {
     <section className="section shell" id="invariants">
       <SectionHead kicker={inv.kicker} title={inv.title} lead={inv.lead} />
 
-      <Reveal>
-        <dl className="spec">
-          {inv.rows.map(row => (
-            <div className="spec__row" key={row.k}>
-              <dt>{row.k}</dt>
-              <dd>{row.v}</dd>
-            </div>
-          ))}
-        </dl>
-      </Reveal>
+      <dl className="spec">
+        {inv.rows.map((row, i) => (
+          <motion.div
+            className="spec__row"
+            key={row.k}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1], delay: i * 0.035 }}
+          >
+            <dt>{row.k}</dt>
+            <dd>{row.v}</dd>
+          </motion.div>
+        ))}
+      </dl>
     </section>
   );
 }

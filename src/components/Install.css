@@ -4,8 +4,13 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  align-items: stretch;
   gap: var(--s-4);
   counter-reset: step;
+}
+
+.steps__cell {
+  height: 100%;
 }
 
 .step {
@@ -17,9 +22,20 @@
   background: var(--card-fill);
   backdrop-filter: var(--card-blur);
   border: 1px solid var(--hairline);
+  box-shadow: var(--card-specular), var(--shadow-sm);
+  transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+
+.step__inner {
   display: grid;
   gap: var(--s-2);
   align-content: start;
+}
+
+.step:hover {
+  transform: translateY(-2px);
+  border-color: var(--hairline-strong);
+  background: var(--card-hover);
 }
 
 .step__n {
@@ -62,8 +78,8 @@
      plain blocks with no background of their own. */
   background: var(--card-fill);
   backdrop-filter: var(--card-blur);
-  -webkit-backdrop-filter: var(--card-blur);
   border: 1px solid var(--hairline);
+  box-shadow: var(--card-specular), var(--shadow-sm);
 }
 
 .req__kicker {

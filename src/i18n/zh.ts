@@ -4,7 +4,7 @@ export const zh: Dict = {
   meta: {
     title: 'XenonSU',
     description:
-      'XenonSU 驱动与 KernelSU 相同的 supercall ABI，内核侧一行未改；所有界面由 COUI 绘制，卡片使用 G2 连续曲率圆角。',
+      'XenonSU 完整兼容上游 KernelSU supercall ABI 与模块生态，内核侧内置可选 Stealth v2 隐身引擎，所有界面由 ColorOS 17 COUI 重建。',
   },
 
   nav: {
@@ -41,10 +41,10 @@ export const zh: Dict = {
   stage: { scroll: '滚动' },
 
   features: {
-    kicker: '变了什么',
-    title: '内核没动，表面全换了',
+    kicker: '架构与体验',
+    title: '上游契约不变，隐身与表面全面进化',
     lead:
-      'XenonSU 让 KernelSU 的行为保持完全一致，只替换你眼睛看到的一切。root 的工作方式一步都没挪。',
+      '完整保留 KernelSU 的授权语义与模块生态，在稳定公开 ABI 之上叠加内核级 Stealth v2 隐身引擎，并用 COUI 彻底重塑每一块玻璃与动效。',
     items: [
       {
         title: '内核级，不是外壳',
@@ -92,13 +92,13 @@ export const zh: Dict = {
   invariant: {
     kicker: '没变的部分',
     title: '能在 KernelSU 上跑的模块，这里也能跑',
-    lead: '分歧只在视觉。下面每一条契约都是上游那份，一字未改。',
+    lead: 'Stealth v2 仅在公开稳定 ABI 上按需叠加且默认关闭；下面每一条上游核心契约都完整保留，一字未改。',
     rows: [
-      { k: '内核接口', v: '上游 KernelSU 的 supercall ABI' },
+      { k: '内核接口', v: '上游 KernelSU supercall ABI（UAPI-1 对齐）' },
       { k: '守护进程', v: 'ksud，同一份契约' },
       { k: '模块', v: '/data/adb/modules，同一种格式' },
       { k: '应用配置', v: '未改动' },
-      { k: '授权列表', v: '未改动' },
+      { k: '授权列表', v: '未改动（与隐身名单硬隔离）' },
       { k: 'su 兼容', v: '未改动' },
       { k: 'SELinux', v: '未改动' },
       { k: '协议', v: 'GPL-3.0，与上游一致' },
@@ -145,6 +145,11 @@ export const zh: Dict = {
     mirrorNote: '如果 github.com 在你的网络下很慢，走镜像。',
     direct: 'GitHub Releases',
     sha: 'SHA-256',
+    shaSums: '校验文件 (SHA256SUMS)',
+    signingKey: '官方 V2 签名证书 SHA-256',
+    kmiBundled: 'APK 已内置全部 8 个 GKI 内核模块',
+    copy: '复制',
+    copied: '已复制',
     checksum: '校验下载',
     checksumBody: '把你下载到文件的摘要与下面的值对比。Windows 下：certutil -hashfile <文件> SHA256。',
   },
@@ -169,6 +174,12 @@ export const zh: Dict = {
     tabSuperuser: '超级用户',
     tabModules: '模块',
     tabSettings: '设置',
+    stealthTitle: 'Stealth v2',
+    stealthSubtitle: '内核隐身 · 仅对勾选 UID 生效',
+    stealthProtected: '受保护应用',
+    stealthPaths: '自定义路径',
+    stealthBlocked: '累计拦截',
+    stealthRadar: '探针雷达 · 实时命中',
   },
 
   footer: {
@@ -199,12 +210,16 @@ export const zh: Dict = {
     sectionGuide: '指南',
     sectionProject: '项目',
     legacy: '旧官网',
-    search: '搜索文档',
+    search: '搜索文档…',
+    searchEmpty: '未找到匹配的文档。',
+    copy: '复制',
+    copied: '已复制',
   },
 
   announcement: {
     kicker: '公告',
     close: '关闭',
     confirm: '知道了',
+    changelog: 'v1.2.0 更新日志',
   },
 };

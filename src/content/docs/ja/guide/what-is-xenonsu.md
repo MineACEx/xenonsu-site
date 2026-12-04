@@ -1,9 +1,10 @@
 # XenonSU とは
 
 XenonSU は [KernelSU](https://github.com/tiann/KernelSU) をベースにした Android の root ソリューションです。
-カーネル側は KernelSU そのもので、XenonSU が作り直したのはマネージャーアプリです。土台は
-[COUI](https://github.com/suqi8/coui) —— ColorOS 17 のデザイン言語を Compose Multiplatform に移植した
-コンポーネントライブラリです。
+上流 KernelSU の supercall ABI・モジュール形式・権限モデルを完全に維持しつつ、安定した公開 ABI 上に
+デフォルト無効の **Stealth v2** カーネル隠蔽エンジンを重ね、マネージャーアプリを
+[COUI](https://github.com/suqi8/coui)（ColorOS 17 のデザイン言語を Compose Multiplatform に移植したライブラリ）
+で全面的に作り直しています。
 
 名前はギリシャ語の「色」から来ています。そこが要点です。マネージャーは、たまたま ColorOS 端末で動く
 汎用 Android アプリではなく、その端末の一部に見えるべきなのです。
@@ -21,8 +22,8 @@ XenonSU は [KernelSU](https://github.com/tiann/KernelSU) をベースにした 
 
 ## できないこと
 
-- **カーネルの fork ではありません。** カーネルパッチは upstream KernelSU のものです。すでに KernelSU を
-  動かしているなら、カーネル側はすでに XenonSU が期待する状態です。
+- **互換性を壊すフォークではありません。** 上流 KernelSU の supercall ABI と `ksud` 契約をそのまま維持しており、
+  Stealth v2 も公開 ABI のみを使って起動時デフォルト無効で動作します。
 - **新しいモジュール形式ではありません。** `module.prop`、`post-fs-data.sh`、`service.sh` などは
   未変更で、XenonSU のモジュールは KernelSU のモジュールです。
 - **サブスクリプションではありません。** GPL-3.0、アカウント不要、テレメトリなし。

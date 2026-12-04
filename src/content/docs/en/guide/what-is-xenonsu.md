@@ -1,9 +1,10 @@
 # What is XenonSU
 
 XenonSU is a root solution for Android built on [KernelSU](https://github.com/tiann/KernelSU).
-The kernel side is KernelSU's; what XenonSU changes is the manager application, which is rebuilt on
-[COUI](https://github.com/suqi8/coui) — the Compose Multiplatform port of the ColorOS 17 design
-language.
+It preserves upstream KernelSU's supercall ABI, module format and allowlist semantics, adds an
+optional **Stealth v2** kernel-hiding engine (off by default) on top of the stable public ABI, and
+rebuilds the manager application on [COUI](https://github.com/suqi8/coui) — the Compose
+Multiplatform port of the ColorOS 17 design language.
 
 The name is the Greek word for *colour*, which is the whole point: the manager should look like it
 belongs on a ColorOS device rather than like a generic Android app that happens to run on one.
@@ -21,8 +22,8 @@ belongs on a ColorOS device rather than like a generic Android app that happens 
 
 ## What it is not
 
-- **Not a fork of the kernel.** The kernel patch is upstream KernelSU's. If you already run
-  KernelSU, the kernel side is already what XenonSU expects.
+- **Not an incompatible kernel fork.** It keeps upstream KernelSU's supercall ABI and `ksud`
+  contract intact; Stealth v2 uses only stable public interfaces and starts disabled at boot.
 - **Not a module format.** Module `module.prop`, `post-fs-data.sh`, `service.sh` and the rest
   are unchanged; a XenonSU module is a KernelSU module.
 - **Not a subscription.** GPL-3.0, no account, no telemetry.

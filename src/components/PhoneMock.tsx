@@ -1,111 +1,159 @@
+import { useState } from 'react';
+import { motion } from 'motion/react';
 import { useLang } from '../lib/useLang';
 import './PhoneMock.css';
 
-/**
- * A device frame drawn in CSS, not an image.
- *
- * The layout follows the real manager screen: a status row, one wide "working"
- * card, two stat tiles, a grouped info card, and a floating tab pill.
- *
- * All copy comes from the dictionary, so the mock reads in the reader's own
- * language instead of staying Chinese on the English page.
- *
- * Every card, tile and the tab pill share one radius and one inner padding, so
- * the spacing is even the way it is on the real screen.
- */
-const TAB_PATHS = [
-  'M4 11.2 12 4l8 7.2V19a1 1 0 0 1-1 1h-4.2v-5.2H9.2V20H5a1 1 0 0 1-1-1z',
-  'M12 3.2 5.4 6.4v4.8c0 4 2.8 7.2 6.6 8.6 3.8-1.4 6.6-4.6 6.6-8.6V6.4z',
-  'M9.4 3h1.2v3.6a1.4 1.4 0 0 0 2.8 0V3h1.2a1 1 0 0 1 1 1v3.4H19a1 1 0 1 1 0 2h-3.4v4.2H19a1 1 0 1 1 0 2h-3.4V20a1 1 0 0 1-1 1h-1.2v-3.6a1.4 1.4 0 0 0-2.8 0V21H9.4a1 1 0 0 1-1-1v-4.4H5a1 1 0 1 1 0-2h3.4V9.4H5a1 1 0 1 1 0-2h3.4V4a1 1 0 0 1 1-1z',
-  'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm7 3.6a7 7 0 0 0 0-1.2l2-1.4-2-3.4-2.3.9a7 7 0 0 0-1-.6l-.3-2.4H9.6L9.3 6.9a7 7 0 0 0-1 .6L6 6.6l-2 3.4 2 1.4a7 7 0 0 0 0 1.2l-2 1.4 2 3.4 2.3-.9a7 7 0 0 0 1 .6l.3 2.4h4.8l.3-2.4a7 7 0 0 0 1-.6l2.3.9 2-3.4z',
+interface ScreenItem {
+  id: string;
+  file: string;
+  label: { zh: string; en: string; ja: string };
+  caption: { zh: string; en: string; ja: string };
+}
+
+const SCREENS: ScreenItem[] = [
+  {
+    id: 'home',
+    file: 'screens/home.jpg',
+    label: { zh: '主页看板', en: 'Home', ja: 'ホーム' },
+    caption: {
+      zh: 'ColorOS 17 COUI 玻璃态卡片与 G2 连续曲率圆角，LKM 工作状态一目了然。',
+      en: 'ColorOS 17 COUI cards with G2 continuous-curvature corners and live LKM status.',
+      ja: 'ColorOS 17 COUI のカードと G2 連続曲率角丸、LKM 稼働状態を一目で確認。',
+    },
+  },
+  {
+    id: 'stealth',
+    file: 'screens/stealth.jpg',
+    label: { zh: '内核隐身', en: 'Stealth v2', ja: 'Stealth v2' },
+    caption: {
+      zh: '路径 -ENOENT、属性分身洗白、分区材质伪装与抽象 Socket 拦截全部在内核完成。',
+      en: 'Path -ENOENT, sanitised property shadow, EROFS spoofing and abstract socket blocking in kernel.',
+      ja: 'パス -ENOENT、属性シャドウ、EROFS 偽装、抽象ソケット遮断をすべてカーネル内で完結。',
+    },
+  },
+  {
+    id: 'edit',
+    file: 'screens/edit.jpg',
+    label: { zh: 'Bento 编辑', en: 'Bento Edit', ja: 'Bento 編集' },
+    caption: {
+      zh: '长按卡片或拖拽手柄自由排序，拖动右下角圆弧即时切换 1×1 / 2×1 / 1×2 / 2×2 尺寸。',
+      en: 'Drag to reorder cards and pull the corner arc to swap between 1×1, 2×1, 1×2 and 2×2 sizes.',
+      ja: 'ドラッグで並べ替え、右下の弧から 1×1 / 2×1 / 1×2 / 2×2 サイズを自在に切替。',
+    },
+  },
+  {
+    id: 'custom-card',
+    file: 'screens/custom-card.jpg',
+    label: { zh: '卡片工坊', en: 'Card Workshop', ja: 'カード工房' },
+    caption: {
+      zh: '所见即所得实时预览：四套视觉样式、四种布局、十二个图标，点击即可执行 Root Shell。',
+      en: 'Live WYSIWYG preview: 4 styles, 4 layouts, 12 icons, and tap-to-run Root Shell actions.',
+      ja: 'リアルタイムプレビュー対応。4 スタイル・4 レイアウト・12 アイコン、タップで Root シェル実行。',
+    },
+  },
+  {
+    id: 'ai-lab',
+    file: 'screens/ai-lab.jpg',
+    label: { zh: 'AI 实验室', en: 'AI Lab', ja: 'AI ラボ' },
+    caption: {
+      zh: '自带免费模型通道：模块冲突判断、模块脚本解读与刷前 ZIP 内存静态安全审计。',
+      en: 'Built-in free model channel for module conflict detection, script explanation, and pre-flash ZIP audit.',
+      ja: '無料モデル経路内蔵。モジュール競合判定・スクリプト解説・導入前 ZIP 安全監査に対応。',
+    },
+  },
 ];
 
-export function PhoneMock() {
-  const { dict } = useLang();
-  const m = dict.mock;
+const SPRING = { type: 'spring' as const, stiffness: 280, damping: 28, mass: 0.9 };
 
-  const tabs = [m.tabHome, m.tabSuperuser, m.tabModules, m.tabSettings];
+export function PhoneMock() {
+  const { lang } = useLang();
+  const [active, setActive] = useState(0);
+  const base = import.meta.env.BASE_URL;
+  const total = SCREENS.length;
+
+  const offsetOf = (idx: number) => {
+    let diff = idx - active;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  };
+
+  const current = SCREENS[active];
 
   return (
-    <div className="phone" aria-hidden="true">
-      <div className="phone__glow" />
-      <div className="phone__frame">
-        <div className="phone__screen">
-          <div className="phone__status">
-            <span className="phone__time">{m.time}</span>
-            <span className="phone__sys">
-              <i />
-              <i />
-              <i />
-            </span>
-          </div>
-
-          <div className="phone__top">
-            <h4>{m.title}</h4>
-            <span className="phone__power">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M12 3.8v7" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-                <path
-                  d="M7.6 6.6a7 7 0 1 0 8.8 0"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
+    <div className="showcase" role="region" aria-label="XenonSU Real Device Screenshots">
+      <div className="showcase__tabs" role="tablist">
+        {SCREENS.map((s, i) => {
+          const isOn = i === active;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              aria-selected={isOn}
+              className={`showcase__tab${isOn ? ' is-on' : ''}`}
+              onClick={() => setActive(i)}
+            >
+              {isOn && (
+                <motion.span
+                  layoutId="showcase-pill"
+                  className="showcase__pill"
+                  transition={SPRING}
+                  aria-hidden="true"
                 />
-              </svg>
-            </span>
-          </div>
-
-          <div className="phone__hero">
-            <b>{m.working}</b>
-            <span>{m.version}</span>
-            <span>{m.lkm}</span>
-          </div>
-
-          {/* Placeholder figures, not real data: the mock illustrates layout, and
-              a real module count would be stale the moment it ships. */}
-          <div className="phone__stats">
-            <div className="phone__stat">
-              <b>0</b>
-              <span>{m.superuser}</span>
-            </div>
-            <div className="phone__stat">
-              <b>0</b>
-              <span>{m.modules}</span>
-            </div>
-          </div>
-
-          <div className="phone__info">
-            <div className="phone__row">
-              <span>{m.managerVersion}</span>
-              <b className="phone__ph" />
-            </div>
-            <div className="phone__row">
-              <span>{m.kernelVersion}</span>
-              <b className="phone__ph phone__ph--wide" />
-            </div>
-            <div className="phone__row">
-              <span>{m.device}</span>
-              <b className="phone__ph phone__ph--narrow" />
-            </div>
-            <div className="phone__row">
-              <span>{m.selinux}</span>
-              <b className="phone__ph phone__ph--mid" />
-            </div>
-          </div>
-
-          <div className="phone__tabs">
-            {tabs.map((label, i) => (
-              <span key={label} className={`phone__tab${i === 0 ? ' is-on' : ''}`}>
-                <svg viewBox="0 0 24 24">
-                  <path d={TAB_PATHS[i]} fill="currentColor" />
-                </svg>
-                <em>{label}</em>
-              </span>
-            ))}
-          </div>
-        </div>
+              )}
+              <span>{s.label[lang]}</span>
+            </button>
+          );
+        })}
       </div>
 
+      <div className="showcase__deck">
+        {SCREENS.map((s, i) => {
+          const off = offsetOf(i);
+          const abs = Math.abs(off);
+          const visible = abs <= 1;
+          const x = off * 250;
+          const scale = off === 0 ? 1 : 0.84;
+          const rotateY = off * -14;
+          const opacity = off === 0 ? 1 : visible ? 0.56 : 0;
+
+          return (
+            <motion.button
+              key={s.id}
+              type="button"
+              className={`showcase__card${off === 0 ? ' is-center' : ''}`}
+              onClick={() => setActive(i)}
+              aria-label={s.label[lang]}
+              initial={false}
+              animate={{
+                x,
+                scale,
+                rotateY,
+                opacity,
+                zIndex: off === 0 ? 3 : visible ? 2 : 1,
+              }}
+              transition={SPRING}
+              style={{ pointerEvents: visible ? 'auto' : 'none' }}
+            >
+              <div className="showcase__bezel">
+                <img
+                  src={`${base}${s.file}`}
+                  alt={s.label[lang]}
+                  width={720}
+                  height={1472}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  draggable={false}
+                />
+              </div>
+            </motion.button>
+          );
+        })}
+      </div>
+
+      <p className="showcase__caption" key={current.id}>
+        {current.caption[lang]}
+      </p>
     </div>
   );
 }

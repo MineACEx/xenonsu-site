@@ -4,7 +4,7 @@ export const ja: Dict = {
   meta: {
     title: 'XenonSU',
     description:
-      'XenonSU は KernelSU と同じ supercall ABI を駆動します。カーネル側はそのまま、すべての画面は COUI で描かれ、カードは G2 連続曲率の角丸です。',
+      'XenonSU は上流 KernelSU の supercall ABI とモジュール互換を維持しつつ、オプションの Stealth v2 隠蔽エンジンと ColorOS 17 COUI による全面刷新を組み合わせています。',
   },
 
   nav: {
@@ -41,10 +41,10 @@ export const ja: Dict = {
   stage: { scroll: 'スクロール' },
 
   features: {
-    kicker: '変わったこと',
-    title: 'カーネルはそのまま。表面は総入れ替え',
+    kicker: '設計と体験',
+    title: '上流の契約はそのまま、隠蔽と表面を進化',
     lead:
-      'XenonSU は KernelSU の挙動を同一に保ち、目に見える部分だけを置き換えます。root の仕組みは一切動きません。',
+      'KernelSU の権限モデルとモジュール互換を保ったまま、公開 ABI 上に Stealth v2 隠蔽エンジンを重ね、すべての画面を COUI で再構築しています。',
     items: [
       {
         title: 'カーネルレベルであって、外殻ではない',
@@ -92,13 +92,13 @@ export const ja: Dict = {
   invariant: {
     kicker: '変わらないもの',
     title: 'KernelSU で動くモジュールは、ここでも動きます',
-    lead: '違いは見た目だけです。以下の契約はすべて上流のままで、一字も変えていません。',
+    lead: 'Stealth v2 は公開 ABI 上にオプションとして重ねられ、起動時は無効です。以下の上流契約はすべて一字も変えていません。',
     rows: [
-      { k: 'カーネルインターフェース', v: '上流 KernelSU の supercall ABI' },
+      { k: 'カーネルインターフェース', v: '上流 KernelSU の supercall ABI（UAPI-1 準拠）' },
       { k: 'デーモン', v: 'ksud、同じ契約' },
       { k: 'モジュール', v: '/data/adb/modules、同じ形式' },
       { k: 'アプリプロファイル', v: '未変更' },
-      { k: '許可リスト', v: '未変更' },
+      { k: '許可リスト', v: '未変更（Stealth 対象と厳格に分離）' },
       { k: 'su 互換', v: '未変更' },
       { k: 'SELinux', v: '未変更' },
       { k: 'ライセンス', v: 'GPL-3.0、上流と同じ' },
@@ -147,6 +147,11 @@ export const ja: Dict = {
     mirrorNote: 'お使いの回線で github.com が遅い場合はミラーを使ってください。',
     direct: 'GitHub Releases',
     sha: 'SHA-256',
+    shaSums: 'チェックサム (SHA256SUMS)',
+    signingKey: '公式 V2 署名証明書 SHA-256',
+    kmiBundled: '8 つの GKI カーネルモジュールをすべて APK に内蔵',
+    copy: 'コピー',
+    copied: 'コピー済み',
     checksum: 'ダウンロードの検証',
     checksumBody:
       'ダウンロードしたファイルのダイジェストを下の値と比較してください。Windows では certutil -hashfile <ファイル> SHA256。',
@@ -172,6 +177,12 @@ export const ja: Dict = {
     tabSuperuser: 'スーパーユーザー',
     tabModules: 'モジュール',
     tabSettings: '設定',
+    stealthTitle: 'Stealth v2',
+    stealthSubtitle: 'カーネル隠蔽・選択 UID のみ',
+    stealthProtected: '保護アプリ',
+    stealthPaths: 'カスタムパス',
+    stealthBlocked: 'ブロック数',
+    stealthRadar: 'プローブレーダー・リアルタイム',
   },
 
   footer: {
@@ -202,12 +213,16 @@ export const ja: Dict = {
     sectionGuide: 'ガイド',
     sectionProject: 'プロジェクト',
     legacy: '旧サイト',
-    search: 'ドキュメントを検索',
+    search: 'ドキュメントを検索…',
+    searchEmpty: '一致するページがありません。',
+    copy: 'コピー',
+    copied: 'コピー済み',
   },
 
   announcement: {
     kicker: 'お知らせ',
     close: '閉じる',
     confirm: '了解',
+    changelog: 'v1.2.0 更新履歴',
   },
 };

@@ -116,6 +116,11 @@ svg {
 
 /* ---- layout primitives ---- */
 
+main {
+  position: relative;
+  z-index: 1;
+}
+
 .shell {
   width: 100%;
   max-width: var(--shell);
@@ -230,20 +235,22 @@ svg {
 }
 
 .pill--solid {
-  /* The primary action keeps a solid fill in both themes with a white label:
-     `--accent` changes per theme and using it as a button surface made the button
-     a different object in each one. */
-  background: var(--x-indigo);
+  background: linear-gradient(135deg, #2476da 0%, #1b56d6 100%);
   color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 24px rgba(36, 118, 218, 0.3);
   position: relative;
   overflow: hidden;
   isolation: isolate;
 }
 
 :root[data-theme='dark'] .pill--solid {
-  /* Warm sun, matching the accent the rest of the dark theme uses. */
-  background: linear-gradient(135deg, #ff9d5c 0%, #ff7a9c 100%);
-  color: #1a0f06;
+  background: linear-gradient(135deg, #2476da 0%, #3b82f6 65%, #0ea5e9 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 8px 28px rgba(36, 118, 218, 0.38);
 }
 
 /*
@@ -299,24 +306,23 @@ svg {
 }
 
 .pill--solid:hover {
-  /* Held at the same fill as rest. Any darkening on hover reads as a state
-     change; this control's only state change is the press. */
-  background: var(--x-indigo);
+  filter: brightness(1.04);
 }
 
-/* Press: lift only. No fill change, no darkening, no scale. */
 .pill--solid:active {
-  background: var(--x-indigo);
+  filter: brightness(0.98);
 }
 
 .pill--ghost {
   border: 1px solid var(--hairline-strong);
+  background: var(--card-fill);
+  backdrop-filter: var(--card-blur);
   color: var(--ink-1);
 }
 
 .pill--ghost:hover {
   border-color: var(--ink-3);
-  background: var(--surface);
+  background: var(--card-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

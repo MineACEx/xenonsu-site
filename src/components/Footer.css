@@ -54,14 +54,18 @@
   margin-bottom: 2px;
 }
 
-.foot__col a {
+.foot__col a,
+.foot__linkbtn {
   font-size: 0.875rem;
   color: var(--ink-2);
   width: fit-content;
+  padding: 0;
+  text-align: left;
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.foot__col a:hover {
+.foot__col a:hover,
+.foot__linkbtn:hover {
   color: var(--ink-1);
 }
 

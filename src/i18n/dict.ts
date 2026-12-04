@@ -62,6 +62,11 @@ export interface Dict {
     mirrorNote: string;
     direct: string;
     sha: string;
+    shaSums: string;
+    signingKey: string;
+    kmiBundled: string;
+    copy: string;
+    copied: string;
     checksum: string;
     checksumBody: string;
   };
@@ -85,6 +90,12 @@ export interface Dict {
     tabSuperuser: string;
     tabModules: string;
     tabSettings: string;
+    stealthTitle: string;
+    stealthSubtitle: string;
+    stealthProtected: string;
+    stealthPaths: string;
+    stealthBlocked: string;
+    stealthRadar: string;
   };
   footer: {
     tagline: string;
@@ -114,11 +125,15 @@ export interface Dict {
     sectionProject: string;
     legacy: string;
     search: string;
+    searchEmpty: string;
+    copy: string;
+    copied: string;
   };
   announcement: {
     kicker: string;
     close: string;
     confirm: string;
+    changelog: string;
   };
 }
 

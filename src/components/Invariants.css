@@ -1,11 +1,12 @@
 .spec {
   margin: 0;
-  border-top: 1px solid var(--hairline);
   border-radius: var(--r-lg);
   corner-shape: var(--corner);
   overflow: hidden;
   background: var(--card-fill);
+  backdrop-filter: var(--card-blur);
   border: 1px solid var(--hairline);
+  box-shadow: var(--card-specular), var(--shadow-sm);
 }
 
 .spec__row {
@@ -51,38 +52,5 @@
 
   .spec dd {
     font-size: 0.9375rem;
-  }
-}
-
-
-/* Specification rows arrive one after another. Without it the whole list lands
-   as a single block and the eye has nowhere to start. */
-.spec__row {
-  animation: specIn 620ms var(--ease-out) both;
-}
-
-.spec__row:nth-child(1) { animation-delay: 40ms; }
-.spec__row:nth-child(2) { animation-delay: 80ms; }
-.spec__row:nth-child(3) { animation-delay: 120ms; }
-.spec__row:nth-child(4) { animation-delay: 160ms; }
-.spec__row:nth-child(5) { animation-delay: 200ms; }
-.spec__row:nth-child(6) { animation-delay: 240ms; }
-.spec__row:nth-child(7) { animation-delay: 280ms; }
-.spec__row:nth-child(8) { animation-delay: 320ms; }
-
-@keyframes specIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spec__row {
-    animation: none;
   }
 }

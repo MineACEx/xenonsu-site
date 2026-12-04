@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { useLang } from '../lib/useLang';
-import { docNav, flatNav, loadDoc, type Heading } from '../lib/docs';
+import { docNav, flatNav, loadDoc, searchDocs, type Heading } from '../lib/docs';
+import type { Lang } from '../i18n/types';
 import { Reveal } from './Section';
 import './Docs.css';
 
@@ -13,12 +14,51 @@ export function DocPage() {
   const doc = useMemo(() => loadDoc(lang, slug), [lang, slug]);
   const nav = useMemo(() => docNav(lang), [lang]);
   const flat = useMemo(() => flatNav(lang), [lang]);
+  const proseRef = useRef<HTMLElement>(null);
 
   const idx = flat.findIndex(e => e.slug === slug);
   const prev = idx > 0 ? flat[idx - 1] : null;
   const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null;
 
   useDocTitle(doc?.title, lang);
+
+  // Attach one-click copy buttons to every <pre> block inside rendered markdown.
+  useEffect(() => {
+    const root = proseRef.current;
+    if (!root) return;
+    const pres = Array.from(root.querySelectorAll('pre'));
+    const cleanups: (() => void)[] = [];
+
+    for (const pre of pres) {
+      if (pre.querySelector('.code-copy')) continue;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.textContent = dict.docs.copy;
+      const onClick = async () => {
+        const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(text.trimEnd());
+          btn.textContent = dict.docs.copied;
+          btn.classList.add('is-copied');
+          window.setTimeout(() => {
+            btn.textContent = dict.docs.copy;
+            btn.classList.remove('is-copied');
+          }, 1600);
+        } catch {
+          /* clipboard unavailable */
+        }
+      };
+      btn.addEventListener('click', onClick);
+      pre.appendChild(btn);
+      cleanups.push(() => {
+        btn.removeEventListener('click', onClick);
+        btn.remove();
+      });
+    }
+
+    return () => cleanups.forEach(fn => fn());
+  }, [doc?.html, dict.docs.copy, dict.docs.copied]);
 
   if (!doc) {
     return (
@@ -48,6 +88,7 @@ export function DocPage() {
         </Reveal>
 
         <article
+          ref={proseRef}
           className="prose"
           /* Content is authored in the project's own repository and bundled at
              build time; it is not user input. Rendering it as HTML is what keeps
@@ -87,12 +128,27 @@ function DocSidebar({
   active,
 }: {
   nav: ReturnType<typeof docNav>;
-  lang: string;
+  lang: Lang;
   dict: ReturnType<typeof useLang>['dict'];
   active: string;
 }) {
   const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const [pill, setPill] = useState<{ top: number; height: number } | null>(null);
+  const [query, setQuery] = useState('');
+
+  const hits = useMemo(() => searchDocs(lang, query), [lang, query]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   /**
    * The indicator tracks the selected entry's box, not a class on the link.
@@ -153,28 +209,60 @@ function DocSidebar({
         {dict.docs.backHome}
       </Link>
 
-      <div className="doc__nav" ref={listRef}>
-        <span
-          className={`doc__pill${pill ? ' is-ready' : ''}`}
-          style={pill ? { height: pill.height, transform: `translateY(${pill.top}px)` } : undefined}
-          aria-hidden="true"
+      <div className="doc__search">
+        <input
+          ref={inputRef}
+          type="search"
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+          placeholder={dict.docs.search}
+          aria-label={dict.docs.search}
         />
-
-        {nav.map(group => (
-          <div className="doc__group" key={group.key}>
-            <h4>{group.key === 'guide' ? dict.docs.sectionGuide : dict.docs.sectionProject}</h4>
-            {group.entries.map(e => (
-              <NavLink
-                key={e.slug}
-                to={`/${lang}/docs/${e.slug}`}
-                className={({ isActive }) => `doc__link${isActive || e.slug === active ? ' is-on' : ''}`}
-              >
-                {e.title}
-              </NavLink>
-            ))}
-          </div>
-        ))}
+        <kbd aria-hidden="true">⌘K</kbd>
       </div>
+
+      {query.trim() ? (
+        <div className="doc__hits">
+          {hits.length === 0 ? (
+            <p className="doc__hits-empty">{dict.docs.searchEmpty}</p>
+          ) : (
+            hits.map(h => (
+              <Link
+                key={h.slug}
+                to={`/${lang}/docs/${h.slug}`}
+                className="doc__hit"
+                onClick={() => setQuery('')}
+              >
+                <b>{h.title}</b>
+                <span>{h.snippet}</span>
+              </Link>
+            ))
+          )}
+        </div>
+      ) : (
+        <div className="doc__nav" ref={listRef}>
+          <span
+            className={`doc__pill${pill ? ' is-ready' : ''}`}
+            style={pill ? { height: pill.height, transform: `translateY(${pill.top}px)` } : undefined}
+            aria-hidden="true"
+          />
+
+          {nav.map(group => (
+            <div className="doc__group" key={group.key}>
+              <h4>{group.key === 'guide' ? dict.docs.sectionGuide : dict.docs.sectionProject}</h4>
+              {group.entries.map(e => (
+                <NavLink
+                  key={e.slug}
+                  to={`/${lang}/docs/${e.slug}`}
+                  className={({ isActive }) => `doc__link${isActive || e.slug === active ? ' is-on' : ''}`}
+                >
+                  {e.title}
+                </NavLink>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
     </aside>
   );
 }

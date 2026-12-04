@@ -1,344 +1,141 @@
-/*
- * Device frame.
- *
- * The radius is computed from the frame's own width in pixels, never as a
- * percentage. A percentage border-radius resolves against width AND height
- * separately, so on a 9:19.5 element 15% becomes an ellipse — that is exactly
- * the "broken corners" artefact. `calc(var(--w) * 0.145)` gives a circular
- * corner whose size tracks the frame, which is what the iPhone's ratio looks
- * like at any scale.
- */
-.phone {
-  --w: min(310px, 60vw);
-  --frame-r: calc(var(--w) * 0.205);
-  --bezel: calc(var(--w) * 0.021);
-
-  position: relative;
-  width: var(--w);
-  aspect-ratio: 9 / 19.2;
-  /* Hero centres its children; the mock must not inherit that into its rows. */
-  text-align: left;
-  filter: drop-shadow(0 34px 64px rgba(16, 22, 43, 0.22));
-}
-
-.phone__glow {
-  position: absolute;
-  inset: 10% -24% 0;
-  background: radial-gradient(ellipse at 50% 36%, var(--glow-b), transparent 62%);
-  opacity: 0.55;
-  z-index: -1;
-}
-
-.phone__frame {
-  position: absolute;
-  inset: 0;
-  padding: var(--bezel);
-  border-radius: var(--frame-r);
-  corner-shape: squircle;
-  background: linear-gradient(158deg, #4b5165 0%, #191c26 36%, #2c3141 70%, #14161f 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    inset 0 0 0 2px rgba(0, 0, 0, 0.35);
-}
-
-.phone__screen {
-  position: relative;
-  height: 100%;
-  /* Inner radius = outer minus the bezel, so the two curves stay concentric. */
-  border-radius: calc(var(--frame-r) - var(--bezel));
-  corner-shape: squircle;
-  overflow: hidden;
-  background: var(--surface-sunken);
-  color: var(--ink-1);
-  text-align: left;
-  padding: calc(var(--w) * 0.075) calc(var(--w) * 0.05) 0;
+.showcase {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--w) * 0.026);
-}
-
-/* Simple status row. Three hairline marks are enough to read as a phone; the
-   detail of a real status bar is invisible at this size and only adds noise. */
-.phone__status {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 0 2%;
-  font-size: 0.6rem;
-  font-weight: 600;
-  color: var(--ink-3);
+  gap: var(--s-5);
+  width: 100%;
 }
 
-.phone__sys {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.phone__sys i {
-  display: block;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--ink-3);
-  opacity: 0.55;
-}
-
-.phone__sys i:nth-child(1) {
-  width: 10px;
-}
-
-.phone__sys i:nth-child(2) {
-  width: 8px;
-}
-
-.phone__sys i:nth-child(3) {
-  width: 14px;
-}
-
-.phone__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 2% 1% 0;
-}
-
-.phone__top h4 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  margin: 0;
-}
-
-.phone__power {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink-1);
-  box-shadow: var(--shadow-sm);
-}
-
-.phone__power svg {
-  width: 14px;
-  height: 14px;
-}
-
-/* ---- cards: one radius, one padding, everywhere ---- */
-
-.phone__hero,
-.phone__stat,
-.phone__info {
-  border-radius: calc(var(--w) * 0.062);
-  corner-shape: squircle;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-}
-
-.phone__hero {
-  display: grid;
+/* Segmented capsule switcher with sliding spring indicator */
+.showcase__tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 4px;
-  padding: calc(var(--w) * 0.043);
-  background: linear-gradient(108deg, #cfe4fa 0%, #ddebfd 42%, var(--surface) 100%);
+  padding: 5px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hairline-strong);
+  background: var(--card-fill);
+  box-shadow: var(--card-specular), var(--shadow-sm);
 }
 
-.phone__hero b {
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #0b1220;
-  line-height: 1.2;
-}
-
-.phone__hero span {
-  font-size: 0.7rem;
-  color: rgba(11, 18, 32, 0.6);
-}
-
-.phone__stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: calc(var(--w) * 0.026);
-}
-
-.phone__stat {
-  padding: calc(var(--w) * 0.04);
-  display: grid;
-  gap: 2px;
-  justify-items: start;
-}
-
-.phone__stat b {
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-}
-
-.phone__stat span {
-  font-size: 0.7rem;
+.showcase__tab {
+  position: relative;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--ink-2);
+  isolation: isolate;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.phone__info {
-  padding: calc(var(--w) * 0.045);
-  display: grid;
-  gap: calc(var(--w) * 0.033);
+.showcase__tab:hover {
+  color: var(--ink-1);
 }
 
-.phone__row {
-  display: grid;
-  gap: 2px;
-  justify-items: start;
-  text-align: left;
-}
-
-.phone__row span {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
-.phone__row b {
-  font-size: 0.66rem;
-  font-weight: 400;
-  color: var(--ink-3);
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* ---- floating tab pill ---- */
-
-.phone__tabs {
-  margin-top: auto;
-  margin-bottom: calc(var(--w) * 0.038);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: center;
-  /* Equal 9 px padding on every side and equal gaps between items — the same
-     rule the real tab bar follows. */
-  padding: 9px;
-  /* A pill is a capsule, not a rounded rectangle: G2 only applies to shapes
-     with four independent corners. Applying squircle here flattens the end caps
-     and it stops reading as a pill. */
-  border-radius: 999px;
-  corner-shape: round;
-  background: color-mix(in srgb, var(--surface) 74%, transparent);
-  backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid var(--hairline);
-  box-shadow: var(--shadow-sm);
-}
-
-.phone__tab {
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  color: var(--ink-3);
-}
-
-.phone__tab svg {
-  width: 16px;
-  height: 16px;
-}
-
-.phone__tab em {
-  font-size: 0.54rem;
-  font-style: normal;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.phone__tab.is-on {
-  /* Was a fixed iOS blue. The active tab is the mock's primary signal, so it takes
-     the theme accent — which is warm in the dark theme. */
-  color: var(--accent);
-}
-
-.phone__tab.is-on em {
+.showcase__tab.is-on {
+  color: #ffffff;
   font-weight: 600;
 }
 
-
-:root[data-theme='dark'] .phone__hero {
-  /*
-   * The hero card is the first thing on the mock, so it carries the theme colour
-   * most visibly. It was a hard-coded navy that matched the old periwinkle accent;
-   * with the accent now warm, the card follows it — mixed well down toward the
-   * surface, because the card is a background and the title above it is the
-   * element that should carry full-strength accent.
-   */
-  background: linear-gradient(
-    108deg,
-    color-mix(in srgb, var(--accent) 16%, var(--surface)) 0%,
-    color-mix(in srgb, var(--accent) 10%, var(--surface)) 42%,
-    var(--surface) 100%
-  );
-}
-
-:root[data-theme='dark'] .phone__hero b {
-  color: #eaf2ff;
-}
-
-:root[data-theme='dark'] .phone__hero span {
-  color: rgba(234, 242, 255, 0.62);
-}
-
-/* Placeholder value bars. They read as "there is a value here" without claiming
-   a specific kernel build or device, which would be wrong for most readers. */
-.phone__ph {
-  display: block;
-  height: 7px;
-  width: 58%;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--ink-1) 11%, transparent);
-}
-
-.phone__ph--wide {
-  width: 82%;
-}
-
-.phone__ph--mid {
-  width: 48%;
-}
-
-.phone__ph--narrow {
-  width: 38%;
-}
-
-/*
- * Pointer highlight on the device.
- *
- * The mock is an opaque surface above the stage, so the stage's light cannot
- * reach it. This re-emits the same gradient in the device's own coordinates
- * (written by CursorGlow) and sits on top of the frame, masked to the rounded
- * silhouette so the light does not spill past the phone's edge.
- */
-.phone::after {
-  content: '';
+.showcase__pill {
   position: absolute;
   inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  border-radius: var(--frame-r);
-  corner-shape: var(--corner);
-  opacity: var(--cursor-on, 0);
-  transition: opacity 260ms var(--ease-out);
-  background: radial-gradient(
-    220px 220px at var(--lit-x, -999px) var(--lit-y, -999px),
-    color-mix(in srgb, #ffffff 16%, transparent) 0%,
-    color-mix(in srgb, var(--x-blue) 9%, transparent) 38%,
-    transparent 68%
-  );
+  z-index: -1;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, #394eff 0%, #0297f4 100%);
+  box-shadow: 0 4px 14px rgba(57, 78, 255, 0.34);
 }
 
-:root[data-theme='dark'] .phone::after {
-  background: radial-gradient(
-    220px 220px at var(--lit-x, -999px) var(--lit-y, -999px),
-    color-mix(in srgb, #ffffff 12%, transparent) 0%,
-    color-mix(in srgb, var(--x-ember, #ffb067) 8%, transparent) 40%,
-    transparent 68%
-  );
+/* 3D Coverflow real-device stage */
+.showcase__deck {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  height: clamp(460px, 60vw, 570px);
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+}
+
+.showcase__card {
+  position: absolute;
+  width: clamp(220px, 28vw, 272px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.showcase__card.is-center {
+  cursor: default;
+}
+
+/* Precision machined hardware frame */
+.showcase__bezel {
+  position: relative;
+  padding: 8px;
+  border-radius: 36px;
+  background: linear-gradient(155deg, #52596d 0%, #1b1f2b 38%, #2e3446 72%, #13161f 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.45),
+    0 28px 64px rgba(0, 0, 0, 0.34);
+  transition: box-shadow 300ms var(--ease-out);
+}
+
+.showcase__card.is-center .showcase__bezel {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.45),
+    0 34px 80px rgba(0, 0, 0, 0.42),
+    0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.showcase__bezel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  background: #f5f5f7;
+  user-select: none;
+}
+
+.showcase__caption {
+  max-width: 36rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  min-height: 1.6em;
+  animation: capFade 260ms var(--ease-out);
+}
+
+@keyframes capFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .showcase__deck {
+    height: 470px;
+    overflow: hidden;
+  }
+
+  .showcase__card {
+    width: 224px;
+  }
+
+  .showcase__tab {
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
 }

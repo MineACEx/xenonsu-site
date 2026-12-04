@@ -2,6 +2,8 @@ import { useLang } from '../lib/useLang';
 import { SectionHead, Reveal } from './Section';
 import './Features.css';
 
+const STEALTH_TAGS = ['-ENOENT', 'prop_area', 'EROFS', 'AF_UNIX', 'uname -r'];
+
 export function Features() {
   const { dict } = useLang();
   const f = dict.features;
@@ -10,30 +12,44 @@ export function Features() {
     <section className="section shell" id="features">
       <SectionHead kicker={f.kicker} title={f.title} lead={f.lead} />
 
-      {/* A bento arrangement rather than an even grid: the first card takes two
-          columns on wide screens so the eye has an entry point instead of six
-          identical tiles. */}
+      {/* Balanced 3-column Bento grid: Stealth v2 (index 1) spans 2 columns so
+          row 1 is [1 col + 2 cols] and rows 2–3 are [1 + 1 + 1], leaving zero
+          orphan tiles while spotlighting v1.2.0's flagship kernel engine. */}
       <div className="bento">
-        {f.items.map((item, i) => (
-          <Reveal key={item.title} delay={i * 0.06} className={`bento__cell bento__cell--${i === 0 ? 'wide' : 'std'}`}>
-            <article
-              className="fcard"
-              onPointerMove={e => {
-                const el = e.currentTarget;
-                const r = el.getBoundingClientRect();
-                el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-                el.style.setProperty('--my', `${e.clientY - r.top}px`);
-              }}
-              onPointerLeave={e => e.currentTarget.style.removeProperty('--glow')}
+        {f.items.map((item, i) => {
+          const isWide = i === 1;
+          return (
+            <Reveal
+              key={item.title}
+              delay={i * 0.05}
+              className={`bento__cell bento__cell--${isWide ? 'wide' : 'std'}`}
             >
-              <div className="fcard__glyph" data-i={i}>
-                <Glyph index={i} />
-              </div>
-              <h3 className="fcard__title">{item.title}</h3>
-              <p className="fcard__body">{item.body}</p>
-            </article>
-          </Reveal>
-        ))}
+              <article
+                className={`fcard${isWide ? ' fcard--featured' : ''}`}
+                onPointerMove={e => {
+                  const el = e.currentTarget;
+                  const r = el.getBoundingClientRect();
+                  el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                  el.style.setProperty('--my', `${e.clientY - r.top}px`);
+                }}
+                onPointerLeave={e => e.currentTarget.style.removeProperty('--glow')}
+              >
+                <div className="fcard__glyph" data-i={i}>
+                  <Glyph index={i} />
+                </div>
+                <h3 className="fcard__title">{item.title}</h3>
+                <p className="fcard__body">{item.body}</p>
+                {isWide && (
+                  <div className="fcard__tags" aria-hidden="true">
+                    {STEALTH_TAGS.map(t => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                )}
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );

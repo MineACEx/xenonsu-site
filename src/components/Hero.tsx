@@ -1,34 +1,13 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../lib/useLang';
-import { PhoneMock } from './PhoneMock';
-import { DayDust } from './DayDust';
+import { openAnnouncementDialog } from './Announcement';
 import './Hero.css';
 
 export function Hero() {
   const { lang, dict } = useLang();
-  const wrap = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
 
-  // The hero drifts only. An earlier version also faded it to zero over the
-  // first 75% of the scroll, which meant one wheel notch and the headline and
-  // device were both gone — the page looked empty before any content arrived.
-  // A shallow parallax reads the same but never removes anything.
-  const { scrollYProgress } = useScroll({ target: wrap, offset: ['start start', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['0px', reduced ? '0px' : '-60px']);
-
-  // A literal | in the dictionary is an explicit line break, because CJK has no
-  // spaces to split on and the two halves read as separate statements.
   const isCjk = /[\u3040-\u30ff\u4e00-\u9fff]/.test(dict.hero.title);
-  /**
-   * Which word carries the gradient.
-   *
-   * CJK dictionaries have no spaces, so the whole title is a single "word" and an
-   * index check would colour the entire line. This instead looks for the brand
-   * token itself — "Root" or "root" — and falls back to the first word only when
-   * the title does not contain it.
-   */
   const isAccentWord = (w: string, i: number) =>
     /\broot\b/i.test(dict.hero.title) ? /^root\b/i.test(w.trim()) : i === 0;
 
@@ -37,38 +16,33 @@ export function Hero() {
   );
 
   return (
-    <div className="hero shell" ref={wrap}>
-      <DayDust />
-      <motion.div className="hero__inner" style={{ y }}>
-        <motion.p
+    <section className="hero shell" data-story="hero">
+      <div className="hero__center">
+        <motion.button
+          type="button"
           className="hero__eyebrow"
-          initial={{ opacity: 0, y: 12 }}
+          onClick={openAnnouncementDialog}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           <span className="hero__dot" />
-          {dict.hero.eyebrow}
-        </motion.p>
+          <span>{dict.hero.eyebrow}</span>
+          <span className="hero__eyebrow-sep" aria-hidden="true" />
+          <span className="hero__eyebrow-ver">{dict.announcement.changelog}</span>
+        </motion.button>
 
         <h1 className="hero__title">
           {words.map((w, i) => (
             <span className="hero__word" key={i}>
               <motion.span
-                /**
-                 * Only the first word carries the gradient.
-                 *
-                 * The headline is "Root" plus a statement about it; colouring the
-                 * whole line would make the accent decorative rather than a
-                 * pointer at the subject. Every locale has "Root" first, so the
-                 * index is a safe key across all three dictionaries.
-                 */
                 data-grad={isAccentWord(w, i) ? 'true' : undefined}
-                initial={{ y: isCjk ? '0.42em' : '108%', opacity: isCjk ? 0 : 1 }}
+                initial={{ y: isCjk ? '0.32em' : '106%', opacity: isCjk ? 0 : 1 }}
                 animate={{ y: '0%', opacity: 1 }}
                 transition={{
-                  duration: isCjk ? 1.15 : 1.05,
+                  duration: 0.85,
                   ease: [0.16, 1, 0.3, 1],
-                  delay: 0.12 + i * 0.055,
+                  delay: 0.08 + i * 0.06,
                 }}
               >
                 {w}
@@ -79,18 +53,18 @@ export function Hero() {
 
         <motion.p
           className="hero__lead"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.34 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.22 }}
         >
           {dict.hero.lead}
         </motion.p>
 
         <motion.div
           className="hero__actions"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.44 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
         >
           <Link className="pill pill--solid pill--lift hero__cta" to={`/${lang}/download`}>
             {dict.hero.primary}
@@ -99,10 +73,6 @@ export function Hero() {
           <Link className="pill pill--ghost" to={`/${lang}/docs`}>
             {dict.hero.secondary}
           </Link>
-          {/* Escape hatch for low-powered devices: the legacy build is plain HTML
-              with no canvas storm and no scroll stage. It belongs next to the
-              primary actions, where a reader who is about to give up on the page
-              will actually see it. */}
           <a
             className="pill pill--ghost hero__legacy"
             href={dict.hero.legacyHref}
@@ -113,57 +83,27 @@ export function Hero() {
           </a>
         </motion.div>
 
-        <motion.ul
-          className="hero__facts"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.54 }}
-        >
-          {dict.hero.facts.map(f => (
-            <li key={f.k}>
-              <b>{f.k}</b>
-              <span>{f.v}</span>
-            </li>
-          ))}
-        </motion.ul>
-
         <motion.p
           className="hero__meta"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.66 }}
+          transition={{ duration: 0.9, delay: 0.48 }}
         >
           {dict.hero.meta}
         </motion.p>
-      </motion.div>
+      </div>
 
       <motion.div
-        className="hero__device"
-        initial={{ opacity: 0, y: 60, rotateX: 12 }}
-        animate={{ opacity: 1, y: 0, rotateX: 0 }}
-        transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-        style={{ perspective: 1200 }}
+        className="hero__cue"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.9, duration: 0.8 }}
+        aria-hidden="true"
       >
-        <PhoneMock />
+        <span>{dict.stage.scroll}</span>
+        <i />
       </motion.div>
-
-      <ScrollCue label={dict.stage.scroll} />
-    </div>
-  );
-}
-
-function ScrollCue({ label }: { label: string }) {
-  return (
-    <motion.div
-      className="hero__cue"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 1.6, duration: 0.8 }}
-      aria-hidden="true"
-    >
-      <span>{label}</span>
-      <i />
-    </motion.div>
+    </section>
   );
 }
 

@@ -21,11 +21,9 @@
 どれも同じファイルを指すミラーです。開けたものを使ってください。プロキシは不要です。
 
 <div class="pill-row">
-<a class="pill VPButton alt" href="https://gh.catmak.name/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">ミラー 1</a>
-<a class="pill VPButton alt" href="https://gh-proxy.com/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">ミラー 2</a>
-<a class="pill VPButton alt" href="https://ghfast.top/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">ミラー 3</a>
-</div>
-<a class="pill VPButton alt" href="https://github.com/MineACEx/XenonSU/releases">すべてのリリース</a>
+<a class="pill VPButton alt" href="https://ghfast.top/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">ミラー 1 (ghfast)</a>
+<a class="pill VPButton alt" href="https://gh-proxy.com/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">ミラー 2 (gh-proxy)</a>
+<a class="pill VPButton alt" href="https://ghproxy.net/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">ミラー 3 (ghproxy)</a>
 </div>
 
 </div>
@@ -40,6 +38,8 @@
 | アーキテクチャ | arm64-v8a |
 | カーネル | GKI `android12-5.10` … `android17-6.18` |
 | ブートローダー解除 | 必須 |
+
+</div>
 
 </div>
 

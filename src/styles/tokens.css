@@ -9,63 +9,47 @@
 @import '@fontsource-variable/jetbrains-mono';
 
 :root {
-  --x-blue: #4fc3f7;
-  --x-indigo: #5b6ef5;
+  --x-blue: #2476da;
+  --x-indigo: #1b56d6;
+  --x-orange: #ff8614;
 
-  /* The mark's gradient, lifted from the app icons so the site and the manager
-     share one brand transition: spectrum (#4FC3F7 -> #5B6EF5) on light. */
+  /* Brand gradient (light): spectrum sky -> indigo */
   --logo-a: #4fc3f7;
   --logo-b: #5b6ef5;
 
-  --bg: #f7f8fc;
-  --bg-deep: #eef0f8;
+  /* ALCHE-inspired architectural mineral-white studio canvas */
+  --bg: #eef1f6;
+  --bg-deep: #e4e9f2;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-sunken: #eef0f8;
+  --surface-sunken: rgba(255, 255, 255, 0.62);
 
-  --ink-1: #141a2c;
-  --ink-2: rgba(20, 26, 44, 0.68);
-  --ink-3: rgba(20, 26, 44, 0.44);
-  --hairline: rgba(20, 24, 45, 0.08);
-  --hairline-strong: rgba(20, 24, 45, 0.14);
+  --ink-1: #0b111e;
+  --ink-2: rgba(11, 17, 30, 0.72);
+  --ink-3: rgba(11, 17, 30, 0.48);
+  --hairline: rgba(11, 17, 30, 0.09);
+  --hairline-strong: rgba(11, 17, 30, 0.17);
 
-  --accent: var(--x-indigo);
-  --accent-soft: rgba(91, 110, 245, 0.12);
+  --accent: #2476da;
+  --accent-soft: rgba(36, 118, 218, 0.12);
   --accent-ink: #ffffff;
-  --glow-a: rgba(56, 176, 245, 0.55);
-  --glow-b: rgba(255, 71, 140, 0.5);
-  --cursor-tint: rgba(255, 255, 255, 0.55);
+  --glow-a: rgba(36, 118, 218, 0.34);
+  --glow-b: rgba(255, 134, 20, 0.24);
+  --cursor-tint: rgba(255, 255, 255, 0.6);
 
-  /*
-   * LIGHT BACKGROUND — sRGB interpolation, deliberately.
-   *
-   * An earlier version used `in oklch`. That interpolates hue on a polar wheel,
-   * and white is an achromatic colour whose hue is *powerless* — undefined by the
-   * spec. The browser has to invent a value for it, and blue (hue ~250°) to
-   * invent-white takes the long way round the wheel, passing through the warm
-   * sector. On screen that appeared as a hard orange line between the blue and
-   * the white.
-   *
-   * sRGB interpolation cannot do that: blue to white only ever passes through
-   * lighter blue. The cost is that blue-to-pink would sag through grey, which is
-   * why white occupies the whole middle of the ramp and the pink only begins
-   * after the white has fully landed.
-   */
-  --stage-ramp: linear-gradient(
-    180deg,
-    #3fb0ef 0%,
-    #5dbcF2 12%,
-    #7fcbf4 24%,
-    #a5daf7 36%,
-    #c6e7fa 47%,
-    #e2f2fc 57%,
-    #f4fafe 66%,
-    #ffffff 74%,
-    #ffffff 86%,
-    #fff2f7 91%,
-    #ffe0ec 96%,
-    #ffc4dc 100%
-  );
+  /* Light studio canvas: crisp white with electric sky-blue top light and a refined warm coral whisper */
+  --stage-ramp: radial-gradient(
+      ellipse 88% 46% at 50% -10%,
+      rgba(2, 151, 244, 0.18) 0%,
+      rgba(57, 78, 255, 0.09) 42%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 60% 34% at 86% 14%,
+      rgba(252, 115, 77, 0.09) 0%,
+      transparent 68%
+    ),
+    linear-gradient(180deg, #f5f9ff 0%, #ffffff 42%, #f7f9fd 100%);
 
   --font-sans: 'Instrument Sans Variable', -apple-system, BlinkMacSystemFont,
     'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
@@ -118,24 +102,16 @@
   --dur: 320ms;
   --dur-slow: 640ms;
 
-  --shadow-sm: 0 1px 2px rgba(16, 22, 43, 0.04), 0 4px 12px rgba(16, 22, 43, 0.04);
-  --shadow-md: 0 2px 6px rgba(16, 22, 43, 0.05), 0 12px 32px rgba(16, 22, 43, 0.07);
-  --shadow-lg: 0 4px 12px rgba(16, 22, 43, 0.06), 0 24px 64px rgba(16, 22, 43, 0.1);
+  --shadow-sm: 0 2px 8px rgba(11, 22, 48, 0.05), 0 12px 28px rgba(11, 22, 48, 0.06);
+  --shadow-md: 0 4px 14px rgba(11, 22, 48, 0.06), 0 20px 44px rgba(11, 22, 48, 0.09);
+  --shadow-lg: 0 8px 24px rgba(11, 22, 48, 0.08), 0 32px 72px rgba(11, 22, 48, 0.12);
 
-  /* One surface value for every card on the site. Four components had drifted to
-     46 / 42 / 72 / 84 percent, which reads as four different materials. */
-  /* 46% was invisible on the light ramp: the cards dissolved into the gradient
-     and only their borders remained. 78% keeps them reading as surfaces on both
-     themes without turning them opaque. */
-  /* 55% surface: the background shows through clearly while the card still reads
-     as a pane. Higher values made it a solid tile; lower made it disappear. */
-  /* 36% surface: the card is a pane over the ramp, not a tile on it. Higher values
-     made the gradient disappear behind the card, which defeats the whole stage. */
-  --card-fill: color-mix(in srgb, var(--surface) 36%, transparent);
-  /* One blur for every frosted surface: the sticky bar, the cards and the accordion.
-     Two different radii made the materials look unrelated when they overlapped. */
-  --card-blur: blur(14px) saturate(145%);
-  --bar-blur: saturate(160%) blur(20px);
+  /* Crystal VisionOS / ALCHE translucent glass — lets the 3D WebGL stage glow through. */
+  --card-fill: rgba(255, 255, 255, 0.34);
+  --card-hover: rgba(255, 255, 255, 0.5);
+  --card-specular: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --card-blur: blur(18px) saturate(180%);
+  --bar-blur: saturate(180%) blur(20px);
   /* How far the sticky bar's controls stay from the glass edge. */
   --nav-edge: clamp(14px, 2.4vw, 34px);
 
@@ -146,56 +122,31 @@
   /* Warm sun, the icon plate the manager itself shows in this theme. */
   --logo-a: #ffb067;
   --logo-b: #b45cff;
-  --bg: #0e1017;
-  --bg-deep: #0a0c12;
-  --surface: #171b27;
-  --surface-raised: #1d2231;
-  --surface-sunken: #131722;
+  /* Anamorph / ALCHE deep space navy-black */
+  --bg: #050c17;
+  --bg-deep: #03070e;
+  --surface: #0b1424;
+  --surface-raised: #111e35;
+  --surface-sunken: rgba(8, 16, 30, 0.34);
 
-  --ink-1: #eef1fa;
-  --ink-2: rgba(238, 241, 250, 0.68);
-  --ink-3: rgba(238, 241, 250, 0.42);
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-strong: rgba(255, 255, 255, 0.14);
+  --ink-1: #f8fafc;
+  --ink-2: rgba(226, 232, 240, 0.78);
+  --ink-3: rgba(148, 163, 184, 0.68);
+  --hairline: rgba(255, 255, 255, 0.14);
+  --hairline-strong: rgba(255, 255, 255, 0.24);
 
-  /*
-   * Warm sun in the dark theme.
-   *
-   * This was the light theme's periwinkle lifted for contrast, which meant the
-   * manager mock and every accent surface on the page were still blue at night —
-   * the same blue the light theme uses. The accent now follows the same warm plate
-   * the app icon switches to, so the whole surface reads as one theme.
-   */
-  --accent: #ff9d5c;
-  --accent-soft: rgba(255, 157, 92, 0.16);
-  --accent-ink: #1a0f06;
-  --glow-a: rgba(0, 122, 255, 0.55);
-  --glow-b: rgba(255, 152, 61, 0.5);
-  --cursor-tint: rgba(255, 255, 255, 0.34);
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.2);
+  --accent-ink: #ffffff;
+  --glow-a: rgba(36, 118, 218, 0.42);
+  --glow-b: rgba(255, 134, 20, 0.34);
+  --cursor-tint: rgba(255, 255, 255, 0.26);
 
-  /*
-   * DARK BACKGROUND — the base colour only.
-   *
-   * The dark theme is no longer one long ramp. The blue and the orange arrive as
-   * a rising panel driven by scroll (see ScrollStage.scss), so this variable is
-   * just the field they rise out of: black at the top of the page.
-   */
-  --stage-ramp: linear-gradient(
-    180deg,
-    #000000 0%,
-    #01040c 24%,
-    #030b1c 48%,
-    #05122c 72%,
-    #071a3d 100%
-  );
+  --card-fill: rgba(8, 16, 30, 0.28);
+  --card-hover: rgba(12, 24, 44, 0.42);
+  --card-specular: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 
-  /* The surface token is already near-black in this theme, so the same formula
-     yields a dark pane; it needs a touch less fill to read as glass. */
-  /* Dark surfaces are already near-black, so the same 36% would read as nothing.
-     42% keeps the card visible against the sky without turning it opaque. */
-  --card-fill: color-mix(in srgb, var(--surface) 42%, transparent);
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.34), 0 12px 32px rgba(0, 0, 0, 0.34);
-  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.4), 0 24px 64px rgba(0, 0, 0, 0.44);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.36), 0 12px 28px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.44), 0 22px 48px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.54), 0 34px 76px rgba(0, 0, 0, 0.56);
 }

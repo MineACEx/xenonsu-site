@@ -5,6 +5,11 @@ name: Deploy site
 on:
   push:
     branches: [main]
+  schedule:
+    # Daily refresh so release.gen.json stays synced with MineACEx/XenonSU releases.
+    - cron: '0 4 * * *'
+  repository_dispatch:
+    types: [release-published]
   workflow_dispatch:
 
 permissions:

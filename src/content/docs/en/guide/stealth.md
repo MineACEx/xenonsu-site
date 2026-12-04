@@ -19,13 +19,17 @@ root itself safer, does not change the permission model, and does not widen any 
 The bypass is hard-coded. Hiding an app that already holds root would break its own `su` call — a
 contradiction — so the hide list and the allowlist can never overlap.
 
-## Four capabilities
+## Core capabilities
 
 ### Paths and traces
 
 Intercepts `newfstatat`, `faccessat`, `faccessat2`, `openat`, `statx` and `readlinkat`, returning `-ENOENT`
 for built-in blacklist entries such as `/data/adb`, `/dev/ksu` and `su`, plus any prefix you add. The target
 app is not told "permission denied" but "this does not exist", and a detector tells those apart easily.
+
+### Per-app `uname -r` spoofing
+
+Overrides the kernel release string returned by `uname` independently per target app, preventing custom kernel suffixes from giving away a modified build.
 
 ### The manager itself
 

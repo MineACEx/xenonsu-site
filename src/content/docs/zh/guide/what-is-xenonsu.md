@@ -1,8 +1,8 @@
 # XenonSU 是什么
 
-XenonSU 是一个基于 [KernelSU](https://github.com/tiann/KernelSU) 的 Android root 方案。内核侧就是
-KernelSU 的；XenonSU 改的是管理器应用，把它重建在 [COUI](https://github.com/suqi8/coui) 之上——那是
-ColorOS 17 设计语言的 Compose Multiplatform 移植。
+XenonSU 是一个基于 [KernelSU](https://github.com/tiann/KernelSU) 的 Android root 方案。它完整保留上游 KernelSU 的
+supercall ABI、模块格式与授权语义，内核侧在此之上叠加了默认关闭的 **Stealth v2** 隐身引擎；管理器应用则基于
+[COUI](https://github.com/suqi8/coui)（ColorOS 17 设计语言的 Compose Multiplatform 移植）彻底重建。
 
 名字取自希腊语「彩色」，这正是重点：管理器该像是属于一台 ColorOS 设备，而不是一个碰巧能跑在上面的
 通用 Android 应用。
@@ -16,8 +16,7 @@ ColorOS 17 设计语言的 Compose Multiplatform 移植。
 
 ## 它不是什么
 
-- **不是内核的 fork。** 内核补丁就是上游 KernelSU 的。你已经在跑 KernelSU 的话，内核侧已经是
-  XenonSU 期望的样子。
+- **不是破坏兼容性的魔改分支。** 内核侧完整沿用上游 KernelSU 的 supercall ABI 与 `ksud` 契约，Stealth v2 仅复用稳定公开接口且开机默认关闭，不破坏上游模块与工具链。
 - **不是新的模块格式。** `module.prop`、`post-fs-data.sh`、`service.sh` 等都没有改动；
   XenonSU 模块就是 KernelSU 模块。
 - **不是订阅制。** GPL-3.0，无账号，无遥测。

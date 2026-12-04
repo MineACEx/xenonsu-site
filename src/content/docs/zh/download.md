@@ -20,9 +20,9 @@
 下面几个镜像指向同一个文件，哪个能打开用哪个，都不需要代理。
 
 <div class="pill-row">
-<a class="pill VPButton alt" href="https://gh.catmak.name/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">镜像 1</a>
-<a class="pill VPButton alt" href="https://gh-proxy.com/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">镜像 2</a>
-<a class="pill VPButton alt" href="https://ghfast.top/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">镜像 3</a>
+<a class="pill VPButton alt" href="https://ghfast.top/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">镜像 1 (ghfast)</a>
+<a class="pill VPButton alt" href="https://gh-proxy.com/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">镜像 2 (gh-proxy)</a>
+<a class="pill VPButton alt" href="https://ghproxy.net/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">镜像 3 (ghproxy)</a>
 </div>
 
 </div>

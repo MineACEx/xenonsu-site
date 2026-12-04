@@ -22,9 +22,9 @@ change between versions.
 These mirror the same file. Pick whichever loads for you — none of them need a proxy.
 
 <div class="pill-row">
-<a class="pill VPButton alt" href="https://gh.catmak.name/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">Mirror 1</a>
-<a class="pill VPButton alt" href="https://gh-proxy.com/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">Mirror 2</a>
-<a class="pill VPButton alt" href="https://ghfast.top/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">Mirror 3</a>
+<a class="pill VPButton alt" href="https://ghfast.top/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">Mirror 1 (ghfast)</a>
+<a class="pill VPButton alt" href="https://gh-proxy.com/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">Mirror 2 (gh-proxy)</a>
+<a class="pill VPButton alt" href="https://ghproxy.net/https://github.com/MineACEx/XenonSU/releases/latest/download/XenonSU-release.apk">Mirror 3 (ghproxy)</a>
 </div>
 
 </div>

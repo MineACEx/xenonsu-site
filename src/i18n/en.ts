@@ -4,7 +4,7 @@ export const en: Dict = {
   meta: {
     title: 'XenonSU',
     description:
-      'XenonSU drives the same supercall ABI as KernelSU. The kernel side is untouched; every screen is drawn with COUI, in G2 continuous-curvature corners.',
+      'XenonSU keeps upstream KernelSU supercall ABI and module compatibility, adds an optional Stealth v2 kernel-hiding engine, and rebuilds every screen on ColorOS 17 COUI.',
   },
 
   nav: {
@@ -43,10 +43,10 @@ export const en: Dict = {
   },
 
   features: {
-    kicker: 'What changed',
-    title: 'The kernel stayed. The surface did not',
+    kicker: 'Architecture & craft',
+    title: 'Upstream contracts intact. Stealth & surface evolved',
     lead:
-      'XenonSU keeps KernelSU behaviour identical and replaces everything you look at. Nothing about how root works moves.',
+      'XenonSU preserves KernelSU\'s allowlist and module contracts, layers an optional Stealth v2 engine on the stable public ABI, and rebuilds every screen on COUI.',
     items: [
       {
         title: 'Kernel-level, not a wrapper',
@@ -94,13 +94,13 @@ export const en: Dict = {
   invariant: {
     kicker: 'What stays the same',
     title: 'If a module runs on KernelSU, it runs here',
-    lead: 'The divergence is visual. Every contract below is the upstream one, unchanged.',
+    lead: 'Stealth v2 layers optionally on top of the stable public ABI and starts disabled. Every upstream contract below stays intact.',
     rows: [
-      { k: 'Kernel interface', v: 'Upstream KernelSU supercall ABI' },
+      { k: 'Kernel interface', v: 'Upstream KernelSU supercall ABI (UAPI-1 aligned)' },
       { k: 'Daemon', v: 'ksud, same contract' },
       { k: 'Modules', v: '/data/adb/modules, same format' },
       { k: 'App profiles', v: 'Unmodified' },
-      { k: 'Allowlist', v: 'Unmodified' },
+      { k: 'Allowlist', v: 'Unmodified (hard-isolated from Stealth targets)' },
       { k: 'su compat', v: 'Unmodified' },
       { k: 'SELinux', v: 'Unmodified' },
       { k: 'Licence', v: 'GPL-3.0, same as upstream' },
@@ -148,6 +148,11 @@ export const en: Dict = {
     mirrorNote: 'Use the mirror if github.com is slow from your network.',
     direct: 'GitHub Releases',
     sha: 'SHA-256',
+    shaSums: 'Checksums (SHA256SUMS)',
+    signingKey: 'Official V2 Signing Cert SHA-256',
+    kmiBundled: 'All 8 GKI kernel modules bundled inside the APK',
+    copy: 'Copy',
+    copied: 'Copied',
     checksum: 'Verify the download',
     checksumBody: 'Compare the digest of the file you downloaded against the value below. On Windows: certutil -hashfile <file> SHA256.',
   },
@@ -172,6 +177,12 @@ export const en: Dict = {
     tabSuperuser: 'Superuser',
     tabModules: 'Modules',
     tabSettings: 'Settings',
+    stealthTitle: 'Stealth v2',
+    stealthSubtitle: 'Kernel hiding · Selected UIDs only',
+    stealthProtected: 'Protected',
+    stealthPaths: 'Custom paths',
+    stealthBlocked: 'Intercepted',
+    stealthRadar: 'Probe radar · Live hits',
   },
 
   footer: {
@@ -202,12 +213,16 @@ export const en: Dict = {
     sectionGuide: 'Guide',
     sectionProject: 'Project',
     legacy: 'Legacy site',
-    search: 'Search the docs',
+    search: 'Search docs…',
+    searchEmpty: 'No matching pages.',
+    copy: 'Copy',
+    copied: 'Copied',
   },
 
   announcement: {
     kicker: 'Announcement',
     close: 'Close',
     confirm: 'Got it',
+    changelog: 'v1.2.0 Changelog',
   },
 };

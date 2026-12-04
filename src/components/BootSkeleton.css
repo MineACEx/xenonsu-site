@@ -1,14 +1,6 @@
 /*
- * First-paint placeholder.
- *
- * The page is a client-rendered SPA: between the HTML arriving and React
- * mounting, the browser shows whatever index.html contains — a blank white
- * rectangle. On a slow connection that white flash is longer than the load.
- *
- * This is painted by CSS alone, before any script runs, and fades out when React
- * marks the root ready. It imitates the real page rather than showing a spinner:
- * the same gradient field, a title block, a paragraph block and the device
- * silhouette, all in neutral grey.
+ * First-paint placeholder aligned with the centered 100svh monumental Hero.
+ * Matches ALCHE mineral-white (light) and Anamorph deep navy (dark) with zero flash.
  */
 #boot {
   position: fixed;
@@ -16,8 +8,17 @@
   z-index: 9999;
   display: grid;
   place-items: center;
-  background: linear-gradient(180deg, #8fd3f4 0%, #cfe9fb 30%, #ffffff 62%, #ffd6e4 88%, #ff5c97 100%);
-  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 42%, rgba(36, 118, 218, 0.16) 0%, transparent 72%),
+    #eef1f6;
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'] #boot {
+  background:
+    radial-gradient(ellipse 72% 44% at 50% 50%, rgba(36, 118, 218, 0.32) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 32% at 50% 84%, rgba(255, 134, 20, 0.22) 0%, transparent 72%),
+    #050c17;
 }
 
 #boot[data-done='true'] {
@@ -25,96 +26,94 @@
   pointer-events: none;
 }
 
-.boot__inner {
-  width: min(1240px, 100%);
-  padding-inline: clamp(20px, 5vw, 72px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 48px;
+.boot__center {
+  width: min(680px, calc(100% - 40px));
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 18px;
 }
 
-.boot__copy {
-  display: grid;
-  gap: 14px;
+.boot__chip,
+.boot__title,
+.boot__sub,
+.boot__pill {
+  background-size: 260% 100%;
+  background-image: linear-gradient(
+    90deg,
+    rgba(11, 17, 30, 0.06) 0%,
+    rgba(11, 17, 30, 0.13) 50%,
+    rgba(11, 17, 30, 0.06) 100%
+  );
+  animation: bootShimmer 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.boot__line {
+:root[data-theme='dark'] .boot__chip,
+:root[data-theme='dark'] .boot__title,
+:root[data-theme='dark'] .boot__sub,
+:root[data-theme='dark'] .boot__pill {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+}
+
+.boot__chip {
+  width: 210px;
+  height: 28px;
+  border-radius: 999px;
+}
+
+.boot__title {
+  width: min(480px, 86%);
+  height: 64px;
+  border-radius: 18px;
+}
+
+.boot__sub {
+  width: min(400px, 72%);
   height: 18px;
   border-radius: 8px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55) 25%, rgba(255, 255, 255, 0.85) 37%, rgba(255, 255, 255, 0.55) 63%);
-  background-size: 400% 100%;
-  animation: bootShimmer 1.6s ease-in-out infinite;
 }
 
-.boot__line--xl {
-  height: 56px;
-  border-radius: 14px;
-}
-
-.boot__line--md {
-  height: 14px;
-  width: 84%;
-}
-
-.boot__line--sm {
-  height: 14px;
-  width: 62%;
+.boot__btns {
+  margin-top: 10px;
+  display: flex;
+  gap: 12px;
 }
 
 .boot__pill {
+  width: 132px;
   height: 46px;
-  width: 160px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
-  animation: bootShimmer 1.6s ease-in-out infinite;
-  background-size: 400% 100%;
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.5) 25%, rgba(255, 255, 255, 0.9) 37%, rgba(255, 255, 255, 0.5) 63%);
 }
 
-.boot__device {
-  justify-self: center;
-  width: min(300px, 40vw);
-  aspect-ratio: 9 / 19.2;
-  border-radius: 46px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.32));
-  animation: bootShimmer 1.8s ease-in-out infinite;
-  background-size: 400% 100%;
+.boot__pill--primary {
+  width: 156px;
+  background-image: linear-gradient(
+    90deg,
+    rgba(36, 118, 218, 0.35) 0%,
+    rgba(36, 118, 218, 0.62) 50%,
+    rgba(36, 118, 218, 0.35) 100%
+  );
 }
 
 @keyframes bootShimmer {
   0% {
-    background-position: 100% 0;
+    background-position: 120% 0;
   }
   100% {
-    background-position: 0 0;
+    background-position: -120% 0;
   }
-}
-
-@media (max-width: 960px) {
-  .boot__inner {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 32px;
-  }
-
-  .boot__copy {
-    width: min(100%, 34rem);
-  }
-
-  .boot__device {
-    width: min(240px, 56vw);
-  }
-}
-
-:root[data-theme='dark'] #boot {
-  background: linear-gradient(180deg, #000 0%, #04070e 22%, #0a2549 46%, #17539e 66%, #b86a22 88%, #ff9838 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .boot__line,
-  .boot__pill,
-  .boot__device {
+  .boot__chip,
+  .boot__title,
+  .boot__sub,
+  .boot__pill {
     animation: none;
   }
 }

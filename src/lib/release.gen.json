@@ -1,16 +1,16 @@
 {
-  "tag": "v1.1.0",
-  "name": "XenonSU v1.1.0",
-  "publishedAt": "2026-12-02T16:21:18Z",
+  "tag": "v1.2.0",
+  "name": "XenonSU v1.2.0",
+  "publishedAt": "2026-12-04T18:33:01Z",
   "apk": {
     "name": "XenonSU-release.apk",
-    "size": 14898839,
-    "url": "https://github.com/MineACEx/XenonSU/releases/download/v1.1.0/XenonSU-release.apk"
+    "size": 15386263,
+    "url": "https://github.com/MineACEx/XenonSU/releases/download/v1.2.0/XenonSU-release.apk"
   },
   "sums": {
     "name": "SHA256SUMS",
     "size": 1020,
-    "url": "https://github.com/MineACEx/XenonSU/releases/download/v1.1.0/SHA256SUMS"
+    "url": "https://github.com/MineACEx/XenonSU/releases/download/v1.2.0/SHA256SUMS"
   },
   "kmi": [
     "android12-5.10_kernelsu.ko",

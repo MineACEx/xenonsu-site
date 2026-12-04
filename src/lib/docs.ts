@@ -265,6 +265,41 @@ export function flatNav(lang: Lang): NavEntry[] {
   return docNav(lang).flatMap(g => g.entries);
 }
 
+export interface SearchHit {
+  slug: string;
+  title: string;
+  snippet: string;
+}
+
+/** Instant client-side search across bundled markdown docs. */
+export function searchDocs(lang: Lang, query: string): SearchHit[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const hits: SearchHit[] = [];
+  for (const slug of SLUGS) {
+    const doc = loadDoc(lang, slug);
+    const raw = rawFor(lang, slug);
+    if (!doc || !raw) continue;
+    const plain = raw
+      .replace(/^---[\s\S]*?---\r?\n?/, '')
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/[#*`>\[\]()]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const titleHit = doc.title.toLowerCase().includes(q);
+    const idx = plain.toLowerCase().indexOf(q);
+    if (!titleHit && idx < 0) continue;
+    const start = idx >= 0 ? Math.max(0, idx - 26) : 0;
+    const snippet =
+      (start > 0 ? '…' : '') +
+      plain.slice(start, start + 88).trim() +
+      (start + 88 < plain.length ? '…' : '');
+    hits.push({ slug, title: doc.title, snippet });
+  }
+  return hits.slice(0, 8);
+}
+
 export const DEFAULT_DOC = 'guide/what-is-xenonsu';
 
 export { SLUGS };

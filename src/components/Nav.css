@@ -439,3 +439,22 @@
   backdrop-filter: var(--bar-blur);
   border-bottom-color: var(--hairline-strong);
 }
+
+
+/* Ultra-fine chromatic scroll progress hairline along the bottom of the bar */
+.nav__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  transform-origin: left center;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0297f4 0%, #394eff 52%, #ff8614 100%);
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+
+.nav--scrolled .nav__progress {
+  opacity: 0.92;
+}

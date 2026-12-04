@@ -25,8 +25,6 @@ export function Footer() {
             <h5>{f.product}</h5>
             <Link to={`/${lang}/docs`}>{f.docs}</Link>
             <Link to={`/${lang}/download`}>{f.download}</Link>
-            {/* The repository has no Discussions tab; the real channels are
-                Telegram and a QQ channel, both listed on the community page. */}
             <Link to={`/${lang}/docs/community`}>{f.community}</Link>
           </div>
 
@@ -53,6 +51,9 @@ export function Footer() {
             </a>
             <a href="https://github.com/suqi8/coui" target="_blank" rel="noreferrer noopener">
               COUI
+            </a>
+            <a href="https://github.com/ItosEO/COUI-Kit" target="_blank" rel="noreferrer noopener">
+              COUI-Kit
             </a>
           </div>
         </nav>

@@ -1,181 +1,46 @@
+/*
+ * Real-time WebGL 3D Chromatic Silk & Fluted-Glass Stage + ALCHE blueprint grid.
+ */
 .stage {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  contain: strict;
 }
 
-/* The base field. On light it is the whole ramp; on dark it is the black sky the
-   colour rises into. */
-.stage__base {
+.stage__fallback {
   position: absolute;
   inset: 0;
-  background-image: var(--stage-ramp);
+  background: var(--bg);
 }
 
-/*
- * The rising colour panel.
- *
- * Anchored to the bottom edge with a height driven by scroll progress, so it
- * behaves like a water level rather than a sliding gradient. Two details make the
- * rising edge read as a body of colour instead of a cut:
- *
- * `bottom: 0` plus animated `height` means the top edge is the only thing that
- * moves. The gradient inside runs top-to-bottom and starts near-transparent, so
- * even at the very edge the panel is barely there; and the mask fades the top
- * third out entirely, leaving a long haze instead of a boundary.
- */
-.stage__rise {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  /*
-   * A flat tide, not a dome.
-   *
-   * The previous version used an ellipse anchored at the bottom centre, which
-   * faded in every direction — so instead of a level rising it read as a lit
-   * sphere sitting on the floor. A tide has a horizontal surface.
-   *
-   * Two layers, both rectangular: a vertical ramp does the colour, and a very
-   * wide horizontal mask breaks the top edge so it is not a ruled line. The mask
-   * is 200% wide and centred, so within the viewport its curve is shallow enough
-   * to read as a soft horizon rather than a visible arc.
-   */
-  /* The orange never reaches the top of the panel. At full height the last 22%
-     of the viewport stays black, so the page always has a dark crown — a tide
-     that covers 100% reads as a different site rather than as deep water. */
-  background: linear-gradient(
-    180deg,
-    rgba(255, 158, 68, 0) 0%,
-    rgba(252, 146, 58, 0.1) 16%,
-    rgba(238, 124, 40, 0.26) 34%,
-    rgba(206, 98, 30, 0.46) 52%,
-    rgba(168, 78, 25, 0.66) 70%,
-    rgba(128, 58, 20, 0.84) 86%,
-    #6d3110 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 200% 100% at 50% 100%,
-    #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.86) 82%,
-    rgba(0, 0, 0, 0.6) 90%,
-    rgba(0, 0, 0, 0.28) 96%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 200% 100% at 50% 100%,
-    #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.86) 82%,
-    rgba(0, 0, 0, 0.6) 90%,
-    rgba(0, 0, 0, 0.28) 96%,
-    transparent 100%
-  );
-  opacity: 1;
-  will-change: height;
-}
-
-:root[data-theme='light'] .stage__rise {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 120, 170, 0) 0%,
-    rgba(255, 116, 168, 0.14) 14%,
-    rgba(255, 112, 166, 0.3) 30%,
-    rgba(255, 106, 162, 0.46) 46%,
-    rgba(255, 98, 157, 0.62) 64%,
-    rgba(253, 88, 150, 0.78) 82%,
-    rgba(250, 76, 142, 0.92) 100%
-  );
-}
-
-.stage__wash {
-  position: absolute;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.stage__wash--top {
-  top: -30%;
-  left: -18%;
-  width: 1500px;
-  height: 1500px;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.42) 12%,
-    rgba(255, 255, 255, 0.32) 24%,
-    rgba(255, 255, 255, 0.22) 36%,
-    rgba(255, 255, 255, 0.13) 46%,
-    rgba(255, 255, 255, 0.06) 54%,
-    rgba(255, 255, 255, 0.02) 59%,
-    transparent 62%
-  );
-}
-
-.stage__wash--bottom {
-  bottom: -34%;
-  right: -20%;
-  width: 1400px;
-  height: 1400px;
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(255, 255, 255, 0.3) 0%,
-    rgba(255, 255, 255, 0.25) 14%,
-    rgba(255, 255, 255, 0.18) 28%,
-    rgba(255, 255, 255, 0.12) 40%,
-    rgba(255, 255, 255, 0.06) 50%,
-    rgba(255, 255, 255, 0.02) 57%,
-    transparent 62%
-  );
-}
-
-.stage__grain {
+.stage__gl {
   position: absolute;
   inset: 0;
-  opacity: 0.038;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-@media (max-width: 900px), (hover: none) {
-  .stage__wash--top {
-    width: 900px;
-    height: 900px;
-  }
-
-  .stage__wash--bottom {
-    width: 850px;
-    height: 850px;
-  }
-}
-
-
-/*
- * The two washes are white light. On the light theme that reads as haze lifting
- * a pale surface; on the dark theme the same white sits on black as a visible
- * grey bloom in the top corner that gets smaller as you scroll, because the wash
- * itself is drifting. There is nothing for it to lift down there — the storm and
- * the rising tide already carry the dark composition — so it is simply off.
- */
-:root[data-theme='dark'] .stage__wash {
-  display: none;
-}
-
-
-/*
- * The sky sits above the tide in the stacking order so stars are not tinted by
- * the rising colour, and its height is the tide's complement — the boundary
- * between them is the water's own edge.
- */
-.stage__sky {
+/* Subtle architectural coordinate grid & registration dots (ALCHE signature) */
+.stage__grid {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  overflow: hidden;
-  z-index: 2;
-  pointer-events: none;
-  will-change: height;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(11, 17, 30, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 17, 30, 0.04) 1px, transparent 1px),
+    radial-gradient(circle, rgba(11, 17, 30, 0.16) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 96px 96px;
+  background-position: -1px -1px, -1px -1px, -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 48%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 48%, #000 35%, transparent 100%);
+}
+
+:root[data-theme='dark'] .stage__grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
 }

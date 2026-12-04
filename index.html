@@ -10,12 +10,18 @@
     <title>XenonSU</title>
     <meta
       name="description"
-      content="XenonSU 驱动与 KernelSU 相同的 supercall ABI，内核侧一行未改；所有界面由 COUI 绘制，卡片使用 G2 连续曲率圆角。"
+      content="XenonSU 兼容上游 KernelSU supercall ABI 与模块生态，内核侧内置可选 Stealth v2 隐身引擎，界面由 ColorOS 17 COUI 完整重建。"
     />
     <meta property="og:title" content="XenonSU" />
-    <meta property="og:description" content="A KernelSU manager rebuilt on the ColorOS 17 component library." />
+    <meta property="og:description" content="A KernelSU manager rebuilt on ColorOS 17 COUI, with built-in Stealth v2 kernel hiding across Android 12–17." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://xenonsu.cn/" />
+    <meta property="og:image" content="https://xenonsu.cn/og-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="XenonSU" />
+    <meta name="twitter:description" content="A KernelSU manager rebuilt on ColorOS 17 COUI, with built-in Stealth v2 kernel hiding." />
+    <meta name="twitter:image" content="https://xenonsu.cn/og-card.svg" />
+    <link rel="canonical" href="https://xenonsu.cn/" />
     <!--
       Theme, resolved before the first paint.
 
@@ -53,16 +59,14 @@
          the page's own sky rather than a white rectangle. #root mounts over it and
          main.tsx sets data-done. -->
     <div id="boot">
-      <div class="boot__inner">
-        <div class="boot__copy">
-          <div class="boot__line" style="width: 42%"></div>
-          <div class="boot__line boot__line--xl"></div>
-          <div class="boot__line boot__line--xl" style="width: 68%"></div>
-          <div class="boot__line boot__line--md"></div>
-          <div class="boot__line boot__line--sm"></div>
+      <div class="boot__center">
+        <div class="boot__chip"></div>
+        <div class="boot__title"></div>
+        <div class="boot__sub"></div>
+        <div class="boot__btns">
+          <div class="boot__pill boot__pill--primary"></div>
           <div class="boot__pill"></div>
         </div>
-        <div class="boot__device"></div>
       </div>
     </div>
     <div id="root"></div>
